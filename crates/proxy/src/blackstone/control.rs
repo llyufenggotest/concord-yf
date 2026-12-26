@@ -15,6 +15,8 @@ use chacha20poly1305::{ChaCha20Poly1305, Nonce};
 use concord_config::Map;
 use serde_json::Value;
 
+pub(crate) use super::leaf::transport_config;
+
 const PRIV_KEY: &[u8] = b"NiKNssxJcXp7Mh4yjjFGdrcFoC66wcVu5j1LgBevGCm8utV4qg089xdb20tAKu";
 const PUB_KEY: &[u8] = b"jMJaXZXGc1CbTri1UnRdvJ3izp8f0jGhXGr2jjr9nMkBKUZDoh3Avoijc4jQUw";
 const MAX_PLAINTEXT: usize = 16 << 20;
@@ -34,6 +36,7 @@ pub(crate) struct RealConfig {
     pub(crate) udp: bool,
     pub(crate) udp_over_tcp: bool,
     pub(crate) udp_over_tcp_version: u8,
+    pub(crate) padding_len: String,
     /// The leaf of a `vless` entry, kept as the API wrote it.
     pub(crate) vless: Option<Map>,
 }
@@ -192,66 +195,6 @@ fn text(value: Option<&Value>) -> String {
 
 fn field_str<'a>(map: &'a Map, key: &str) -> &'a str {
     map.get(key).and_then(Value::as_str).unwrap_or_default()
-}
-
-/// Go `parseBlackstoneConfig`: the Blackstone leaf of an `xhttp` entry or certificate.
-pub(crate) fn transport_config(data: &Map) -> io::Result<RealConfig> {
-    let missing = || bad("parse", "missing required transport fields");
-    let port = match data.get("port") {
-        Some(Value::Number(n)) => n.as_u64(),
-        Some(Value::String(s)) => s.parse::<u64>().ok(),
-        _ => None,
-    }
-    .filter(|port| (1..=65535).contains(port))
-    .ok_or_else(missing)?;
-    let string = |key: &str| -> io::Result<String> {
-        match data.get(key) {
-            None | Some(Value::Null) => Ok(String::new()),
-            Some(Value::String(s)) => Ok(s.clone()),
-            Some(_) => Err(bad("parse", "invalid transport fields")),
-        }
-    };
-    let server = string("server")?;
-    let password = string("password")?;
-    if server.is_empty() || password.is_empty() {
-        return Err(missing());
-    }
-    let version = match data.get("udp-over-tcp-version") {
-        None | Some(Value::Null) => 0,
-        Some(Value::Number(n)) => n.as_i64().ok_or_else(|| bad("parse", "invalid transport fields"))?,
-        Some(_) => return Err(bad("parse", "invalid transport fields")),
-    };
-    let version = u8::try_from(version)
-        .ok()
-        .filter(|v| *v <= 2)
-        .ok_or_else(|| bad("parse", "unsupported UOT version"))?;
-    let flag = |key: &str| -> io::Result<bool> {
-        match data.get(key) {
-            None | Some(Value::Null) => Ok(false),
-            Some(Value::Bool(b)) => Ok(*b),
-            Some(_) => Err(bad("parse", "invalid transport fields")),
-        }
-    };
-    let fake = data.get("fake-net").and_then(Value::as_object);
-    let fake_of = |key: &str| {
-        fake.and_then(|f| f.get(key))
-            .and_then(Value::as_str)
-            .unwrap_or_default()
-            .to_string()
-    };
-    Ok(RealConfig {
-        kind: "xhttp".into(),
-        server,
-        port: port.to_string(),
-        password,
-        cipher: string("cipher")?,
-        tcp_fake: fake_of("tcp"),
-        udp_fake: fake_of("udp"),
-        udp: flag("udp")?,
-        udp_over_tcp: flag("udp-over-tcp")?,
-        udp_over_tcp_version: version,
-        ..RealConfig::default()
-    })
 }
 
 /// Go `crackCertificate`: the leaf hidden in a certificate's DER at one of four offsets.

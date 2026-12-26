@@ -1,0 +1,1709 @@
+[
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw}",
+  "name": "ss_min",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, cipher: aes-128-gcm}",
+  "name": "ss_cipher",
+  "ss": {
+   "cipher": "aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, cipher: 5}",
+  "name": "ss_cipher_int",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, cipher: null}",
+  "name": "ss_cipher_null",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: '443', password: pw}",
+  "name": "ss_port_str",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: '+443', password: pw}",
+  "name": "ss_port_plus",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: '0443', password: pw}",
+  "name": "ss_port_lead0",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443.0, password: pw}",
+  "name": "ss_port_float",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443.5, password: pw}",
+  "name": "ss_port_frac",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443.5",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 0, password: pw}",
+  "name": "ss_port_zero",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "0",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 0x1bb, password: pw}",
+  "name": "ss_port_yaml_hex",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: '0x1bb', password: pw}",
+  "name": "ss_port_str_hex",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 70000, password: pw}",
+  "name": "ss_port_big",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "70000",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: -1, password: pw}",
+  "name": "ss_port_neg",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "-1",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, password: pw}",
+  "name": "ss_port_missing",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: '', port: 443, password: pw}",
+  "name": "ss_server_empty",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: '  ', port: 443, password: pw}",
+  "name": "ss_server_space",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "  ",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: 5, port: 443, password: pw}",
+  "name": "ss_server_int",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443}",
+  "name": "ss_pass_missing",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp: true, udp-over-tcp: true, udp-over-tcp-version: 2}",
+  "name": "ss_uot",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": true,
+   "uot": true,
+   "uot_version": 2
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp-over-tcp-version: 3}",
+  "name": "ss_uot_v3",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp-over-tcp-version: -1}",
+  "name": "ss_uot_vneg",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp-over-tcp-version: '1'}",
+  "name": "ss_uot_vstr",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp-over-tcp-version: 1.0}",
+  "name": "ss_uot_vfloat",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 1
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp-over-tcp-version: 1.5}",
+  "name": "ss_uot_vfrac",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp-over-tcp-version: 18446744073709551615}",
+  "name": "ss_uot_vbig",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp: 'true'}",
+  "name": "ss_udp_str",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp: null}",
+  "name": "ss_udp_null",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, UDP: true}",
+  "name": "ss_upper_udp",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": true,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, udp: false, UDP: true}",
+  "name": "ss_fold_last",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, SERVER: 5}",
+  "name": "ss_fold_bad",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, \"ſERVER\": other.example}",
+  "name": "ss_fold_long_s",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "other.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, extra: .inf}",
+  "name": "ss_inf_extra",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, extra: 2001-02-03}",
+  "name": "ss_ts_extra",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, extra: [1, {x: .nan}]}",
+  "name": "ss_nested_nan",
+  "ss_err": {
+   "inner": "selected transport unsupported: ss",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, certificate: x}",
+  "name": "ss_cert",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: certificate",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: ss, server: s.example, port: 443, password: pw, certificate: null}",
+  "name": "ss_cert_null",
+  "ss": {
+   "cipher": "2022-blake3-aes-128-gcm",
+   "name": "a",
+   "password": "pw",
+   "port": "443",
+   "server": "s.example",
+   "udp": false,
+   "uot": false,
+   "uot_version": 0
+  },
+  "ss_err": null,
+  "validate_err": {
+   "inner": "selected transport unsupported: certificate",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: os, server: s.example, port: 443, password: pw}",
+  "name": "type_os",
+  "validate_err": {
+   "inner": "selected transport unsupported: unknown",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: trojan, server: s.example, port: 443, password: pw}",
+  "name": "type_trojan",
+  "validate_err": {
+   "inner": "selected transport unsupported: unknown",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, server: s.example, port: 443, password: pw}",
+  "name": "type_missing",
+  "validate_err": {
+   "inner": "selected transport unsupported: unknown",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: 5, server: s.example, port: 443, password: pw}",
+  "name": "type_int",
+  "validate_err": {
+   "inner": "selected transport unsupported: unknown",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00'}",
+  "name": "xh_min",
+  "validate_err": null,
+  "xhttp": {
+   "cipher": "",
+   "padding_len": "",
+   "password": "k:00",
+   "port": "443",
+   "server": "x.example",
+   "tcp_fake": "",
+   "udp": false,
+   "udp_fake": "",
+   "uot": false,
+   "uot_version": 0
+  },
+  "xhttp_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, certificate: abc}",
+  "name": "xh_cert",
+  "validate_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', certificate: ''}",
+  "name": "xh_cert_empty",
+  "validate_err": {
+   "inner": "selected transport unsupported: certificate",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, certificate: 5}",
+  "name": "xh_cert_int",
+  "validate_err": {
+   "inner": "selected transport unsupported: certificate",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 8443, password: 'k:00', cipher: aes-256-ctr, padding-len: '10-20', udp: true, udp-over-tcp: true, udp-over-tcp-version: 1, fake-net: {tcp: aa, udp: bb}}",
+  "name": "xh_full",
+  "validate_err": null,
+  "xhttp": {
+   "cipher": "aes-256-ctr",
+   "padding_len": "10-20",
+   "password": "k:00",
+   "port": "8443",
+   "server": "x.example",
+   "tcp_fake": "aa",
+   "udp": true,
+   "udp_fake": "bb",
+   "uot": true,
+   "uot_version": 1
+  },
+  "xhttp_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', fake-net: {tcp: 5}}",
+  "name": "xh_fake_int",
+  "validate_err": null,
+  "xhttp_err": {
+   "outer": "blackstone: invalid transport fields"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', fake-net: {tcp: null, udp: cc}}",
+  "name": "xh_fake_null",
+  "validate_err": null,
+  "xhttp": {
+   "cipher": "",
+   "padding_len": "",
+   "password": "k:00",
+   "port": "443",
+   "server": "x.example",
+   "tcp_fake": "",
+   "udp": false,
+   "udp_fake": "cc",
+   "uot": false,
+   "uot_version": 0
+  },
+  "xhttp_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', fake-net: [aa]}",
+  "name": "xh_fake_list",
+  "validate_err": null,
+  "xhttp_err": {
+   "outer": "blackstone: invalid transport fields"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: '443', password: 'k:00'}",
+  "name": "xh_port_str",
+  "validate_err": null,
+  "xhttp": {
+   "cipher": "",
+   "padding_len": "",
+   "password": "k:00",
+   "port": "443",
+   "server": "x.example",
+   "tcp_fake": "",
+   "udp": false,
+   "udp_fake": "",
+   "uot": false,
+   "uot_version": 0
+  },
+  "xhttp_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443.0, password: 'k:00'}",
+  "name": "xh_port_float",
+  "validate_err": null,
+  "xhttp": {
+   "cipher": "",
+   "padding_len": "",
+   "password": "k:00",
+   "port": "443",
+   "server": "x.example",
+   "tcp_fake": "",
+   "udp": false,
+   "udp_fake": "",
+   "uot": false,
+   "uot_version": 0
+  },
+  "xhttp_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', padding-len: 5}",
+  "name": "xh_pad_int",
+  "validate_err": null,
+  "xhttp_err": {
+   "outer": "blackstone: invalid transport fields"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', udp: false}",
+  "name": "xh_udp_false",
+  "validate_err": null,
+  "xhttp": {
+   "cipher": "",
+   "padding_len": "",
+   "password": "k:00",
+   "port": "443",
+   "server": "x.example",
+   "tcp_fake": "",
+   "udp": false,
+   "udp_fake": "",
+   "uot": false,
+   "uot_version": 0
+  },
+  "xhttp_err": null
+ },
+ {
+  "leaf": "{name: a, type: xhttp, port: 443, password: 'k:00'}",
+  "name": "xh_server_missing",
+  "validate_err": {
+   "inner": "selected transport unsupported: fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "xhttp_err": {
+   "outer": "blackstone: missing required transport fields"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', udp-over-tcp-version: 3}",
+  "name": "xh_ver3",
+  "validate_err": null,
+  "xhttp_err": {
+   "outer": "blackstone: unsupported UOT version"
+  }
+ },
+ {
+  "leaf": "{name: a, type: xhttp, server: x.example, port: 443, password: 'k:00', cipher: 7}",
+  "name": "xh_cipher_int",
+  "validate_err": null,
+  "xhttp_err": {
+   "outer": "blackstone: invalid transport fields"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 01234567-89ab-cdef-0123-456789abcdef, e: true, h: abcd}",
+  "name": "vl_min",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "01234567-89ab-cdef-0123-456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: false, h: '00'}",
+  "name": "vl_32hex",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "h": "00",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 01234567-89AB-CDEF-0123-456789ABCDEF, e: true, h: abcd}",
+  "name": "vl_uuid_upper",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "01234567-89AB-CDEF-0123-456789ABCDEF#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: '01234567-89ab-cdef-0123-45678#abcdef', e: true, h: abcd}",
+  "name": "vl_uuid_hash",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: ' 0123456789abcdef0123456789abcdef', e: true, h: abcd}",
+  "name": "vl_uuid_space",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdeg, e: true, h: abcd}",
+  "name": "vl_uuid_badhex",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 012345678-9ab-cdef-0123-456789abcdef, e: true, h: abcd}",
+  "name": "vl_uuid_dash",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 01234567-89ab-cdef-0123-456789abcdeg, e: true, h: abcd}",
+  "name": "vl_uuid_bad36",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: '{01234567-89ab-cdef-0123-456789abcdef}', e: true, h: abcd}",
+  "name": "vl_uuid_braced",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 5, e: true, h: abcd}",
+  "name": "vl_uuid_int",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, h: abcd}",
+  "name": "vl_e_missing",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: 'true', h: abcd}",
+  "name": "vl_e_str",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: ''}",
+  "name": "vl_h_empty",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: 1234}",
+  "name": "vl_h_int",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abc}",
+  "name": "vl_h_odd",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: '443', uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_port_str",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: '0443', uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_port_lead0",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 291,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "291",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: '08080', uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_port_08080",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443.0, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_port_float",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 0, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_port_zero",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: '70000', uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_port_big_str",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: ' v.example', port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}",
+  "name": "vl_server_space",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, network: ws, ws-opts: {path: /p, headers: {Host: h.example}}, tls: true, servername: sni.example, udp: true, flow: xtls-rprx-vision}",
+  "name": "vl_ws",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "flow": "xtls-rprx-vision",
+    "h": "abcd",
+    "name": "a",
+    "network": "ws",
+    "port": 443,
+    "server": "v.example",
+    "servername": "sni.example",
+    "tls": true,
+    "udp": true,
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone",
+    "ws-opts": {
+     "headers": {
+      "Host": "h.example"
+     },
+     "path": "/p"
+    }
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": true
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, network: kcp}",
+  "name": "vl_network_bad",
+  "validate_err": {
+   "outer": "blackstone vless stage=node-capability class=failure"
+  },
+  "vless_err": {
+   "outer": "blackstone vless stage=node-capability class=failure"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, network: 5}",
+  "name": "vl_network_int",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, flow: xtls-rprx-direct}",
+  "name": "vl_flow_bad",
+  "validate_err": {
+   "outer": "blackstone vless stage=node-capability class=failure"
+  },
+  "vless_err": {
+   "outer": "blackstone vless stage=node-capability class=failure"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, flow: null}",
+  "name": "vl_flow_null",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, tls: 'true'}",
+  "name": "vl_tls_str",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, tls: 1}",
+  "name": "vl_tls_int",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "tls": true,
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, alpn: h2}",
+  "name": "vl_alpn_str",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, alpn: [h2, 1, null]}",
+  "name": "vl_alpn_list",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "alpn": [
+     "h2",
+     "1",
+     ""
+    ],
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ws-headers: {X: null}}",
+  "name": "vl_wsheaders_null",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ws-opts: [1]}",
+  "name": "vl_wsopts_list",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, reality-opts: {short-id: ab}}",
+  "name": "vl_reality_nopk",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, reality-opts: {public-key: k, short-id: ab}}",
+  "name": "vl_reality",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "reality-opts": {
+     "public-key": "k",
+     "short-id": "ab"
+    },
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, jls-opts: {username: u}}",
+  "name": "vl_jls_partial",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ip-version: IPv4}",
+  "name": "vl_ipver",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "ip-version": "ipv4",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ip-version: true}",
+  "name": "vl_ipver_bool",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ip-version: 5}",
+  "name": "vl_ipver_int",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, SERVERNAME: f.example, Skip_Cert_Verify: true}",
+  "name": "vl_fold_keys",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "servername": "f.example",
+    "skip-cert-verify": true,
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, network: grpc, grpc-opts: {grpc-service-name: 5, ping-interval: '0x10'}}",
+  "name": "vl_grpc_weak",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "grpc-opts": {
+     "grpc-service-name": "5",
+     "ping-interval": 16
+    },
+    "h": "abcd",
+    "name": "a",
+    "network": "grpc",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, servername: 1.5}",
+  "name": "vl_float_str",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "servername": "1.5E+00",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, network: xhttp, xhttp-opts: {path: /x, mode: auto, reuse-settings: {max-connections: '4'}, download-settings: {server: d.example, port: 443, tls: false}}}",
+  "name": "vl_xhttp",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "network": "xhttp",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone",
+    "xhttp-opts": {
+     "download-settings": {
+      "port": 443,
+      "server": "d.example",
+      "tls": false
+     },
+     "mode": "auto",
+     "path": "/x",
+     "reuse-settings": {
+      "max-connections": "4"
+     }
+    }
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, xhttp-opts: {reuse-settings: {}}}",
+  "name": "vl_reuse_empty",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone",
+    "xhttp-opts": {
+     "reuse-settings": {}
+    }
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, network: http, http-opts: {method: GET, path: [/a], headers: {Host: [a.example]}}}",
+  "name": "vl_http_opts",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "http-opts": {
+     "headers": {
+      "Host": [
+       "a.example"
+      ]
+     },
+     "method": "GET",
+     "path": [
+      "/a"
+     ]
+    },
+    "name": "a",
+    "network": "http",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, http-opts: {headers: {Host: a.example}}}",
+  "name": "vl_http_hdr_str",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, routing-mark: true}",
+  "name": "vl_routing_bool",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, udp: null}",
+  "name": "vl_udp_null",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, packet-encoding: xudp, xudp: true}",
+  "name": "vl_packet",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "packet-encoding": "xudp",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone",
+    "xudp": true
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ech-opts: {enable: true, config: abc}}",
+  "name": "vl_ech",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "ech-opts": {
+     "config": "abc",
+     "enable": true
+    },
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, foo: bar}",
+  "name": "vl_unknown",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, tfo: 1, dialer-proxy: x, interface-name: eth0, routing-mark: '0x10'}",
+  "name": "vl_basic",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "dialer-proxy": "x",
+    "e": true,
+    "h": "abcd",
+    "interface-name": "eth0",
+    "name": "a",
+    "port": 443,
+    "routing-mark": 16,
+    "server": "v.example",
+    "tfo": true,
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, certificate: x}",
+  "name": "vl_certificate",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "certificate": "x",
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ws-opts: {max-early-data: 2048.9}}",
+  "name": "vl_early_float",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone",
+    "ws-opts": {
+     "max-early-data": 2048
+    }
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, servername: true}",
+  "name": "vl_bool_str_field",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, servername: 2001-02-03}",
+  "name": "vl_ts_field",
+  "validate_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "vless_err": {
+   "inner": "selected transport unsupported: vless-fields",
+   "outer": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  }
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, ws-opts: {}, alpn: []}",
+  "name": "vl_empty_opts",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ },
+ {
+  "leaf": "{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd, routing-mark: 18446744073709551615}",
+  "name": "vl_uint_mark",
+  "validate_err": null,
+  "vless": {
+   "name": "a",
+   "option": {
+    "e": true,
+    "h": "abcd",
+    "name": "a",
+    "port": 443,
+    "routing-mark": -1,
+    "server": "v.example",
+    "uuid": "0123456789abcdef0123456789abcdef#blackstone"
+   },
+   "port": "443",
+   "server": "v.example",
+   "udp": false
+  },
+  "vless_err": null
+ }
+]

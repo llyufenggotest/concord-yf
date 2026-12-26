@@ -3,6 +3,8 @@
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
 pub(crate) mod control;
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
+pub(crate) mod leaf;
+#[allow(dead_code, reason = "wired into the dynamic node by the next step")]
 pub(crate) mod selection;
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
 pub(crate) mod transport;

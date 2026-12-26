@@ -15,8 +15,8 @@ pub(crate) type SelectionError = &'static str;
 
 /// go-yaml values JSON cannot hold: a `time.Time` or a non-finite float. Neither is a Go string
 /// or int, so no exact check accepts them.
-const TIMESTAMP: &str = "$yaml-timestamp";
-const NON_FINITE: &str = "$yaml-float";
+pub(crate) const TIMESTAMP: &str = "$yaml-timestamp";
+pub(crate) const NON_FINITE: &str = "$yaml-float";
 const MAX_DEPTH: usize = 64;
 
 #[derive(Default)]
