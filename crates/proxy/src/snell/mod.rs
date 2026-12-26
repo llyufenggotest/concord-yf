@@ -1,7 +1,7 @@
 mod codec;
 mod frame;
-#[allow(dead_code, reason = "wired into the v4 writer by the Oix ech-tls path")]
 mod identity;
+mod oix;
 mod stream;
 mod udp;
 mod v6;
@@ -26,6 +26,8 @@ use tokio::io::AsyncWriteExt;
 pub(crate) use self::codec::{Decode, Encode};
 #[cfg(feature = "server")]
 pub(crate) use self::frame::{Chunk, MAX_CHUNK, Opener};
+#[cfg(not(feature = "server"))]
+use self::frame::Opener;
 pub(crate) use self::frame::{Scheme, Sealer};
 use self::stream::SnellStream;
 #[cfg(feature = "server")]
@@ -54,9 +56,17 @@ struct Snell {
     psk: Vec<u8>,
     version: u32,
     reuse: bool,
+    oix: Option<oix::OixDial>,
 }
 
 impl Snell {
+    async fn open(&self, cx: &DialCx<'_>) -> io::Result<(BoxStream, Option<identity::Identity>)> {
+        match &self.oix {
+            Some(oix) => oix.open(&self.link, cx, &self.psk).await,
+            None => Ok((self.link.open(cx).await?, None)),
+        }
+    }
+
     fn scheme(&self) -> Scheme {
         match self.version {
             1 => Scheme::Chacha,
@@ -89,8 +99,13 @@ impl Outbound for Snell {
     }
 
     async fn connect(&self, cx: &DialCx<'_>, dst: &Address) -> io::Result<BoxStream> {
-        let raw = self.link.open(cx).await?;
-        let mut stream = SnellStream::new(raw, self.scheme(), &self.psk);
+        let (raw, identity) = self.open(cx).await?;
+        let scheme = self.scheme();
+        let sealer = match identity {
+            Some(identity) => Sealer::new(scheme, &self.psk).with_identity(identity),
+            None => Sealer::new(scheme, &self.psk),
+        };
+        let mut stream = SnellStream::with_codecs(raw, sealer, Opener::new(scheme, &self.psk));
         let command = if self.version == 2 || self.reuse {
             CONNECT_V2
         } else {
@@ -110,9 +125,12 @@ impl Outbound for Snell {
         if self.version < 3 {
             return Err(io::Error::other("unsupport UDP version"));
         }
-        let mut raw = self.link.open(cx).await?;
+        let (mut raw, identity) = self.open(cx).await?;
         let scheme = self.scheme();
-        let mut sealer = Sealer::new(scheme, &self.psk);
+        let mut sealer = match identity {
+            Some(identity) => Sealer::new(scheme, &self.psk).with_identity(identity),
+            None => Sealer::new(scheme, &self.psk),
+        };
         let mut head = Vec::new();
         sealer.seal_chunk(&mut head, &[PROTOCOL, UDP, 0])?;
         raw.write_all(&head).await?;
@@ -216,6 +234,7 @@ pub(crate) fn build(
                 ctx,
             )?]
         }
+        "ech-tls" => Vec::new(),
         "restls" => {
             return Err(BuildError::unsupported(format!(
                 "snell obfs mode {} is not implemented yet",
@@ -255,6 +274,7 @@ pub(crate) fn build(
             psk,
             version,
             reuse: version == 2 || (version == 4 && opts.reuse),
+            oix: oix::OixDial::build(opts, version, ctx)?,
         }),
     })
 }

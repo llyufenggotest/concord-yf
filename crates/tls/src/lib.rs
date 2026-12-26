@@ -30,6 +30,14 @@ use std::sync::Arc;
 pub use ciphers::aes_gcm_hardware;
 pub use client_auth::{has_certificate_pem, has_private_key_pem};
 pub use conn::TlsConn;
+
+/// What a handshake established besides the connection.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct HandshakeFacts {
+    pub ech_accepted: bool,
+    pub alpn: Option<Vec<u8>>,
+    pub exporter: Vec<u8>,
+}
 pub use connector::{Backend, DecoyHandshake, TlsConnector};
 pub use ech::{EchFailure, EchLookup, redial_once};
 pub use error::TlsError;

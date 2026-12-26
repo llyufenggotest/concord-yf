@@ -650,6 +650,27 @@ pub struct SnellOpts {
     pub shadow_tls: Option<ShadowTlsOpts>,
     pub jls: Option<JlsPlugin>,
     pub client_fingerprint: String,
+    /// FlClashYF Oix: PSK `#oix` suffix (stripped from `psk`), `oix_*` or `oix-ech-tls`.
+    pub oix: bool,
+    pub identity: Option<bool>,
+    pub ech_tls: Option<SnellEchTls>,
+}
+
+/// FlClashYF Oix `ech-tls` obfs: TLS with ECH, ALPN `snell-ech/1`, then identity-bearing v4.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct SnellEchTls {
+    pub host: String,
+    pub alpn: String,
+    pub identity_version: u8,
+    pub legacy_fallback: bool,
+    pub preconnect: u8,
+    pub ech_config: Vec<u8>,
+    pub ech_config_file: String,
+    pub client_fingerprint: String,
+    pub fingerprint: String,
+    pub certificate: String,
+    pub private_key: String,
+    pub name_cert_verify: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

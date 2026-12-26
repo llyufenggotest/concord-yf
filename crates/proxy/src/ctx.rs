@@ -92,7 +92,7 @@ impl BuildCtx {
     }
 }
 
-fn read_profile_file(home: Option<&HomeDir>, path: &str) -> io::Result<Vec<u8>> {
+pub(crate) fn read_profile_file(home: Option<&HomeDir>, path: &str) -> io::Result<Vec<u8>> {
     match home {
         Some(home) => {
             let resolved = home.confine_profile_file(path)?;

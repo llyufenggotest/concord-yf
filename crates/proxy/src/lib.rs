@@ -21,6 +21,7 @@ mod masque;
 mod mieru;
 mod naive;
 mod node;
+mod oix_dns_auth;
 mod openvpn;
 mod oppa;
 mod quic;

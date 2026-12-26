@@ -115,6 +115,23 @@ mod tests {
     }
 
     #[test]
+    fn the_first_v4_frame_carries_the_identity_after_the_salt() {
+        use crate::snell::frame::{Scheme, Sealer};
+        let psk = b"password";
+        let exporter = [9u8; 32];
+        let mut sealer = Sealer::new(Scheme::V4, psk).with_identity(Identity::V2 { exporter });
+        let mut out = Vec::new();
+        sealer.seal_chunk(&mut out, b"x").unwrap();
+        let salt: [u8; 16] = out[..16].try_into().unwrap();
+        assert_eq!(&out[16..24], b"DLSNID02");
+        assert_eq!(&out[24..40], &v2_header(psk));
+        assert_eq!(&out[40..56], &v2_tag(psk, &exporter, &salt));
+        let mut later = Vec::new();
+        sealer.seal_chunk(&mut later, b"y").unwrap();
+        assert!(!later.windows(8).any(|w| w == b"DLSNID02"));
+    }
+
+    #[test]
     fn wire_layout() {
         let psk = b"password";
         let mut out = Vec::new();

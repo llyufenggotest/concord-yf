@@ -120,6 +120,7 @@ pub(crate) struct Sealer {
     initial_padding: usize,
     payload_limit: usize,
     last_write: Option<Instant>,
+    identity: Option<super::identity::Identity>,
 }
 
 const PADDING_RESET_IDLE: Duration = Duration::from_secs(30);
@@ -135,7 +136,7 @@ impl Sealer {
             0
         } else {
             SALT + if self.scheme == Scheme::V4 {
-                self.initial_padding
+                self.initial_padding + self.identity_len()
             } else {
                 0
             }
@@ -159,7 +160,20 @@ impl Sealer {
             initial_padding: V4_PADDING_MIN + rand::random_range(0..V4_PADDING_SPAN),
             payload_limit: 0,
             last_write: None,
+            identity: None,
         }
+    }
+
+    /// FlClashYF Oix: the first v4 frame carries `identity` right after the salt.
+    pub(crate) fn with_identity(mut self, identity: super::identity::Identity) -> Self {
+        if self.scheme == Scheme::V4 {
+            self.identity = Some(identity);
+        }
+        self
+    }
+
+    fn identity_len(&self) -> usize {
+        self.identity.as_ref().map_or(0, super::identity::Identity::wire_len)
     }
 
     fn aead(&mut self) -> io::Result<&mut Aead> {
@@ -174,6 +188,9 @@ impl Sealer {
     fn put_salt(&mut self, out: &mut Vec<u8>) {
         if !self.salt_sent {
             out.extend_from_slice(&self.salt);
+            if let Some(identity) = &self.identity {
+                identity.write(&self.psk, &self.salt, out);
+            }
             self.salt_sent = true;
         }
     }
@@ -181,7 +198,7 @@ impl Sealer {
     fn next_payload_limit(&mut self) -> usize {
         let now = Instant::now();
         let limit = match self.last_write {
-            None => V4_FRAME - 55 - self.initial_padding,
+            None => V4_FRAME - 55 - self.identity_len() - self.initial_padding,
             Some(last) if now.duration_since(last) > PADDING_RESET_IDLE => V4_FRAME - 39,
             Some(_) => self.payload_limit,
         };

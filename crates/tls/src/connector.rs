@@ -259,6 +259,26 @@ impl TlsConnector {
             .map_err(EchFailure::into_error)
     }
 
+    /// A uTLS (BoringSSL) handshake that also reports ECH acceptance, the negotiated ALPN
+    /// and `export_len` bytes of RFC 5705 keying material under `label`.
+    pub async fn connect_exporting(
+        &self,
+        io: BoxStream,
+        sni_fallback: &str,
+        label: &str,
+        export_len: usize,
+    ) -> io::Result<(TlsConn, crate::HandshakeFacts)> {
+        let name = self.resolve_name(sni_fallback).map_err(io::Error::from)?;
+        let adopted = self.retry.adopted.get();
+        let connector = adopted.as_deref().unwrap_or(self);
+        match &connector.engine {
+            Engine::Boring(boring) => boring.connect_exporting(name, io, label, export_len).await,
+            _ => Err(io::Error::other(
+                "this handshake needs a uTLS client fingerprint",
+            )),
+        }
+    }
+
     /// Like `connect`, for a caller that never takes the transport back: the
     /// TLS layer reads as much as it wants from it per call.
     pub async fn connect_unaligned(

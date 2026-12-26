@@ -320,6 +320,46 @@ impl BoringConnector {
         ))))
     }
 
+    /// Like `connect`, and reports whether the server accepted ECH, and exports
+    /// `export_len` bytes under `label` (empty context) when asked.
+    pub(crate) async fn connect_exporting(
+        &self,
+        name: ServerName<'static>,
+        io: BoxStream,
+        label: &str,
+        export_len: usize,
+    ) -> io::Result<(TlsConn, crate::HandshakeFacts)> {
+        let slot = LogSlot::default();
+        let mut stream = self
+            .handshake(name, RecordIo::new(io), Some(slot.clone()))
+            .await?;
+        stream.flush().await?;
+        let ssl = stream.ssl();
+        let mut exporter = vec![0u8; export_len];
+        if export_len > 0 {
+            ssl.export_keying_material(&mut exporter, label, Some(&[]))
+                .map_err(io::Error::other)?;
+        }
+        let facts = crate::HandshakeFacts {
+            ech_accepted: ssl.ech_accepted(),
+            alpn: ssl.selected_alpn_protocol().map(<[u8]>::to_vec),
+            exporter,
+        };
+        let Some((keys, alpn)) = handoff(stream.ssl(), &slot)? else {
+            return Ok((TlsConn::Boring(Box::new(stream)), facts));
+        };
+        let placeholder: BoxStream = Box::new(tokio::io::duplex(1).0);
+        let io = std::mem::replace(stream.get_mut(), RecordIo::new(placeholder));
+        let conn = TlsConn::Record(Box::new(RecordStream::new(
+            io,
+            keys,
+            alpn,
+            Vec::new(),
+            Vec::new(),
+        )));
+        Ok((conn, facts))
+    }
+
     pub(crate) async fn connect_buffered(
         &self,
         name: ServerName<'static>,

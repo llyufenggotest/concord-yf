@@ -620,6 +620,21 @@ fn parse_ssr(f: &mut Fields<'_>) -> R<SsrOpts> {
 fn parse_snell(f: &mut Fields<'_>) -> R<SnellOpts> {
     let (server, port) = server_port(f)?;
     let psk = f.req_string("psk")?;
+    let (psk, oix) = match psk.strip_suffix("#oix") {
+        Some(clean) => (clean.to_string(), true),
+        None => (psk, false),
+    };
+    if oix && psk.is_empty() {
+        return Err(Fail::Hard(ConfigError::new(format!(
+            "snell {server}:{port} oix psk is empty"
+        ))));
+    }
+    let reuse_set = f.has("reuse");
+    let identity = if f.has("identity") {
+        Some(f.boolean("identity")?)
+    } else {
+        None
+    };
     let mut out = SnellOpts {
         server,
         port,
@@ -627,6 +642,8 @@ fn parse_snell(f: &mut Fields<'_>) -> R<SnellOpts> {
         version: f.u32("version")?,
         reuse: f.boolean("reuse")?,
         client_fingerprint: f.string("client-fingerprint")?,
+        oix,
+        identity,
         ..SnellOpts::default()
     };
     if out.version == 6 {
@@ -646,13 +663,264 @@ fn parse_snell(f: &mut Fields<'_>) -> R<SnellOpts> {
             out.shadow_tls = Some(shadow_tls_opts(o, &node)?);
         } else if out.obfs_mode == "jls" {
             out.jls = Some(jls_plugin(o)?);
+        } else if matches!(out.obfs_mode.as_str(), "ech-tls" | "oix-ech-tls") {
+            if out.obfs_mode == "oix-ech-tls" {
+                out.oix = true;
+            }
+            out.obfs_mode = "ech-tls".to_string();
+            out.ech_tls = Some(snell_ech_tls(&mut o)?);
         } else {
             out.obfs_host = o
                 .opt_string("host")?
                 .unwrap_or_else(|| "bing.com".to_string());
         }
     }
+    snell_oix_flat(f, &mut out)?;
+    if out.obfs_mode == "ech-tls" {
+        finish_snell_ech_tls(&mut out)?;
+    }
+    if out.oix && out.version == 4 && !reuse_set {
+        out.reuse = true;
+    }
     Ok(out)
+}
+
+fn hard<T>(text: String) -> R<T> {
+    Err(Fail::Hard(ConfigError::new(text)))
+}
+
+fn ech_list(text: &str) -> R<Vec<u8>> {
+    decode_ech_config(text.trim())
+        .or_else(|_| hard(format!("base64 decode ech-config failed: {text:.0}")))
+}
+
+fn small(value: i64) -> u8 {
+    u8::try_from(value).unwrap_or(u8::MAX)
+}
+
+/// The nested FlClashYF `obfs-opts` for `ech-tls`.
+fn snell_ech_tls(o: &mut Fields<'_>) -> R<SnellEchTls> {
+    let alpn = o.string("alpn")?;
+    let mut protocol = o.string("protocol")?;
+    if protocol == "oix-snell/1" {
+        protocol = "snell-ech/1".to_string();
+    }
+    if !alpn.is_empty() && !protocol.is_empty() && alpn != protocol {
+        return hard("ech-tls alpn and legacy protocol values conflict".into());
+    }
+    let sni = o.string("sni")?;
+    let host = o.string("host")?;
+    if o.boolean("skip-cert-verify")? || o.boolean("insecure")? {
+        return hard("snell-ech/1 requires certificate verification".into());
+    }
+    if !o.string("ca-file")?.is_empty() {
+        return hard("ca-file is not supported for ech-tls".into());
+    }
+    let ech_config = o.string("ech-config")?;
+    let ech_config_file = o.string("ech-config-file")?;
+    if !ech_config.is_empty() && !ech_config_file.is_empty() {
+        return hard("ech-config and ech-config-file are mutually exclusive".into());
+    }
+    Ok(SnellEchTls {
+        host: if sni.is_empty() { host } else { sni },
+        alpn: if alpn.is_empty() { protocol } else { alpn },
+        identity_version: small(o.i64("identity-version")?),
+        legacy_fallback: o.boolean("legacy-fallback")?,
+        preconnect: small(o.i64("preconnect")?),
+        ech_config: if ech_config.is_empty() {
+            Vec::new()
+        } else {
+            ech_list(&ech_config)?
+        },
+        ech_config_file,
+        client_fingerprint: o.string("client-fingerprint")?,
+        fingerprint: o.string("fingerprint")?,
+        certificate: o.string("certificate")?,
+        private_key: o.string("private-key")?,
+        name_cert_verify: o.string("name-cert-verify")?,
+    })
+}
+
+/// The flat `oix_*` dialect the NekoBox-compatible exporter writes, folded into `ech_tls`.
+fn snell_oix_flat(f: &mut Fields<'_>, out: &mut SnellOpts) -> R<()> {
+    let ech = f.boolean("oix-ech")?;
+    let identity_version = f.i64("oix-identity-version")?;
+    let alpn = f.string("oix-alpn")?;
+    let legacy = f.boolean("oix-legacy-fallback")?;
+    let preconnect = f.i64("oix-preconnect")?;
+    let sni = f.string("oix-sni")?;
+    let config = f.string("oix-config")?;
+    if ech {
+        out.oix = true;
+        if out.obfs_mode.is_empty() {
+            out.obfs_mode = "ech-tls".to_string();
+        }
+    }
+    if out.obfs_mode != "ech-tls" {
+        return Ok(());
+    }
+    let tls = out.ech_tls.get_or_insert_with(SnellEchTls::default);
+    if identity_version != 0 {
+        tls.identity_version = small(identity_version);
+    }
+    if !alpn.is_empty() {
+        tls.alpn = alpn;
+    }
+    if legacy {
+        tls.legacy_fallback = true;
+    }
+    if preconnect != 0 {
+        tls.preconnect = small(preconnect);
+    }
+    if !sni.is_empty() {
+        tls.host = sni;
+    }
+    if !config.is_empty() {
+        tls.ech_config = ech_list(&config)?;
+        tls.ech_config_file.clear();
+    }
+    Ok(())
+}
+
+/// The Go `NewSnell` checks and defaults for `ech-tls`.
+fn finish_snell_ech_tls(out: &mut SnellOpts) -> R<()> {
+    let node = format!("snell {}:{}", out.server, out.port);
+    if !out.oix {
+        return hard(format!("{node} ech-tls requires psk suffix #oix"));
+    }
+    let server = out.server.clone();
+    let fallback_fp = out.client_fingerprint.clone();
+    let Some(tls) = out.ech_tls.as_mut() else {
+        return hard(format!("{node} ech-tls options are missing"));
+    };
+    if tls.alpn.is_empty() {
+        tls.alpn = "snell-ech/1".to_string();
+    }
+    if tls.alpn != "snell-ech/1" {
+        return hard(format!("{node} unsupported ech-tls ALPN: {}", tls.alpn));
+    }
+    if tls.identity_version == 0 {
+        tls.identity_version = 2;
+    }
+    if !matches!(tls.identity_version, 1 | 2) {
+        return hard(format!("{node} unsupported identity version: {}", tls.identity_version));
+    }
+    if tls.preconnect > 4 {
+        return hard(format!("{node} preconnect must be between 0 and 4"));
+    }
+    if tls.host.is_empty() {
+        tls.host = server;
+    }
+    if tls.ech_config.is_empty() && tls.ech_config_file.is_empty() {
+        return hard(format!("{node} ech-tls requires ech-config or ech-config-file"));
+    }
+    if tls.client_fingerprint.is_empty() {
+        tls.client_fingerprint = fallback_fp;
+    }
+    if tls.client_fingerprint.is_empty() || tls.client_fingerprint.eq_ignore_ascii_case("none") {
+        tls.client_fingerprint = "chrome".to_string();
+    }
+    if matches!(out.version, 0 | 5) {
+        out.version = 4;
+    }
+    if out.version == 4 {
+        if out.identity == Some(false) {
+            return hard(format!(
+                "{node} identity cannot be disabled with ech-tls or shadow-tls"
+            ));
+        }
+        out.identity = Some(true);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod snell_oix_tests {
+    use serde_json::json;
+
+    use super::*;
+
+    const ECH: &str = "AEX+DQBBXgAgACBuuNnZ8YCfDIU+jRtm0/HMV9fFp3eDKStIeyJh/VZqHAAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA=";
+
+    fn snell(node: serde_json::Value) -> std::result::Result<SnellOpts, String> {
+        let map = node.as_object().cloned().unwrap_or_default();
+        match parse_proxy(&map, &Capabilities::full()) {
+            Ok(ProxyParse::Ok(def)) => match def.kind {
+                ProxyKind::Snell(opts) => Ok(opts),
+                other => Err(format!("{other:?}")),
+            },
+            Ok(other) => Err(format!("{other:?}")),
+            Err(err) => Err(err.to_string()),
+        }
+    }
+
+    #[test]
+    fn nested_ech_tls_takes_the_go_defaults() {
+        let opts = snell(json!({"name": "s", "type": "snell", "server": "a.cloud-nodes.com",
+            "port": 443, "psk": "k#oix", "obfs-opts": {"mode": "ech-tls", "ech-config": ECH}}))
+        .unwrap();
+        assert!(opts.oix);
+        assert_eq!(opts.psk, "k");
+        assert_eq!(opts.version, 4);
+        assert!(opts.reuse);
+        assert_eq!(opts.identity, Some(true));
+        let tls = opts.ech_tls.unwrap();
+        assert_eq!(tls.alpn, "snell-ech/1");
+        assert_eq!(tls.identity_version, 2);
+        assert_eq!(tls.host, "a.cloud-nodes.com");
+        assert_eq!(tls.client_fingerprint, "chrome");
+        assert!(!tls.ech_config.is_empty());
+    }
+
+    #[test]
+    fn flat_oix_fields_fold_into_ech_tls() {
+        let opts = snell(json!({"name": "s", "type": "snell", "server": "x", "port": 1,
+            "psk": "k#oix", "version": 4, "reuse": false, "oix_ech": true, "oix_sni": "sni.example",
+            "oix_config": ECH, "oix_identity_version": 1, "oix_legacy_fallback": true,
+            "oix_preconnect": 2}))
+        .unwrap();
+        assert!(!opts.reuse);
+        let tls = opts.ech_tls.unwrap();
+        assert_eq!((tls.host.as_str(), tls.identity_version), ("sni.example", 1));
+        assert!(tls.legacy_fallback);
+        assert_eq!(tls.preconnect, 2);
+    }
+
+    #[test]
+    fn invalid_ech_tls_fails_like_go() {
+        let base = |extra: serde_json::Value| {
+            let mut node = json!({"name": "s", "type": "snell", "server": "x", "port": 1,
+                "psk": "k#oix", "obfs-opts": {"mode": "ech-tls", "ech-config": ECH}});
+            if let (Some(obfs), Some(extra)) = (node["obfs-opts"].as_object_mut(), extra.as_object()) {
+                obfs.extend(extra.clone());
+            }
+            node
+        };
+        let cases = [
+            (base(json!({"skip-cert-verify": true})), "requires certificate verification"),
+            (base(json!({"alpn": "h2"})), "unsupported ech-tls ALPN"),
+            (base(json!({"identity-version": 3})), "unsupported identity version"),
+            (base(json!({"preconnect": 5})), "preconnect must be between 0 and 4"),
+            (base(json!({"alpn": "snell-ech/1", "protocol": "h2"})), "conflict"),
+        ];
+        for (node, want) in cases {
+            let err = snell(node).unwrap_err();
+            assert!(err.contains(want), "{err}");
+        }
+        let plain = json!({"name": "s", "type": "snell", "server": "x", "port": 1, "psk": "k",
+            "obfs-opts": {"mode": "ech-tls", "ech-config": ECH}});
+        assert!(snell(plain).unwrap_err().contains("requires psk suffix #oix"));
+        let off = json!({"name": "s", "type": "snell", "server": "x", "port": 1, "psk": "k#oix",
+            "identity": false, "obfs-opts": {"mode": "ech-tls", "ech-config": ECH}});
+        assert!(snell(off).unwrap_err().contains("identity cannot be disabled"));
+    }
+
+    #[test]
+    fn plain_snell_is_unchanged() {
+        let opts = snell(json!({"name": "s", "type": "snell", "server": "x", "port": 1,
+            "psk": "k", "version": 4})).unwrap();
+        assert!(!opts.oix && !opts.reuse && opts.ech_tls.is_none() && opts.identity.is_none());
+    }
 }
 
 fn parse_mieru(f: &mut Fields<'_>) -> R<MieruOpts> {
