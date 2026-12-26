@@ -8,13 +8,18 @@
 //!
 //! Not covered: a YAML timestamp in a string field (Go would take its RFC 3339 text) is refused.
 
+use std::sync::Arc;
 use std::{fmt, io};
 
-use concord_config::Map;
+use concord_common::Outbound;
+use concord_config::proxy::ProxyKind;
+use concord_config::{Capabilities, Map, ProxyParse, parse_proxy};
 use serde_json::{Number, Value};
 
 use super::control::RealConfig;
 use super::selection::NON_FINITE;
+use super::transport::Client;
+use crate::ctx::BuildCtx;
 
 const CONTROL_CAPABILITY: &str = "blackstone control stage=node-capability last=none \
                                   cause=unclassified http=0 business=unknown message=redacted";
@@ -125,6 +130,47 @@ pub(crate) fn selected_ss_config(leaf: &Map) -> Result<RealConfig, LeafError> {
         cfg.cipher = "2022-blake3-aes-128-gcm".into();
     }
     Ok(cfg)
+}
+
+/// Go `blackstoneSelectedSS`: the delegate of a selected SS leaf, keyed by `password#BLACKSTONE`.
+/// No plugin is enabled, so building it dials nothing; the constructor's text (endpoint and key
+/// details) is never attached.
+pub(crate) fn selected_ss(
+    cfg: &RealConfig,
+    name: &str,
+    ctx: &BuildCtx,
+) -> Result<Arc<dyn Outbound>, LeafError> {
+    let refuse = LeafError::Capability("ss");
+    let port: i64 = cfg.port.parse().map_err(|_| refuse)?;
+    let node = serde_json::json!({
+        "name": name, "type": "ss", "server": cfg.server, "port": port,
+        "password": format!("{}#BLACKSTONE", cfg.password), "cipher": cfg.cipher,
+        "udp": cfg.udp, "udp-over-tcp": cfg.udp_over_tcp,
+        "udp-over-tcp-version": cfg.udp_over_tcp_version,
+    });
+    let Some(map) = node.as_object() else {
+        return Err(refuse);
+    };
+    let Ok(ProxyParse::Ok(def)) = parse_proxy(map, &Capabilities::full()) else {
+        return Err(refuse);
+    };
+    let ProxyKind::Ss(opts) = &def.kind else {
+        return Err(refuse);
+    };
+    crate::ss::build(&def, opts, ctx).map_err(|_| refuse)
+}
+
+/// Go `blackstoneValidateSelectedConfig`: every selected leaf must build its delegate locally.
+pub(crate) fn validate_selected_config(cfg: &RealConfig, ctx: &BuildCtx) -> Result<(), LeafError> {
+    match cfg.kind.as_str() {
+        "ss" => selected_ss(cfg, "capability-validation", ctx).map(drop),
+        "xhttp" => Client::new(&cfg.password, &cfg.cipher, &cfg.tcp_fake, &cfg.udp_fake)
+            .map(drop)
+            .map_err(|_| LeafError::Capability("xhttp")),
+        "vless" if cfg.vless.is_some() => Ok(()),
+        "vless" => Err(LeafError::Capability("vless-fields")),
+        _ => Err(LeafError::Capability("unknown")),
+    }
 }
 
 const TRANSPORT_FIELDS: [&str; 9] = [

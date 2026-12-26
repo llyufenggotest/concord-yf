@@ -1,0 +1,1533 @@
+[
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4sFSs0dVpoXBkuUTsEUAB5eAwoBx8GCg4MDU0MVTo1Ug8SLy0qd2kYFBo7BwwBCT0/LBlQFDJQFztYVgYdEgEPIicfDCl9bEIKFDZQKGAmVQ0GOQsUGmE2EB9BOz9IDnYrKzN2RhsjfT95GgE2OB5MK1ETF3gcLnFAKS8pIVUCBglcMmB4Eg0MQwYucno/DytHNilGcV4DLHAWAWN7YR9UUGVAPwcjBwsbOCogG04JFD01WQcbQikcEyooNiE2IzwgY1InWw5HDC5fHgZpSkA2CV50MhcgTkAXWkJMGRwhfXkFMy0EFl4HJiBKLCkmc0UHHVp4OitBNjIHMCYSJQdFVQQuAx1fJEsAFQFVBXEAJQ87LS5gCDdIa0xLSwpYBkxwehlsFDY=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_min"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc3MQkXDlMdK3BbIyY+FiYZBz49HzMrMQ8bBQQxAR4BHQEGNyE6ED1oXBkuUTsEUxBzBgAsBx8FJyRcAgEMVTo1Ug8SLy0heFQfLRIsLw8sCCkcAgxTKTJCKTtXHkUvKwYNBCAHOARUdwMOACxQKEY9HhIGLhQbGXA2B24BPA1DDWMWEjFmUxs5fT95GgE2XEFPOEgNG0ULMHsWHCQwDlAcLw04NXd8QVMaWn4mUAMkJCkuBClGdlpbOFkGIWN8QwIJNAR0PwcjBwsbPwQiMg0cCTkhUC8HUi1BMjV2JSMlJSozXk8VLXkWDC5fHjd1EAcuJgRVPDskfhsIAnoSNyExVn1fLRIEYVAvGBoUL38EPgBzCjxgSDs/NjUuNDISJg5fQ08SBjZmKQkpIA4cOiYACXY3LmR4ID0Fb1wxLg5iaUcuMhocPCYiShECOwpuOgd8AAQgIx9zHiMTMX8oInEEQSwdFH4MAh8jcV0bfilcQhZbG1wYKldpCg1QFgZnQCkOFgEFeDZAGRZlMTA3Tno/UC46XRcsCRYgHCMyYGBEWnlMA1J6NRc7XSdzCylTOCEOZDg2cUprPBUHAEgfKgYFAT45J0pGKXg6ChdeGiNYODgZCCA1QAQQFjJMexswHQxHXGR4Mw8qQCJ0H0sbIyR2QBdiE3M/IARVVC0uKAF/WH8PF1gTKAAvA0B7B186GVkECBQ/UAcoLl1VEyUxGHtdSXVVJSpHNSYUX0hJdEkM",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "AES-256-CTR",
+     "Name": "x",
+     "PaddingLen": "10-20",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "aabb",
+     "Type": "xhttp",
+     "UDP": true,
+     "UOT": true,
+     "UOTV": 2,
+     "UdpFake": "cc",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "AES-256-CTR",
+     "Name": "x",
+     "PaddingLen": "10-20",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "aabb",
+     "Type": "xhttp",
+     "UDP": true,
+     "UOT": true,
+     "UOTV": 2,
+     "UdpFake": "cc",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_full"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4pFTswdz1oXBktDmcTYgRiOBMoPwwODT5IQAcCAjo1UhNDLAcMY2kYECM8Fxw7HDhEGgYUKUUYFRFQDBw7EgEPOTAEJipmVwMJZiR5KFZ7FzcoOxQEPGwmTGZYK1UFDHMvHhNqVTU5fT8eGioYRAFOPAEQAXt0JXk1HCRxfgACBglddXRGHhUwPlMjZgEWJCkuBClGcV4DLHAkAXV5dR8NUhlAPwcsWh1COAMwJk4ZCjlBGAQlfyscWhw3NjcuDDt2eE8VLXkWDC5lHiN2Vy41GRtxETswchxSdA9NMzUBYmk8Oy8EKAIAfyAiIQZbd0diGl1gSDs/NjILMAUAW3BADj1TDjFyIwZ1InQLRz4LJQEbNmAfEgkbAHZPURQDBlY8Ng==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_bad_auth"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsBxUccAg5XSg4QR4RJzswMT47BVc+EDsHZQ1gPxcmATUGIDRyQAceexcjf15LPSsLeH1FEB0yF0YRGThEHjxTKTJCKTtQDFw8dBFVFxEfJCoAY0MJAAx+KAUnVg0VIhYEWX4wTTlfPA91V10WBiNnfzZuOhEBGRscXD9POzQSRxh5LlIJIiRxcwdFLXE4KXNvIxceXn4IYDkkJCkuBClUYVobY14WAWN7Ux8NGkRHEQN6DQscfywrQzceDSo5WhUcYyEaEyooJws1CycKWm8uB31BWFtiOyYtH0QuIh9WOxIaZh9eYFFNCgA2fXkWKQRBYSwDGkErHi8HORpdCjxlFThfPnIqGwYSIjZYUzpREQJhHFQ5CG1QHjQPJggyDBNACzRCaF5FRh9P",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "s:abc",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_odd_hex"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc3MQkXDlNPMnF1Iyo5ASoZBz49HzMrMQ8dBQQNARFfQQQfFTswdz1oXBktDmRaZg1zeTYuKDIoICAAFh0RHwMyfxdbLisIeH5DEwE8LUYjCTkVGQEECCIHKTx6QBgSHjEPIicfDC5Ud0IwFz55DVp5CzArJgEQGX0jGwRaOw5fe10WBiNqVTU5PTgrURIpJB5BfDAMG1Z5HngKJSkyc1EZM3FEL3dvEggaTVwIYDkkJCw+AzcYWzlFZ14ZHnNvfg0LNxlAPwcjBwscOCwrMRkFDSo6WBUHUjpcWDFwISNaCyoaXXclF3kWDC5fHgZ1BBwpDwgAECQwZB0TdBdPGi4lakBHNi5DeUIvFj9DOylSORdNBVt9PQZbPHMPPDUBDABdUBhTMj0DIwZ6VAlVPXUXPWJBAydAN1FbbQocPQViZhoPOjQqAwgdQAY7AQ0TRVg/EXAhEzsxIFATEDAGdFNRAREmQm8hVnFFPxg=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "AES-128-GCM",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_bad_cipher"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc8IAl6S04BUXd1HgUxFz4tEgA6HBoGVg8aZiE8Ww44QR4RICsgIQw3BHobCGUHBhBweC53LDEvGSN2FgIAVjolYloSLy0heFQMcQI9BwgzLTkRNB0UFDZyKTtQDBw7EgETRTQNJQB5ZQUkAD9UBkUgCQ5UOQQQXF8nGyYHOiNDV3ARTzN1YBs5ODsvXSh+WD5XfVURHlYuIXsaJSkzKAdEOjUJMmB4EVAZOnk8cHpUIytFAwwYWxdfY14WAWN7Ux8NGh0HLjYKHBhCIxo8Jk8CUXM2TikhUjpfBz4tKwVaCycKWm8VKiMzRSJLAAZ1ABkgE0JBJRIefkkuHxNNMzYgUEUjLQVeOx0SIhoiIjsib0UGZg53HhI8cHAAPDUCKghdQABWMCFYLEMWSCtSGQBzP1w3LmR4ID0Gf1wPJVFXAl8lKjQYDnlhHTkMAVotCXF9UFZJPz12cAlZMAI4LA4LVR4r",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "dummy",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_dummy"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCQYTHhoCCxkOHX0TD3F1DQ5SBnd1HgUxEHooLSEfHxtlVmBBZAM8Ww44QQM/LDQnLVpoBw8AUTsEUxBkAhQsKy4JEyMBMF8VAxg1YHdbIQAlXWkfcDg5LwwjGTdFGgxTKTJCKTBXEV1bAiEPPTcKNgtQRwMOACxQL0k+VG08OxIbBmEtPSZZPg5HVWMWDjNnHzEjfT95GgE2WB5TfTQAF3gcLn4NBzAzcwA2KApEL3J/QFU1B3E/d3sjDytHNilGcV4DIWAZNXNvbhQPNx11FRMOGQElPwQ2Q08CUW81UAJRHzUYAH4vKwVaCycKWm8VLXkWHj5cBjYnKUA9EyZVECQ0cRgXWUASNDYjfX04OSgHJFwZHwIbKhMEEhx1ODxgSDs/N2wAHgUqJipCVSVTMjZcKwYHEQpXEzYmCw4CLTpkQAMGaXZIISVTAkEnDwEIWR82BlgBARUSPnF6PlNPJgh2EC0WCg5edlIATiUBHmMgSz8sKBxFHTtVBVcJKw==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "zz",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_bad_fake"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCQYTHhoCCxkOHX0TD3F1DQ5SBnd1HgUxEHYhLSEfHxkFOgAcBQQ6ABIzRQ4/LDkgLjZsTFQTU2ReYhN0PAhzKyENJyRMTQESQTU2fF4OLT01c1McFwY+AxskBilYHQIIczlBA1ptCkUvJwJUACQnIjpldE4gBxR6OwU9HTQsFRUtWXQ3OSUFED9cSHc8ASF6ez42OgFlHBEiQB1PK1EeGHs1LWQ3KTo0NzEdLDcWLHBsIFEyQ2UwcHorJwcMDysYW0YMPFodA3NvSBAdMwVCFRMkBBs5JAImFAENDjkxQAMLYz0bOXdyMTdTCDcwUVc7OWQRQQRYGCwzJkEtMT1TOhESVxwtSkhMGSo2fF9DLy8EIBoHHB5BKwNbOgp/CTpwETA8cww+NjYOXwBYQwRVNTF+KwV7FQhWFyYUDg8GFjtSKz5AQVgeLVJ1ZUR0PgMYDio5SjhKJg0TJlk1EGEvJggfHTcRWjAsMk9AT1VgE3ocdQsvFVRdfilcQhZbG0cYKldpCg1QFgZmAAocPHw5eDZAGQJ9NiE3dDs/UktcAQMWIAcxfg4qc3caUyA4ZgJ+fQ8bXSdzCylTOzEEGxoyaFkMIFNUAUMAEy8GLwN8BwMpMWUHMEEOBCR6ODxTAHEwIBt2G3t5BkcwYUYMQWN9LwwQGw0hDAwMRwZyCFNhUVgUCk1DG0QHHS8hBzl/OhkPOSFvCAV+KVo8HlgHbDEAOQIiAgV6BRQDBh4ueiRWMilCMXIET0VMNB8pIQkKeDBSOgEIFSUfDSEMJyJKJw18IhlEemI9RBFcHT92HjRSKAkHD1sOKAIyeV9IDR51XQ4rMAZXQDYsbEERfmB/HjMOHXs7dgEaG1gsezQqPikNPj0BBBxlMAMjaXZUNhp/B3EGACYsNTNFBmh+LA4QRx5oGnY2MDsBWh1WYEEJJRF4Bzw5LS8eLS8lSkQbMhJgFVZvFUk=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_long_fake"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4sFSs0dVpoXBkuUTsEUAB5eAwoBx8GCg4MDU0MVTo1Ug8SLy0qd2kYFBo7BwwBCT0/LBlQFDJQFztYVgYdEgEPIicfDCl9bEIKFDZQKGAmVQ0GOQsXFXMnGyYHOiAFS3MVHiNqBxhxPkA0Li9+QANBfTsTF0Y1I39BLQ9/IVUCBglcMmFSElYyPhoPZgMjOwcyKTddV14DLHAWAWNwUAEcIFRXFhA/DQElPwQ2Q08CUXM2TigxURgdPTFwISNaCycNBnQnKSQyDC1ICC1pTgMuIiVBIAISfR0XWgwNCxcxVn1fLQQAOCMKCiQlIQEtDwkFIzt1HjgzcmwIOzt0BABdeTpbBidmBQF5UC1TO3AbIF4FLmdWI1dYenZTJwUZBEQLBB8eDyIeIzEQHwE3RGF4XG4APTI/CiIINntNPks=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "xhttp_udp_str"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4sFSs0dVpoXBkuUTsEUAB5eAwoBx8GJglxBVsCbRg1Ug8SLy0he38TKgoQABg7LTkRHhIbOUUcKBJQHhgpcQEPIicfDC5XY0AZAxFsAUY2Hw0GPRE7NFkzOQNCEjNqTnM8CTR2UjkzPAV5GgE2WAEKfCgfGXs+DlIPEyc2Nwg2BglcMmB4EVAMF3E/dj0JIwMbNglGcV4DLHAWAWN7UwwNGld0PwcjBwsbPwQhCx0SDS4ETgQMYzZfAC5sNR4XKzs3QWM8OiwyBgBfHgZpKUU9CQ9yMxcGBAUpeE1WMyYEeHkkJgQUAgMEHB5HKQMPD0ZbJwB/Ew4NLAgHMCYSVgwFexQ5BCd6GkMWBQlUFzV6NXIdGSBAFB0FbQ9KEBcHCQwxcyAIHnZzUQ4F",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "443",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "443",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "xhttp_port_str"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMrOQ1fTgM8Ww44QR4WIDokFy0oXB0+Dz85VzBkAhNxATUGICABBl8RURcjVFoSMCkIZGRFOTMsKAwnPTkSGgxTKTJCBDAAUkEocQEdPgoLJSlUR0IJNS18KGchHmkgJBIuGmItPxQHOiNDV1xLBS16e0VxcwV4KxEiERwQLxkQCFF5LlIKLQwpDlwVMyRYNFBCEVAYEH4IYDkkJCw+A3RdV14DLHAWAWNwQE1WFUNKPwB7QBYbEiolG0oeWzo9WQIlfytSPx9wISNaCyoaXQ42VB1MWzxXKCswFEEgIiFJJRUsYR0uRklNMww1V3sCDBkseSYMfT9DOylSORdNBUN4EChZPDIQATYONg0PXBJULxhGGlkDUwYJDgUXKmIlATJCMFoSRUQ=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "xhttp_missing_pw"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cnAgYVI191DQ5SBmNxGRAlAH4kLQAXXDMpNmsDcgwRDTE/MxY/Aj4qLAwTQXwHMH1CUAl/BR8zBCcoIDRyQAcCAj0leXcKOysLeHZFADskGQ8jCTkSGgxTLj1FB1txC10ScQEDFw0NCQtUeQckIjtgAUk+DQ4rEwVxCmwzB29AOiBYD2E7BTF3QhwufhEjQioLAUFXGgEsCFF5LlIJECQpHT0ZMyAJMnlsFkgzTVwIYDkkJCkuAzkcSzEbPmxAKmVfdR8NUhlAPwcjBwsbEQQiNCwCUXM2TikhUS4ZAD5sJwVbHDswYGA4KSclWih+CDczU1kpaAR1ED8dUEMTc0pXMVFNdFEWDQRDeVgHJiQYKhMLDQgEYi5wEQIOcjIQHgYDXy5AD0IwGy1xKF4qBg5dLxApOEg/IiJSJzZBCAgoUxRVYyx0OQZ7DSkEBCcyYS8vGgJvFUk=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_key_default"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cnAgYVI191DQ5SBmNxGRAlAH4kLQAXXDMsMhpfTgM8Ww44QR4WIDokFy0oXB1DDzEHGjBkAhNxATUGICABBl8RURcjVFoSMCs2cGRFOTMUKAx6PTkSGgxTKTJCBDAAUkEocQETRDM/JillZkAJLiNlEgUnVScoOA8RN3MnGyYHOzNEVXcCESRgGzYiOhErAA8cWB4KYRkQCFZ4MHkaBy83KDYINjNcMmB4EVAYEH4IZWcjDydFBClGcV4DLHMJIHd/Ck4NGkAHLgceWhhCLCo8IQEZD24hXy8ZBzpcWDFwLDNbKQxoZwM1AR4kRj12HS0wLkQuJRdOOwICVx0XZE4AMTJVcEEGBhpNCR0pfxlDOgdTa0cHFR9+SAJfc3FRIix+BhJnA1gxGxdELnwELRUQLiJ2Xl4eSXRJDA==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_pw_default"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc/PwleDlNPMnF1IwQhAyoZBz49HzMrMQ8dBQQNARFfQQIpFTswdz1oXBktDmRaZg1zeTYuKDIoICB1GTMCAjo1Ug8SLwclAmAfNiM8L0I/KyMqAgxTKTJCKTtXQEEsJxNVEy8FDC1QbAckIjxRBgQgChgJEwU5FXMnGzleEjBETFswBTZ2Qxs5fT95GgE2XAlOfRk8CFY9MH9APgRxfgACBglcMndsOA0ZPgYkc3ssEQAiFzlZV1ofOFlABmlRUx8NUhlAPwB7Ax8bEgkhIg0cUiolTwchRSwYAHMoMzciBS0sWn0lDH06QFh2BT0zMhkgdQsKPkM/B0MTAkoSNxMxfV9DLigDCR0KJh5KKmEHORpdCjxgSDgvfwwMKDQOABJOWTVXGy1xKF4qEg4LOSkbNEw3LmR4ID0Fb1wyK1N9YR14OkEcOCF2RwIVego7QQd9KlMqOkFzPidGVzI8aGZDRjoVAnIeRzwycAkdKRssUiVDD10GBFdwCQ0ASUJhTAQGE2EYPQkdORZlMTAjBAoyZTwcISUtEUU5CCApcQUTNTMnTStYGR1pMi50MR1pOSI3f0IyEkVE",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": true,
+     "UOT": true,
+     "UOTV": 2,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_gcm_uot"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc/VHp2VhoGAXNcHg4jJXYxKgRHQiI/BAgIcw8sQBBfQR4RJzswdz40TEQDGTE+UA1UOBNxATUGIDR1QQAeZDkgeXcKKysLe34fBSM8LUYjCTkSGRwNPjkBLxFQSxgCPCMRBCcfDC5UdwMJDxF+Al45VDMJEwEqO2EmPiYBPg1lAWEwBiNqVTU5fTg/WC9/AksKfUgNRwF4MHkaBz9yNyVFLXEGdXQORAcYEH4IYDlVJDwMDzYbYiIDOWwdMHJfdR8NUhlAPwcsQh85GhwkFA0fFDsETikhUjpcWDFwISMpCzt1eG8VLXkWDC5cCiowLll2NSFCPgFgZRsXWgxLNRAje2kkJhElCSEpfxlDOykhOUZbekN4E1tcNzYuKDYOJhddeU5RMzEDMgUAAQFXOS45OnESTCMMMB0Fb18cPQUFZlsNPi8qKjF3QUVKPwhgQRgPHllOAB8WJDxGJQUcJEBuLhI+MRcXTA==",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "chacha20-ietf-poly1305",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "chacha20-ietf-poly1305",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_chacha"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc/PwleDlNPMnF1IwAmECYZBz49HzMrMQ8dBQQNARFfQQIpFTswdz1oXBktDmRaZg1zeTYuKDIoICB1GTMCAjo1Ug8SLwclAmAfNiM8L0I/KyMqAgxTKTJCKTtXQEEsJxNVEy8FDC1QbAckIjxRBgQgChgJEwU5FXMnGzleEjBETFswBTZ2QwQpPgEJWS0mPxtXKywLHFZ9DmIzIiRxfgAZBg0gMXFsOxcYLBoLcnpRcykuBClGcV4DOHMBNnV/fhRWJGV0PwcjBwsbPwQ2Q08BUW86bikhUjpcWDFwNiQ6JTgZeG84OmQkHj0DGSgOBycpMgtJJRIRfEkpAkoSNyEEVnsCChwaPCwKGCALLRMUAENZfj9lK1sLfgw+PDQOGxNDezooADd6W1hjEg4LORMiIGIWQCR6FR8GaUgbL1IBHxF4ByQ8ATshOyVBIxk2QnwnUB8qRTt7ekYPHg==",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_ctr"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc7CVthDk80OHBnOAUxFz4tBz4+ARkFCAwKTgApXSg4QR4RJzswMT5sBX0hC2cTYlliOBQsLAEoIDRyQAcCAj0leXcKOysLeHZFADskGQ8jCTkSGgxTLj1FB1txC10ScQEDFw0NCQtUeQckIjtgAUk+DQ4rEwVxCmwzB29AOiBYD2E7BTF3QhwufhEjQioLAUFXGgEsCFF5LlIJECQpHT0ZMyAJMnlsFkgzTVwIYDkkJCkuAzkcSzEbPmxAKmVfdR8NUhlAPwcjBwsbEQQiNCwCUXM2TikhUS4ZAD5sJwVbHDswYGA4KSclWih+CDczU1kpaAR1ED8dUEMTc0pXMVFNdFEWDQRDeVgHJiQYKhMLDQgEYi5wEQIOcjIQHgYDXy5AD0IwGy1xKF4qBg5dLxApOEg/IiJSJzZBCAsbBRV+akUoEhMIPAIkIjo3MFE3OltvFUk=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "rc4-md5",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "rc4-md5",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_rc4"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc+CWZ7SUE3Bnd1HgUxFyEnKXdHFDV8Mh5fTgM8Ww44QR4WIDgkBwwzQX0lGjE+UABzYyFxATUGIDRyQUwXZDUhVFoSNykYQnZDEwE8LUYjCTkVLwsECClFBxIFDBgodR8KBycRNgRcYBkkACxQL0k+DQ0GPhFwAWknAD1fMApEDnYrUjhnexArO007US8PJD4KYRkQCFEALnk3KSs3NFUCJScWKXFARFAYEH4IYDkjEgMMaHQeWwceZ1w4AWN7Ux8NUhlAPwcdBx8zDQQ2Q08CUXM1WgEMUTFSPT4yNUItBDwOQXo4MwE6WjJmGSgSDyc9EyZVED99UAcVfH9UIQxaV3kGeC8ELFACNkBFKQMuFQoEfgl3SAIdPHIyGQAtGzMFfQdXGy0GKEsGFW1KQj0hNXQGJTpERDV/SVMUKQoLdT0LLSEBEyoZFCcBP0ElDQ==",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "none",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "none",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_none"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc+CWZbSUE3Bnd1HgUxFyEnKXdHFDV8Mh5fTgM8Ww44QR4WIDgkBwwzQX0lGjE+UABzYyFxATUGIDRyQUwXZDUhVFoSNykYQnZDEwE8LUYjCTkVLwsECClFBxIFDBgodR8KBycRNgRcYBkkACxQL0k+DQ0GPhFwAWknAD1fMApEDnYrUjhnexArO007US8PJD4KYRkQCFEALnk3KSs3NFUCJScWKXFARFAYEH4IYDkjEgMMaHQeWwceZ1w4AWN7Ux8NUhlAPwcdBx8zDQQ2Q08CUXM1WgEMUTFSPT4yNUItBDwOQXo4MwE6WjJmGSgSDyc9EyZVED99UAcVfH9UIQxaV3kGeC8ELFACNkBFKQMuFQoEfgl3SAIdPHIyGQAtGzMFfQdXGy0GKEsGFW1KQj0hNXQGJTpERwhxdg0iKxh7dwMJIBAfKwElOSQyAEElDQ==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "nope",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_unknown"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc/PwleDlNPMnF1IwQhAyoZBz49HzMrMQ8dBQQNARFfQQIpFTswdz1oXBktDmRaZg1zeTYuKDIoICB1GTMCAjo1Ug8SLwclAmAfNiM8L0I/KyMqAgxTKTJCKTtXQEEsJxNVEy8FDC1QbAckIjxRBgQgChgJEwU5FXMnGzleEjBETFswBTZ2Qxs5fT95GgE2XAlOfRkTGUYlKXgzEzA0DgAIBgoCd3dsOwcYEH4IYDkkJAAyEzlUWzEZP2MeNHh/TA8MClxDESY4HBYPHRo2Qlc+Cm89DgEmAykYLnN3NjRbIC0yeG8VLXkWHj5cKiwzTll2NSF0OhEgYEkpAkoSNyExVnpbci45HgIAKQUGMXJSORpdCjxgSDs/N2wAISw8VgcFfQdXGyZmMwkuURALOgAFC14WOjhRFSlKQm4xKAlTdx1uDwEIWR82BlgBDhA3AH96LEQbIQsxHTYGVi4rNnVYWFQ7FntFRwgycg0gNS8KaTdNPUcYLmpqVwkQA1V4FwUGPAYAJSIgBwwfGTcYBiUZBjMBWjEUUicuMD97XUQuXnQISA==",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": true,
+     "UOTV": 1,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_uot1"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVc/PwleDlNPMnF1IwQhAyoZBz49HzMrMQ8dBQQNARFfQQIpFTswdz1oXBktDmRaZg1zeTYuKDIoICB1GTMCAjo1Ug8SLwclAmAfNiM8L0I/KyMqAgxTKTJCKTtXQEEsJxNVEy8FDC1QbAckIjxRBgQgChgJEwU5FXMnGzleEjBETFswBTZ2Qxs5fT95GgE2XAlOfRkTGUYlKXgzEzA0DgAZLzcGd3QDQVczWlwIZC8VEgMMaHQCYTlHOFoVLHdwT04LNxlAPwcjGAsfHgcrFA4uUWwHTR0LWhZcWDFwISNaCzsNRW45KTcvRRNhewZpKUA9EyZVED8dZUMIBnoSNyExVn1fLRJCAlAAJT9DIABbDxcFFT98OCtBfwsuPDUBFxkPRwdXGy1xJ14WSCldLxBoNRcsFzFkJzJEa0whBidDUgx0Ph0WDg93QxwvHBYRImQ/WWYhCDoUESdZLQs/dwRxATodFngcSDgCFgIkD3ZZfjk4DE41CwR1USknNGJxSXxpCDM=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_uot3"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcoNXF1DQ5SBnd1HQ8hJS0uBQQ+QTl8MQ9BZAM8W0g7RQIgNBQhBzZ1WlAtDiwsBhBkAhNxATUFDiEAAkAAVTotVnNcNycLeFQMOQE8LV84ChdcOwsEFABCFywBQRkSEgsDBFQIOARUdwMOACxQKFY1VBI/MwVxVWIXOjlYK1V+QFwCIzF3QiIpPkEaLgE2WB4KYSsQGQB0IXtNHCQhNz0VLTUJMmB4EVAYEHkmdAdICj8yHzRZSSIDLHAWAWN7Ux8NUnlAEXIBBwsbPwQ2Q04eBCo1BC8HUSEfOQd1NicMIDwIe304ORkvRRNhewZpKUA9E0ZVPTllQwRQZH4AMzYpfGk4cC5DeAMBJhIaKwMmDAldflt+EDASPh0pACYSVgcFfRNXDjdyW0Y8KApdFxAmCwE0EwV7MwNhYgsZByFCfjN1MUEbLQwnUQ4F",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_cipher_num"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcVDVdVDQ5SBnd1HgUsWj0mKnofHx0lVg9BZAM8Ww47Hw4GNBArBBwwTx0AUX1NVD18ewglJyMdaCcBRTIaeiECcQFPSyknAgUfAHIjGQ8jCTkSGgxTLjFfB1t6SRw4PBANPQk/DC5UdwMOACx+HVp5VTQ8Ow8XFVotQT4BPiNlDlw/NBNqVTU5fT95Gih+EUFOPAEQHEZ9HngKJSkyc1EZM3FEL3dvEggaTVwIYDkkJCw+AzcYWzlFZ14ZHnNvfg0LNxlAPwcjBwscOCwrMRkFDSo6WBUHUjpcWDFwISNaCyoaXXolF3kWDC5fHgZ1BBwpDwgAECQwZB0TdBdPGi4lakBHNi5DeUIvFj9DOylSORdNBVt9PQZbPHMPPDUBDABdUBhTMj0DIwZ6VAlVPXUXPWJBAydAN1FbbQocPQViZhoPOjQqAwgdQAY7AQ0TRVg/R2BAGRlzAykKDzUte1p5Gxd9D29eaHFFPxg=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_empty_cipher"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcrDl9dASg0BGpxGQgiPiImKXcqQTIGNR0KZHk9ADwGPx4RJzswdz1oQVQTVGVCBhBwYyFxATUGIDRyQUwSQjkkf2h9PT4mWlQELwYBCyMgHCU+OyQPPT1/CwRtEVo9BSwDOEh+JRtAUgUiF0N9PgkDVg8sGR4bPHIlX2ZyK1RceX8/BSR8UhcychcaGgE2WB4KYRoAGUY1Om4zIjxpCl0KNjNcMmB4EVAYF30PdAAFIwNENilbYhQdIV0WNWdRW0kLNxlAPwcjBwsccx8iBA4uUW85XxUcUSgaLhQuLDcEIzp6QX8nWw5HDC5fHgZpSkAgMT1KJRY/UAVSSlFNCxcxVn1fLQVeOFAbHBYAKQMEEhx1ODxgSDs/NjIHMCYSJQdcAjVXGy1xKF4qESQdFBQQJhcaOT9CFjJDa3I3KgtfeAwLKhocL3wsBwYCJFA9H1p5PEdPLjB2dSZKF3csMnkdWAIkIXgcSx4vLydHKgcoYDIbEH5HSHoPUk4XUQZhQSYFEDRePQYrBUA4NjcyYS8+dksrEhUMNhgTAAQaXUIiDzQzbVkTMRo=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==:EBESExQVFhcYGRobHB0eHw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==:EBESExQVFhcYGRobHB0eHw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_eih_aes"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcrDl9dASg0BGpxGQgiPiImKSoAGBk/FAAITQMNDEkZEwQCIxA0dikWXBkuUTsEUxB5PAh0KCIoICAPJwcCAjo1Ug8WPz06d38fB3sUAEIBCSE+HS0QOzUCDy1xNEEBIzRcRiQeJyR9XgcEOU18KQEWUSQWDCQvAgwlWx9lIglySHwrUjp1aRx0czweWxkgRDcCA1EJBH0lBnsdIQEsDD0fJQ8CD2R6Hjc0LGUae3oNOzI0JREKXhMsJFo/AnwLekseG1RYOQQdNwsbPwQ2Q08CCm5EUAQiBzpSWX4tJyE1CycKWm8VLX0lRj1EBCswIRE9DCIXFAUvekAqG1QOGxcxVn1fLQVeOFwFKRoLPXJTEkNlOyx8Kx4naWwUNTJ1LhRcZhsKEUZxKF4qEgULPTYUC3RMMGR6HT5Ce1dLPQViZh8lOQEcESplRAIvIwkuQHolPmYhCDoUHidGVyE8dAVzBAZ5EVBdegQkcTMFKhAJQj8FEFMZA3ltTihcBkEBLTIDEXg/chxAGRZlMSsjTydaZTwcMiB2Sws2IiAtdGQwV24vU0VXGCoXEDMoDwxRBRk0VxZXUlkMPEsuHUcaciQ7BgV5KQISD30BCSVkNy5nCxwGNisUGSkrPwtdbk9MYC9hOwxxRT8Y",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-chacha20-poly1305",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_eih_chacha"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcrDl9dASg0BGpxGQgiPiImKXcqQTIGORwHTnk9ADwGPx4RJzswdz1oQVQTVGVCBhBwYyFxATUGIDRyQUwSQjkkf2h9PT4mWlQELwYBCyMgHCU+OyQPPT1/CwRtEVo9BSwDOEh+JCRTT0caZkRxOV4WXiEWQx0bDnQ8EB9TEyF+X1sVEhNqVTU5fT95Gi9/N0NTZQEQQ1J9DG4LHCRxfgACBglddnNvIAs1OXYoYDogBTVFcTlUSEdfZGY4AWN7Ux8NUh0JFxAsAA0lOC8iNCsSCjlERgExRT8fOQgyNSQbESEsWm8VLXknDCJUHS0zAxE9CUJWOBEvB0MTAkoSNyExeHpHMClDAgYbCz8WOylSORpdCjxgSDswNjU1ACYSVgcFfQdXDCZYOAQDIA4cFCYhPXNBFz8fMB1EQnIqLlN2YAF4OQEIWR92BxwRAxARKmd7WVMqJCYTETNKKSk9IlNRQlVgJ3gcUAAocjM5MhVZcCISG0cYLmpbUkA+NV5nNQgdOgomJyIjOTlzLSocGAYfcxIlCHAiLEYQcFYbGVFKXnQISA==",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-256-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-256-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_256"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcrDl9dASg0BGpxGQgiPiImKXcqQTIGORwHTnk9ADwGPx4RJzswdz1oQVQTVGVCBhBwYyFxATUGIDRyQUwSQjkkf2h9PT4mWlQELwYBCyMgHCU+OyQPPT1/CwRtEVo9BSwDOEh+JRtAUhkkACxQL0k+DQ0oJBEUBWknBBxfPCR9e10WBiNqVTU5Pkw7QigYAUMMLxkPQ3g6JFYJRQxyJC42BglcMmB4EVAPF0Mmc2MWJAMfCAkcdkZbOnM0NHQLSA5XCh0GOS8BBwsbPwQ7GE4ADikHBC8HUQ8bAxB2KwVaCycKWm8VKn06QFh2FSswLRFyNSZVED8dUEMTAkoAHSIgakNfLQVeOx0pOQoHLxMLGRpaGSp1SAYrcnA2JCx0XxRdeU8RHURHKF4qEg4OExQ5NUgWQCVQHjFffBIbKFN9akUPGB4ZOwA5WAIvIFMBPmd0EnFJLSRzHidGVzI9NgByRykjXnBdBj0vLzMPfi1CDUcNJnk/D0YTTVMBF0RxHipkBjlUaTMO",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-aes-256-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODw==",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_256_short"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwhIiwJFxxGZVcrDl9dASg0BGpxGQgiPiImKSoAGBk/FAAITQMNDEkZEwQCIxA0dikWXBkuUTsEUxB5PAh0KCIoICAPJwcCAjo1Ug8WPz06d38fB3sUAEIBCSE+HS0QOzUCDy1xNEEBIzRcRiQeJyR9XgcEOU18KQEWUSQWDCQvAgwlWx9lIglySHwrUjp1aRx0czweLgE2WB4KYRkQHFULMH8WHCR/fzYKOgsJMmB4EVAYEHkjc3srCAQ1DHZGckMEZV4oN2JSSw0KD2VAPwcjBwsbOCogG04JFD01XwdeBiofOQgtNzMqCjswb3gnKiwyBgBfHgZpKUU9DxdWOxEzfEMVdElKGVxWVn1fLQVeOx0bOQJELRMyPkNkOF1gSDs/NjIHMCYSVgwFZhswGy1xKF4qEg4cOnULCXc3LjxRKzEGfHYhKTRUHwN1YB0bAS08HTwCJFA9E0UlPHVNKzATPz4rKSkqdR1cQwIZLFEMRwYkFVQBKxsBFzNBJlFGAmVUTBkXUQZhOjUcOgocOn1FPxN/CD8xXQYScRIjHgAKKAsPBAAsUxkwORMRQg8CDVp/Rws6",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-chacha20-poly1305",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "2022-blake3-chacha20-poly1305",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "ss_chacha2022"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cgPAYVI191DQ5SBmNxGRAlAH4kLQAXXDMsMhpfTgM8Ww44QR4WIDokFy0oXB0UADsEUxBkAhNxL0QRDCNMBl8AVTomVEkLISkhSmANEBkcLUYjCTkSGgwLLhscACwFDFIGIDETOSgeJCkZeE83NS15OEZ4CzIJEwU5FXMmQDkBED9qTFswBRZ6exhuPAV5GgE2WB4KfRoOGUYXJXtBJjI+IwACBglcMmB4EVAZOnk/UAMkJCkuBClGdgMEOHxBIWNwCwEcUn4JFhA4WgEmIC0rBA0fFDsETikhUjpfBz4hAh8qMgsmUmM8OjMRQD1cKCs3HAwgMjlWOzsgbkAVXntQFzYac38jLQVeOx0SIhopGQYIbUVdfkNwEVsLLAYtJwAnIxBnYQRSbzh/MGIEJRsGXR5+T0UI",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "o",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "1",
+     "Server": "192.0.2.6",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "os_leaf"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4sFSs0dVpoXBkuUTsEUAB5eAwoBx8GCg4MDU0MVTo1Ug8SLy0qd2kYFBo7BwwBCT0/LBlQFDJQFztYVgYdEgEPIicfDCl9bEIKFDZQKGAmVQ0GOQsXFXMnGyYCOi9mSHYCNANqUiUjfT95GgE2WB5XfFENHEYhI3g3MjJxcwdZNjNcMmB4EVAYF3k/dAA0BCkhFHBbDiIDLHAWAWN7UAIeCgEfFhA7DQsYOx8yJjwSUj4+DxReBzpcWDFwISNbHz0nXVITF308RQRQLiwzHycpCClIPCQjZR8+H1NLGiIgUEUjLQVeOx0SIhpFKwMiPhxzBUNwEVsLLAgHMCYSVgcFZhgSMBxcIwQHDhARAxMbIF4FLmR4ID0Gf1w+NyNiZh8lOQEIWR82BlgBMFpzE1olPmYhCCEHBTNKEHU8dEMOWAYdP2UfeRgDGlAGLAsKXxQQPUcYLmpqVwkQNlhdQAMGEAEtJiUkGkg7Miw0WQE5bUoQRR4VFgghIA4HfEweBj9aZhJ6fy0bSjdyMg9CEUcPfxITck1aNlUXfFs3bgMEZRkpAgcaC3o5NCRdNC4MREgXOw==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "trojan_mixed"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCTcwDDMZVx8wGgYVI191DQ5SBmV2OAUhJSkoKjwfHzMrMQ9BZAAMABIBXRR2IBc6ED1oXBkuUTsDUFJwI142ATIWCg4PJwcCAjo1Ug8WPj46c3wTKgkmLV9+ByojTg8NdzFeACkFDBw7EgEPIiALJDlXcAUkAzp7K1p4VHcJEwU5FXMnGzldEyBDQV0RLzFxeyEjfT95GgE2WB5TOA4XF1IcLlYWLgxpCipKATAdLWJ7QVEyXhozcz0/GCwxBDpbSAxNZHdBLWhCfU0dBQFBFgN7AQEmOCwrMRkvUikpUAJRfyofIh8VISNaCycKZG8+E2AnRjlhHiUzKgwgNwRVED8dUEMTAw9ICVEpYmkGcwcWCR0pfxlDOylSORpdNDxzIV4/NjIHMCYSVxteUBhaHUZ2Pwl7AgUcPQAGN1w0ODxSGQREVgpLPQViZh8lLQEtED4tQkcvAFM5Ohw1Kl8xIyYAEDUBIXEsMn1YTgYZQHAZdSU3BAIhdAdcQhZbYkdEAlNUATUpVVh1PTENBColIQZFCUggBC0CXHUuY08CQXMVUCdBOxI=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "v",
+     "PaddingLen": "",
+     "Password": "",
+     "Port": "443",
+     "Server": "v.example",
+     "TcpFake": "",
+     "Type": "vless",
+     "UDP": true,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": "01234567-89ab-cdef-0123-456789abcdef#blackstone"
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "v",
+     "PaddingLen": "",
+     "Password": "",
+     "Port": "443",
+     "Server": "v.example",
+     "TcpFake": "",
+     "Type": "vless",
+     "UDP": true,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": "01234567-89ab-cdef-0123-456789abcdef#blackstone"
+    }
+   ]
+  },
+  "name": "vless_ok"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCQkwDCxYDBgeBgYVI191DQ5SBmpXGQ4iPgwtLgIfHzMrMQ9BZAAsAz8zGxR2JxE7dgsWXBkuUTsEUxBweVMuLBsRDAhIQUIHURctfE51PwYlVgMMOQE8LUYjCRAVUxwPbwBCBFpHC10GIDEPIicfDC5Ud0MZFydlLGs+CQkvOwEABV4gPmcCPCR6SHcwESZ1USJyfix5UAUfCgENZQ0KQEIUC2RAJSU3ci0ENjRdd3ECXBYZPm0gdS4/EgMbNglGcV4DLHAkAXJVVAweDmVAJhMgHBYjDQQ2Q08CUXM1XgcbXRgFAyooJws1CycKWm8VLXkWDC5lHjchD0A9EyZVED8afhZTA00NDSIqeF87LhJDeUIEfTgeIAMmPkNkOF1gSDs/NjILMAcQLjZAVTo0BiFiMAUABSBVPQ8ZCHQkJDtSGTZfb0xNJ1F1R0wwfD0IWR82BwYwJBARKmR4AkwbKwgTFTYTMj47EWZ1OhscL1cYYzVXJyw4FQ9aDVcJKw==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "vless_no_e"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihTWlFjGSg5Oz0AH2E6NisHNmsEcgQRQxQ/DBYDLAIoLDolAUYTO31NVDl8LggVIyMBeixeTToaRyEQdEwOSzU3fwgELwYFCxkgICE+HSEQYDVnCy1tKVkiESxcKCRzKjRTXkYUB0Z6WwkiVSQGQxNwLHc8Fw8NIyJ+f3YfHVF+eTIQIhNlJxkgRDsCJVE1AH10A3xWLgkyJi00JylENW4OLwoOFGUPfzkRcjcfCzIKaAMjIQUrHncIbQ8TJ3ZcLCl7Gx9QJHgmJRoSDQg9WBQeZw0aMhBsJipbKDg1UQM+AmAmWjlcdCsbHF0gM0ZPNBcCbAcEA3wODiJReFEaCRw/JAgtNwEALDkqNwdOCT57OxoCfx4iPgJ0OjJFQxAwDBseAwh5SChcQQ8FP3IgJSNAGi5cen5OIxVLRkEzA0MbOjEnRkcgMhABSVt8H30pD18xBT5KBwcmImVFRxEnJHokS383GjcFLAQKTz0bDF0GSARQARoUJVhmEDgFFixbPjkaMkF9Imk6dH4qZTEQOgICUhYgHCMyYGBEWiUvGlJTIQ8bFh8WCylTOCEVfwIyeE4NP1EQGVxFcQZBAQEYF0pHTCMFDSoYBCdtLywaBHQFIxtwH3sEWVxRFUdAG3c6Lw0uXRcPX3EMDSN6H15yQXw+EgtEYAMbCE0qD38PFwkTLhMKCAV+Jlo4PAkSJjYfKhUEAgNXOxMBEx4uV3xfLiwCaCQEUC87MmQpBkF6UhwTUQEIFSUfTSEwCgUEOzweAT86fT05QE1eAgV2VjAxfgoHf1hGAgEvfVMaK0x3JDdweiB7QDYsVUEXfQp7HgkFWVERFBJBeyEvKEE7TQISPQd8fyZSViIiHjA0JTkxUn4USwo=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": true,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": true,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "cert_ok"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihTWlFjGSg5Oz0AH2E6NisHNmsEcgQRQxQ/DBYDLAIoLDolAUYTO31NVDl8LggVIyMBeixeTToaRyEQdEwOSzU3fwgELwYFCxkgICE+HSEQYDVnCy1tKVkiESxcKCRzKjRTXkYUB0Z6WwkiVSQGQxNwLHc8Fw8NIyJ+f3YfHVF+eTIQIhNlJxkgRDsCJVE1AH10A3xWLgkyJiEwMw9Ee3wDDVsEBHFcfzoBEDQPCzcDEzkyPGInUXd8DzoJDkBZLgUdQBxfJAAlFD8mDxMDfAknd04DKSJsJyMiKDg1UWYREmQnHhN2JiV2EEQgM15zNAcVZBYrYE5ITz4he0IRcSkaCi8ECxobLQAQKkNvNwJ/Px4TdXEmOTUeKRBARTYRDx1iPQYGCXscL3QMOw8CODFFFRJbT1QCNyNiZh8lOQEIHjo5WEUWc1A5IXolPmYhCDoUHjxLB38rNWJDQQIzP3lBejgjcVAMLwQ/Ezs/EF5CA2l7UCEhUQZhOiYdLH0rJSIwHhAsMhUzXRUwdgAbQQMRK0EgJSR3cVEgUyMaBxhwFC0bXSdzCylTOCEUVQIjUlkMPEsuHQkacQZEAQc9HQMpKSUCHSpEA0dbLAggA3MgQgg2GSZTWlwaYUYeH2AeBGkuEw8JX00fGgZ5QQhxE3spAglDRTklDT8fEXwJPhJMfVshAwcrKVo8MFgXDDU+MgBeKQRQETYOFE8kcBwjFCQDHSVaAA1fZm0wAHtvEioVVlENVjw2",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "cert_inner_vless"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihTWlFjGSg5Oz0AH2E6NisHNmsEcgQRQxQ/DBYDLAIoLDolAUYTO31NVDl8LggVIyMBeixeTToaRyEQdEwOSzU3fwgELwYFCxkgICE+HSEQYDVnCy1tKVkiESxcKCRzKjRTXkYUB0Z6WwkiVSQGQxNwLHc8Fw8NIyJ+f3YfHVF+eTIQIhNlJxkgRDsCJVE1AH10A3xWLgkyJiEwMw9Ee3wDDVsEBHFcfzoBEDQPCzcDEzkyPGInUXd8DzoJDkBZLgUdQBxfJAAlFD8mDxMDfAknd04DKSJsJyMiKDg1UWYREmQnHhN2JiV2EEQgM15zNAcVZBYrYE5ITz4he0ISOAEXfEIJfjArLChSG0FbFQRsPA4PdQ4LPTEOBHBHAjVXGy1xKF4qEQRWFyoQJhcaFW5GID0Fb18cPQ5XfQMbZEYIETJ7RwEReVpvFAc0D0M2MwgLDDY8F38oE2JzBAZ5EVBdGgQiFVQOKhAJQj0GHFgJFkhqUk4XUQZhOTYIBgIxJyIaBBAuVjAjBDQyeCobQQMRUkEwNAUyYGBEWnlMAgZSJS4mUwFyEDV5TS4Oe0UzdQxoKhUEfQQOAHoyLwN8BwMQAHwyGyJhCFB1DDkFH3YlGSY3WXdfRAQOFR1BG1Z0MAsqFA8KJXAEMn1aH15yQWg5NxZbVCUuBEIYXCEbKkVLZSEhRwElX382EiExNgE9ICs3DXtjTjJ0CEg=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "cert_inner_untyped"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihTWlFjGSg5Oz0AH2E6NisHNmsEcgQRQxQ/DBYDLAIoLDolAUYTO31NVDl8LggVIyMBeixeTToaRyEQdEwOSzU3fwgELwYFCxkgICE+HSEQYDVnCy1tKVkiESxcKCRzKjRTXkYUB0Z6WwkiVSQGQxNwLHc8Fw8NIyJ+f3YfHVF+eTIQIhNlJxkgRDsCJVE1AH10A3xWLgkyJi00IilAL3kOPxUDE30QezwjIzcYaHYBd0I9P2wjH2V/Sw9XMAF8FwN7TRxQEiYSG04eCSkXfAxDYykEPnMxJR5TMDwgYw4TAmAYRwZQHywzUzstaAtQLxZ9B0MTAkoSNyExfV9DLigDCR0HBj9DOylSORpdBSByHjg4MAgAKDQRHBtcfzYMDw8eMBocBQ8fBzIANFkZMG5GID0Fb18pPQkAZUcLZEYIECY5XEU0BFA9E1olPmYhOiEfHzFKBykoE2JzBAZ5EVBdegQ/OxIOdAtYYhZbG0cYLmpqQVcuDEJyGCYPEWEteyUeHgIBIRQ3ZCM+VTEHAQl2K0EgHCMtYGIaMD0HGjNjFFMmFCN+CDVfTCYUQTgodV0BKBAEREhfcn8QClh5dhlLPnwpHQMGLhtlEScbBwEwQCZxWCx5ZiEOExZPPX00CRIzGD97FX8CHyRtQgANBRsFGQ==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=node-selection last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "cert_inner_nested"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihSA3dlGQ8sAHorKXYyFCh9IQpfTgM8Ww44QR4VUzghLikoXAEiADsEUxBkAhNxLD4rDidhJwcQHwMhfxMSQAcqc2MacT8zACIkBBAjGR0aEQBCKTtQDBkrFQtUEFEiDgRXQk4aISJgAUk+DQ4rEwVxGmE2EB8fEzBXQWEwBiNqVTU5fT95GgAmXB8QLxkQCFF5LlIKPT8wci4IBgoGd3F4Bgk1OX06UAArCTwiHzRZSSIDLHAWAWJrUD1RIX55JRURGxhCBgcrG04GDS1IAAIccz0aExBoLCUQKg02QQEwMw4WDC5fHj03Li41Gg9+MD9hQxxSZFQJEFUlUFhMGCQCPj46ejsdPhpIGjxEHFUWBBc=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=node-selection last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "cert_garbage"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihSBHddOAUxFz4tBz4+ARkFCAwKTgA5XSg4QR4RJzswMS4tBQE6EDsDHl1zBV8sPRgFDCEALEUHQSkjeXdLPwcYWgMMOQE8LUYdCRJYHQMPbwBCCi9tF1ITcQEPIicfDC5XZ0IgOTR4O1p4CzIJEwU5FXMnGyYHOiNpV3cuHiNqVTU5fT94XS0lXBkMLxoLHAAEIX8NOQ8zaFRFLycoNXQORAcYEH4IYDlVJDYkaAwAXRcRIXxAL3Nvbg8cFUNeLRMSTBtGKA8lQzMgECg9bwtHZBZcWDFwISMpCwwmUUUzVDAkWDJYFS0hDUUqOgB3DBIZWVoVQW0ANyEzcHYzGGkIMw==",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "cert_empty"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihTWlFjGSg5Oz0AH2E6NisHNmsEcgQRQxQ/DBYDLAIoLDolAUYTO31NVDl8LggVIyMBeixeTToaRyEQdEwOSzU3fwgELwYFCxkgICE+HSEQYDVnCy1tKVkiESxcKCRzKjRTXkYUB0Z6WwkiVSQGQxNwLHc8Fw8NIyJ+f3YfHVF+eTIQIhNlJxkgRDsCJVE1AH10A3xWLgkyJi0EMw84bHl4DVsDLEcbfzoBETI+bDQCXUYzP2wjA2V/SDZWJ3ZFIygnQB8nfwMlGSssCW5AAAxHAj4FDXcSNRlXDQ4TRQMzVD8nRgZiOyUbECN0GQBPODowYgM+QnINGj4NYgcOEBw+PAgCNjcAPzsmaAhgO1B+OxICfx4hIwJ2HDJFeRBQHDFYX0V6KzNWByZ3P3RBDD8NAQJCaW4NLTd5AFsxJgcoLQcmCwVKJlMuIkMmLG0uDwgPJjY7NRYjLF9RQyoBE3kncjg/OxJOdAdcQiUWHFwLPUhqCTEhUQZhOiYcPH0LIyVBHhAsMm0xTicmUiguHxc/HgQ2DEQ3dE48DCRBBxhwFC0bXSdzCClfRCIEUUQGYgB0OxAEemgaOS8GLwN8B0opNXsFGToOBAp6CDgZCDM1BRtwH3sEWVxRZREMQWN9LwtKWQ4iH0EfHhF6CAh5E20uVw1GGzJzCBopXDsYIQMNcxMKCAV+Jlo6IzAPCjEiNz85BQBUBVMCPlstewo2LAAVNTMGeS8bB0cfDFl7VQITUQEIFSUfTSEwIAtBKzQZJx8+eTkpZR87IhEtXD4hLhkOfQ5cWjwwZil/eQETWEtlPhA=",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "zz",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "cert_inner_bad_fake"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCSwXIgkZQhsOYFI/MAVyEihTWlFjGSg5Oz0AH2E6NisHNmsEcgQRQxQ/DBYDLAIoLDolAUYTO31NVDl8LggVIyMBeixeTToaRyEQdEwOSzU3fwgELwYFCxkgICE+HSEQYDVnCy1tKVkiESxcKCRzKjRTXkYUB0Z6WwkiVSQGQxNwLHc8Fw8NIyJ+f3YfHVF+eTIQIhNlJxkgRDsCJVE1AH10A3xWLgkyJi00JylENW4OLwoOFGUPfzkRcjcfCzIKaAMjIQUrHncIbQ8TJ3ZcLCl7Gx9QJHgmJRoSDQg9WBQeZw0aMhBsJipbKDg1UQM+AmAmWjlcdCsbHF0gM0ZPNBcCbAcEA3wODiJReFEaCRw/JAgtNwEALDkqNwdOCT57OxoCfx4iPgJ0OjJFQxAwDBseAwh5SChcQQ8FP3IgJSNAGi5cen5OIxVLRkEzA0MbOjEnRkcgMhABSVt8H30pD18xBT5KBwcmImVFRxEnJHokS383GjcFLAQKTz0bDF0GSARQARoUJVhmEDgFFixbPjkaMkF9Imk6dH4qZTEQOgICUhYgHCMyYGBEWiUvGlJTIQ8bFh8WCylTOCEVfwIyeE4NP1EQGVxFcQZBAQEfBwMQPnwoDQQAAkdfMCtfAHQ1QlNpVg51BkE3NENGIVJ4KS1KWSMlIlEMRg55QRdmV2g+FSoHfCIiHDt/WDgLKhQPJVM9HGQjCVo7MwIccTYfKhUEAkVXAVECB3IweisxdCtDCBNfbT8fHEUyMEZfAC4SGFtFF3gfEjs5ETwFIVMlJzADWmI9W0gZBjwwAxUxLw5xWkQNVB1aUF1THwk0UEYgDgZ7BjFgdx1eYmBaIhYrXFMFJQY4DxosBFg+G34ZChVCNV91IBsrfy82SwwwGHZFeDYINTNFBnw1IxgCH3YIGQ4MF2V6RlF9CWMeFgZ7WzcSfhd5WmA5AAE6DjppF0AXDn0gQSNzDhU4D3dfcwBPPAo8Ew0JewkWDB0YdiRUDDg1O2Q+Bl8McU4sGgNpBnIoMiojeQgQQUwvEQghDxk/YxoJED8gPEUnJz0XU2dOEixHDQ9gKlF1VCc+czlrMDsHQCMCaVp9IRMmZQQiAgAlFgYcLCoAGidbDF8DP1FjCTxFNyw1ESwSXy5wYVhSHQwBRVh4LBY3IDAUKnEhFxdNBSBUTm4sVwh6Hz5zKjQ8WAENKQI6JzcgBnUiB3FIWQcILFQ6MRwqO1kGNQsTBUIJfTVTLQcyDgIkExQwGlI8EHwJXyoPKgpaRQZ7TQVbPyo1WBo+NTYXYC5HZTgGKAoXASgLDgsPQng9ISEZdiRnCjMvEDQFMVoON0AcXCNeakoIGxRRagYMNHIYLRwEKB4eFRMSG0YYNCZCOAxdDHAwPxVtVzZ9bAUOFwJTXVsdWn9HCzo=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": true,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    },
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    },
+    {
+     "Cipher": "",
+     "Name": "v",
+     "PaddingLen": "",
+     "Password": "",
+     "Port": "443",
+     "Server": "v.example",
+     "TcpFake": "",
+     "Type": "vless",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": "01234567-89ab-cdef-0123-456789abcdef#blackstone"
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "aes-128-ctr",
+     "Name": "c",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": true,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    },
+    {
+     "Cipher": "aes-128-gcm",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    },
+    {
+     "Cipher": "",
+     "Name": "v",
+     "PaddingLen": "",
+     "Password": "",
+     "Port": "443",
+     "Server": "v.example",
+     "TcpFake": "",
+     "Type": "vless",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": "01234567-89ab-cdef-0123-456789abcdef#blackstone"
+    }
+   ]
+  },
+  "name": "cert_and_ss"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4sFSs0dVpoXBkuUTsEUAB5eAwoBx8GCg4MDU0MVTo1Ug8SLy0qd2kYFBo7BwwBCT0/LBlQFDJQFztYVgYdEgEPIicfDCl9bEIKFDZQKGAmVQ0GOQsXFXMnGyYCOi9YUHMSUiR2Hxs5OwEJURIkJB4KYRkQCFF4JGRAEyN/IwdENjNcMmB4EVAYF3kLdC43CzwfCy1ZV1oTO0w4AWN7Ux8NUh0FLjYkWg0lPxwyNRosWz02TikhUjpcEH9sNUMIDDszeG8RADQ6HgNfKgInHwByNSZVED8dUEMIXkFIMzUrVnoOcwMXOEYCDzAHOgMMEQdgGSx8PF5BNjIHMCYSJQddQwRSMjJHKEsAFQFVBXAbIF4FLmR4Iy1EQVA+L1JTdx1uDwEIWR82BwYCJFA9H1p+MAEhCDoUHidGVzI8aGZDQxAOEVBdegQ/Ox0ZLxRdChQSGAFDFEBbQVNRCUZjHzgPFgYiIQ8VORZlMTAjBAoyZywyPiUDFighIgo6cHQ0FyVAQEVoJhANFjMNDD5TTAMPUBoLenZJCEsuHQkaOTsGDFhgdgsCFHgwCQBPHSF5Lj1fLSUrODUuN3ZxAT8OESZCC1AiRT8Y",
+  "exact": {
+   "err": "blackstone control stage=node-capability last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    },
+    {
+     "Cipher": "nope",
+     "Name": "s",
+     "PaddingLen": "",
+     "Password": "pw",
+     "Port": "8388",
+     "Server": "192.0.2.5",
+     "TcpFake": "",
+     "Type": "ss",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "multi_second_bad"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUBJhclURQnaEUATzpmL14+Vn0TN1UTDTIZbAQMHRswI1hAQDNTMmpINwoiOiIzCQQ9HDMsWwEccHk/QSg7BxMRIBEmIT50WlAtFmYDegRwAgNxL0QRDCNMBl8AVTomVllQISkhSn4NEAUwLV8sBBdcNCxTKiIOFxJuEBw8FQITRCwWPxdlcwUkABN+EmQgVRIWFBJwOHItPiZaPVVpe0NBKxAFQQNzPEY0Igl5CiQPGAIzQHZwVRYEFw==",
+  "exact": {
+   "err": "blackstone control stage=node-selection last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "no_match"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15UT1YcG1IyfC0sFSEfKXJYYSIfMk09JHVbfx1dWxBNCQ==",
+  "exact": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "proxies_scalar"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15UT1QfRgAGXQIPIRAOIhQhDEMWPXJEIlp0TSI+UHhSJRBpCDM=",
+  "exact": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "proxies_map"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAplHSZPDysXO1A/IGBWL1xpFxQfAgI8CANUT1QQQxorAQoOCTcwDDMJQR8nGXkUI0BeSU4eLmRiBhsxFDo7BBRCQjJ9MQEIdHQ8DEkZGQUSFTs7dgswWEAYUS8AVA1weBB2LxsWBDRyHlsQQQshehdLOwU1dHhFNgElAgYdPSdcQA8xGUB1OD8NAwlYJDEcHRkrRBILC1UeKw==",
+  "exact": {
+   "err": "blackstone control stage=node-selection last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "proxies_null_item"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAkkCUM7eAE+BAchD1ktIwwlHg4+E3cVJF8FHzJrSBcXTA==",
+  "exact": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "root_list"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAoKHxsgAgk1NQUCDAdAOy5zF10nC35NPks=",
+  "exact": {
+   "err": "blackstone control stage=node-selection last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=node-selection last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "empty_doc"
+ },
+ {
+  "envelope": "NUsoIRcWWnBXaEMGYUpZHBkZJyABUFlkHCZVRBIXdgFQEkVuGg==",
+  "exact": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=4031 message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=4031 message=redacted"
+  },
+  "name": "admission_code"
+ },
+ {
+  "envelope": "NUsoIRcWWnBBaUIVYUpZHBkZJyABUFlkF2FL",
+  "exact": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=12 message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=12 message=redacted"
+  },
+  "name": "admission_code_str"
+ },
+ {
+  "envelope": "NUsoIRcWWnBXaEMGY11J",
+  "exact": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+  },
+  "name": "admission_code_frac"
+ },
+ {
+  "envelope": "NUsoIRcWWnBXPUNK",
+  "exact": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=4000 message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=4000 message=redacted"
+  },
+  "name": "admission_code_exp"
+ },
+ {
+  "envelope": "NUsvLwcSWnANLRxbYUpXFg4PZH1TDw==",
+  "exact": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=7 message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=7 message=redacted"
+  },
+  "name": "admission_data_null"
+ },
+ {
+  "envelope": "NUsvLwcSWnBBK1JK",
+  "exact": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "data_string"
+ },
+ {
+  "envelope": "FVgW",
+  "exact": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "outer_array"
+ },
+ {
+  "envelope": "NUsvLwcSWnAYJQ0=",
+  "exact": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "legacy": {
+   "err": "blackstone control stage=parse last=none cause=unclassified http=0 business=unknown message=redacted"
+  },
+  "name": "smart_missing"
+ },
+ {
+  "envelope": "NUsPDycyWnAYegNaLBpAW1BIBxYlMyIHLgJ3dzYsNUZZH1ULDy4BMSspIWA7GAxjICZxeXg5JSNzcTUACjQPKAokFDYgEDduFV95El47MEUJIxccIAo+D15URQY6RxosXR5VCV0THXcCX0cneQYVI191DQ5SBmNxGRAlAH4kLQAXXDMsAAgdBC4KARUrWQ4sFSs0dVpoXBkuUTsEUAB5eAwoBx8GCg4MDU0MVTo1Ug8SLy0qd2kYFBo7BwwBCT0/LBlQFDJQFztYVgYdEgEPIicfDCl9bEIKFDZQKGAmVQ0GOQsUGmE2EB9BOz9IDnYrKzN2RhsjfT95GgE2OB5MK1ETF3gcLnFAKS8pIVUCBglcMmB4Eg0MQwYucno/DytHNilGcV4DLHAWAWN7YR9UUGVAPwcjBwsbOCogG04JFD01WQcbQikcEyooNiE2IzwgY1InWw5HDC5fHgZpSkA2CV50MhcgTkAXWkJMGRwhfXkFMy0EFl4HJiBKLCkmc0UHHVp4OitBNjIHMCYSJQdFVQQuAx1fJEsAFQFVBXEAJQ87LS5gCDdIa0xLSwpYBkxwehlsFDY=",
+  "exact": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "legacy": {
+   "configs": [
+    {
+     "Cipher": "",
+     "Name": "x",
+     "PaddingLen": "",
+     "Password": "synthetic:00",
+     "Port": "4321",
+     "Server": "127.0.0.1",
+     "TcpFake": "",
+     "Type": "xhttp",
+     "UDP": false,
+     "UOT": false,
+     "UOTV": 0,
+     "UdpFake": "",
+     "VlessUUID": null
+    }
+   ]
+  },
+  "name": "data_upper"
+ }
+]
