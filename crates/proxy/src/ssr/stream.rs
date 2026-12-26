@@ -10,12 +10,12 @@ use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 
 pub(super) const READ_CHUNK: usize = 32 * 1024;
 
-pub(super) trait Encode: Send + Unpin + 'static {
+pub(crate) trait Encode: Send + Unpin + 'static {
     fn encode(&mut self, out: &mut Vec<u8>, data: &[u8]) -> io::Result<()>;
 }
 
 /// Takes what it can use off `input` and leaves the start of an unfinished frame in it.
-pub(super) trait Decode: Send + Unpin + 'static {
+pub(crate) trait Decode: Send + Unpin + 'static {
     fn decode(&mut self, input: &mut BytesMut, decoded: &mut BytesMut) -> io::Result<()>;
 }
 

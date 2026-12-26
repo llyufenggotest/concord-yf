@@ -1,0 +1,61 @@
+{
+  "cert_config": {
+    "Name": "",
+    "Type": "xhttp",
+    "Server": "198.51.100.9",
+    "Port": "8443",
+    "Password": "synthetic:ff",
+    "Cipher": "",
+    "TcpFake": "",
+    "UdpFake": "",
+    "UDP": false,
+    "UOT": false,
+    "UOTV": 0
+  },
+  "cert_pem": "-----BEGIN CERTIFICATE-----\nMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAIAAAAKAAAAGgAAAIYAAACWbm9uY2UtMTJieTAwMTEyMjMzNDQ1NTY2Nzd0ZazHC94wFenkX52M76rYp1v5qofthpRjTiCLDwIGn/hWANVJooLMPDfGlDPDEKQSKPc3uyr4n5zGNWrSVJdceWKTJ+wzl922md07KaOzPvsGvGRrYx9PUzINI07Wj9acpOoESeG/32B0YGw4ODk5YWFiYmNjZGRlZWZm\n-----END CERTIFICATE-----",
+  "configs": [
+    {
+      "Name": "HK 01",
+      "Type": "ss",
+      "Server": "198.51.100.1",
+      "Port": "8388",
+      "Password": "synthetic",
+      "Cipher": "aes-128-gcm",
+      "TcpFake": "",
+      "UdpFake": "",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0
+    },
+    {
+      "Name": "JP 02",
+      "Type": "ss",
+      "Server": "198.51.100.2",
+      "Port": "9000",
+      "Password": "p2",
+      "Cipher": "aes-128-ctr",
+      "TcpFake": "",
+      "UdpFake": "",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0
+    },
+    {
+      "Name": "SG 03",
+      "Type": "xhttp",
+      "Server": "198.51.100.3",
+      "Port": "443",
+      "Password": "synthetic:0a0b",
+      "Cipher": "aes-256-ctr",
+      "TcpFake": "1603",
+      "UdpFake": "ab",
+      "UDP": true,
+      "UOT": true,
+      "UOTV": 2
+    }
+  ],
+  "envelope": "NUsvLwcSWnAYegNaLBpAW1BIByAlMyIHAAJ3dzYCFzR0KHYdJgMkJSs2DwpAHgxnQR99VXNNKSZzSDkVAgwDEwZ+PTctey0yKQQDW2YVEy1zPRJCLSsBLEVCNRAcFEwJdCglGFc+ASIsSQYwGlw1E0NAaTsQM34fTHMnLR49BzceQUgrADIYUSVRVTwfXX8EJzdMECsPZQcvVBUiTB54HDQNNDl1MzxLGUwmXRkBCVRrQCELaGdFeCokDyAFLzswFAcoOzxzBixVMxwpIy5SKwp0XRtRYjozY1pcL0UZCilKISkTQgoCJSVCATRzfGodCCsZUSYnEREaLgchQSY1f0hvJkMBBnIwGgR2FB46Fig7An5fES83Q14/exxTIA4ScxUUTjwtEEQjBGkNQBodLUJ5ADQNBxQYLxwaQxR7FQ8KRCZeGzMTBRAJVzAafgUVB1g0BwEgDS11KjB6MAwCKxUBOTEDWTcOexdzDAEBRnxFc38DLyIaBQMlHn8kc0VldDF+S14iHCQCBRAHLCkFcCMaGzNFJ1w5DgovBR4pOVISQBlgHQ9pb3MRPVB8Wy4GHRkUBBJzUQ4F",
+  "kdf": "cd971194a0f3e3584af569fe2a12ca2ddc81b3acdffdc53dfbbff40d59ccfaf6",
+  "request_enc": "EW8vDz0oPz5BCyUDOAEMHXcIMxcCL0AdJQBRCFdIfRMla1BbDkhIGwAiDydmZHhoTRtHMxcbDA0aFlBzJhoLPz5DJQ==",
+  "request_plain": "{\"energy\":false,\"fastest_ping\":{},\"id\":\"node-1\",\"strategy\":\"smart\"}"
+}

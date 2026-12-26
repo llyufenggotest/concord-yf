@@ -1,3 +1,4 @@
+mod blackstone;
 mod chunk;
 pub(crate) mod crypto;
 pub(crate) mod udp;
@@ -44,6 +45,7 @@ struct Shadowsocks {
     uot: Option<u8>,
     clock: Clock,
     view_turbo: Option<String>,
+    blackstone: Option<blackstone::Blackstone>,
 }
 
 impl Shadowsocks {
@@ -59,6 +61,21 @@ impl Shadowsocks {
         let mut stream = self.link.open(cx).await?;
         if let Some(token) = &self.view_turbo {
             stream = view_turbo::wrap(stream, token);
+        }
+        match &self.blackstone {
+            Some(blackstone::Blackstone::Stream { cipher, password }) => {
+                let mut head = Vec::new();
+                SOCKS.write(target, &mut head)?;
+                let stream = crate::ssr::blackstone_stream(stream, cipher, password)?;
+                return Ok(boxed(HeadFirst::new(stream, head), kicked));
+            }
+            Some(blackstone::Blackstone::Aead2022 { magic }) => {
+                if let Cipher::Keyed { key, context } = &self.cipher {
+                    let client = ClientStream::new(stream, context.clone(), key, target);
+                    return Ok(boxed(client.with_blackstone(*magic), kicked));
+                }
+            }
+            None => {}
         }
         Ok(match &self.cipher {
             Cipher::Keyed { key, context } => boxed(
@@ -247,6 +264,11 @@ pub(crate) fn build(
     } else {
         opts.password.as_str()
     };
+    let (password, blackstone) = if view_turbo.is_some() {
+        (password, None)
+    } else {
+        blackstone::resolve(&opts.cipher, password)?
+    };
     let cipher = match SsrCipher::chacha(&opts.cipher, password) {
         Some(_) if password.is_empty() => {
             return Err(BuildError::invalid("missing password"));
@@ -270,6 +292,7 @@ pub(crate) fn build(
         uot,
         clock: ctx.clock.clone(),
         view_turbo,
+        blackstone,
     }))
 }
 

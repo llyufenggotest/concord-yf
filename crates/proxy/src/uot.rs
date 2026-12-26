@@ -28,10 +28,22 @@ pub(crate) fn session(
     hint: &Address,
     tasks: &Tasks,
 ) -> io::Result<Arc<dyn PacketSession>> {
+    session_with(stream, version, hint, tasks, SOCKS)
+}
+
+/// [`session`] with the request address in `request_format`: sing writes SOCKS, the
+/// FlClashYF Blackstone client the UoT form of its frames.
+pub(crate) fn session_with(
+    stream: BoxStream,
+    version: u8,
+    hint: &Address,
+    tasks: &Tasks,
+    request_format: AddrFormat,
+) -> io::Result<Arc<dyn PacketSession>> {
     let mut request = Vec::new();
     if version != LEGACY_VERSION {
         request.push(0);
-        SOCKS.write(hint, &mut request)?;
+        request_format.write(hint, &mut request)?;
     }
     Ok(Arc::new(StreamSession::new(
         Box::new(HeadFirst::new(stream, request)),

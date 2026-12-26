@@ -1,3 +1,4 @@
+mod blackstone;
 mod chacha;
 mod chain;
 mod cipher;
@@ -18,7 +19,18 @@ use concord_common::{
 use concord_config::proxy::{ProxyDef, SsrOpts};
 use tokio::io::AsyncWriteExt;
 
+pub(crate) use self::blackstone::stream as blackstone_stream;
 pub(crate) use self::cipher::SsrCipher;
+pub(crate) use self::stream::{Decode as StreamDecode, Encode as StreamEncode};
+
+/// `io` under a stream codec: `encode` seals each write, `decode` opens what arrives.
+pub(crate) fn stream_codec<E: StreamEncode, D: StreamDecode>(
+    io: concord_common::BoxStream,
+    encode: E,
+    decode: D,
+) -> concord_common::BoxStream {
+    Box::new(self::stream::codec(io, encode, decode))
+}
 use self::obfs::ObfsFactory;
 use self::protocol::{PacketProtocol, ProtocolFactory};
 use crate::addr_codec::{MAX_ADDR_LEN, SOCKS};

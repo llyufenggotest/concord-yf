@@ -212,6 +212,16 @@ pub enum EncryptedWriter {
 }
 
 impl EncryptedWriter {
+    // Concord: the FlClashYF `#BLACKSTONE` AEAD-2022 request magic; other families ignore it.
+    pub fn set_blackstone_magic(&mut self, magic: [u8; 16]) {
+        #[cfg(feature = "aead-cipher-2022")]
+        if let Self::Aead2022(writer) = self {
+            writer.set_blackstone_magic(magic);
+        }
+        #[cfg(not(feature = "aead-cipher-2022"))]
+        let _ = magic;
+    }
+
     /// Create a new writer for writing encrypted data
     pub fn new(stream_ty: StreamType, method: CipherKind, key: &[u8], nonce: &[u8]) -> Self {
         if cfg!(not(feature = "aead-cipher-2022")) {
@@ -478,6 +488,11 @@ impl<S> CryptoStream<S> {
     #[inline]
     pub fn user_key(&self) -> Option<&[u8]> {
         self.dec.user_key()
+    }
+
+    // Concord: see `EncryptedWriter::set_blackstone_magic`.
+    pub fn set_blackstone_magic(&mut self, magic: [u8; 16]) {
+        self.enc.set_blackstone_magic(magic);
     }
 
     /// Get sent IV (Stream) or Salt (AEAD, AEAD2022)

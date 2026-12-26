@@ -34,7 +34,7 @@ impl StreamKind {
         }
     }
 
-    fn iv_len(self) -> usize {
+    pub(super) fn iv_len(self) -> usize {
         match self {
             StreamKind::Crate(kind) => kind.iv_len(),
             StreamKind::Chacha20 => 8,
@@ -53,7 +53,7 @@ pub(super) enum KeyStream {
 }
 
 impl KeyStream {
-    fn new(kind: StreamKind, key: &[u8], iv: &[u8]) -> io::Result<Self> {
+    pub(super) fn new(kind: StreamKind, key: &[u8], iv: &[u8]) -> io::Result<Self> {
         Ok(match kind {
             StreamKind::Crate(kind) => KeyStream::Crate(Cipher::new(kind, key, iv)),
             StreamKind::Chacha20 | StreamKind::Xchacha20 => {
@@ -62,7 +62,7 @@ impl KeyStream {
         })
     }
 
-    fn apply(&mut self, data: &mut [u8], encrypt: bool) -> io::Result<()> {
+    pub(super) fn apply(&mut self, data: &mut [u8], encrypt: bool) -> io::Result<()> {
         let ok = match self {
             KeyStream::Crate(cipher) if encrypt => {
                 cipher.encrypt_packet(data);
@@ -141,6 +141,20 @@ impl SsrCipher {
 
     pub(super) fn iv_len(&self) -> usize {
         self.kind.map_or(0, StreamKind::iv_len)
+    }
+
+    pub(super) fn kind(&self) -> Option<StreamKind> {
+        self.kind
+    }
+
+    /// Whether this is a real stream cipher, not `none`/`dummy`.
+    pub(crate) fn has_cipher(&self) -> bool {
+        self.kind.is_some()
+    }
+
+    /// The stream cipher of a Shadowsocks node (`pick` is the SSR list, which is the same set).
+    pub(crate) fn stream(name: &str, password: &str) -> Option<Self> {
+        SsrCipher::pick(name, password).ok().filter(SsrCipher::has_cipher)
     }
 
     /// `io` under the cipher, and the IV it is written with.

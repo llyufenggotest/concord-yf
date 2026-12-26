@@ -2,6 +2,7 @@
 
 pub(crate) use concord_common::addr_codec;
 mod anytls;
+mod blackstone;
 mod build;
 pub mod builtin;
 #[cfg(test)]

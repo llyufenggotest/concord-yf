@@ -955,6 +955,10 @@ The package archive checksum is `e2065b026dbe4f47048eca384adf07f693bf901050d80ab
   That relay is upstream's code, but it calls the padding helper in `src/relay/mod.rs` changed above, so a packet whose
   payload is under 900 bytes carries 1 to 900 bytes of padding and may differ in length from original 1.25.0's.
 - `Cargo.toml`, `tests/`: the `[[test]]` targets, their sources and the `env_logger` dev-dependency are removed.
+- `src/relay/tcprelay/aead_2022.rs`, `src/relay/tcprelay/crypto_io.rs`, `proxy_stream/client.rs`: FlClashYF
+  `#BLACKSTONE`. `set_blackstone_magic` on the AEAD-2022 client writer seals 16 extra bytes right after the length in
+  the first fixed request header, as the FlClashYF sing-shadowsocks2 fork does; `CryptoStream` and
+  `ProxyClientStream` forward it, and every other family and the server ignore it.
 - `.cargo_vcs_info.json`, `Cargo.lock`, `Cargo.toml.orig`: crates.io packaging metadata, omitted.
 
 ## tokio 1.54.1

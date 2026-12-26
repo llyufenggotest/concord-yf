@@ -546,6 +546,8 @@ pub struct EncryptedWriter {
     state: EncryptWriteState,
     salt: Bytes,
     request_salt: Option<Bytes>,
+    // Concord: FlClashYF `#BLACKSTONE` magic, sealed right after the length in the client request header.
+    blackstone_magic: Option<[u8; 16]>,
 }
 
 impl EncryptedWriter {
@@ -636,6 +638,14 @@ impl EncryptedWriter {
             state: EncryptWriteState::AssembleHeader,
             salt: Bytes::copy_from_slice(nonce),
             request_salt: None,
+            blackstone_magic: None,
+        }
+    }
+
+    // Concord: the FlClashYF `#BLACKSTONE` request header magic (client streams only).
+    pub fn set_blackstone_magic(&mut self, magic: [u8; 16]) {
+        if self.stream_ty == StreamType::Client {
+            self.blackstone_magic = Some(magic);
         }
     }
 
@@ -696,7 +706,8 @@ impl EncryptedWriter {
                         None => 0,
                         Some(ref salt) => salt.len(),
                     };
-                    let header_len = 1 + 8 + request_salt_len + 2 + self.cipher.tag_len();
+                    let magic_len = self.blackstone_magic.map_or(0, |magic| magic.len());
+                    let header_len = 1 + 8 + request_salt_len + 2 + magic_len + self.cipher.tag_len();
                     self.buffer.reserve(header_len);
 
                     let mbuf = &mut self.buffer.chunk_mut()[..header_len];
@@ -712,6 +723,10 @@ impl EncryptedWriter {
                         self.buffer.put_slice(salt);
                     }
                     self.buffer.put_u16(buf.len() as u16);
+                    // Concord: the Blackstone magic is sealed with the fixed header, only in the first one.
+                    if let Some(magic) = self.blackstone_magic.take() {
+                        self.buffer.put_slice(&magic);
+                    }
                     self.cipher.encrypt_packet(mbuf);
                     unsafe { self.buffer.advance_mut(self.cipher.tag_len()) };
 

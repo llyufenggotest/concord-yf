@@ -337,6 +337,12 @@ impl<S: AsyncRead + AsyncWrite + Unpin> ClientStream<S> {
             owned_write: OwnedDrain::default(),
         }
     }
+
+    /// FlClashYF `#BLACKSTONE` on AEAD-2022: the request header carries `magic`.
+    pub(crate) fn with_blackstone(mut self, magic: [u8; 16]) -> Self {
+        self.inner.set_blackstone_magic(magic);
+        self
+    }
 }
 
 impl<S: AsyncRead + AsyncWrite + Unpin> AsyncRead for ClientStream<S> {

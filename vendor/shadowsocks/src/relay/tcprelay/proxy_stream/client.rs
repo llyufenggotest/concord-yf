@@ -244,6 +244,11 @@ where
         self.stream.get_mut()
     }
 
+    /// Concord: the FlClashYF `#BLACKSTONE` AEAD-2022 request magic, set before the first write
+    pub fn set_blackstone_magic(&mut self, magic: [u8; 16]) {
+        self.stream.set_blackstone_magic(magic);
+    }
+
     // Concord: leave the target-address handshake on its existing buffered path.
     pub fn can_encrypt_in_place(&self) -> bool {
         matches!(self.writer_state, ProxyClientStreamWriteState::Connected) && self.stream.can_encrypt_in_place()
