@@ -32,6 +32,7 @@ pub enum OutboundKind {
     Naive,
     TrustTunnel,
     EasyTier,
+    Oppa,
 }
 
 impl OutboundKind {
@@ -68,6 +69,7 @@ impl OutboundKind {
             OutboundKind::Naive => "Naive",
             OutboundKind::TrustTunnel => "TrustTunnel",
             OutboundKind::EasyTier => "EasyTier",
+            OutboundKind::Oppa => "Oppa",
         }
     }
 
@@ -109,7 +111,8 @@ impl OutboundKind {
             | OutboundKind::AnyTls
             | OutboundKind::ShadowQuic
             | OutboundKind::Naive
-            | OutboundKind::TrustTunnel => false,
+            | OutboundKind::TrustTunnel
+            | OutboundKind::Oppa => false,
         }
     }
 }

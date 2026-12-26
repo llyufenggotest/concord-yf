@@ -31,6 +31,7 @@ pub enum ProxyKind {
     Naive(Box<NaiveOpts>),
     TrustTunnel(Box<TrustTunnelOpts>),
     EasyTier(Box<EasyTierOpts>),
+    Oppa(Box<OppaOpts>),
 }
 
 impl ProxyKind {
@@ -63,6 +64,7 @@ impl ProxyKind {
             ProxyKind::Naive(_) => OutboundKind::Naive,
             ProxyKind::TrustTunnel(_) => OutboundKind::TrustTunnel,
             ProxyKind::EasyTier(_) => OutboundKind::EasyTier,
+            ProxyKind::Oppa(_) => OutboundKind::Oppa,
         }
     }
 
@@ -94,6 +96,7 @@ impl ProxyKind {
             ProxyKind::Naive(_) => "naive",
             ProxyKind::TrustTunnel(_) => "trusttunnel",
             ProxyKind::EasyTier(_) => "easytier",
+            ProxyKind::Oppa(_) => "oppa",
         }
     }
 
@@ -106,6 +109,7 @@ impl ProxyKind {
             | ProxyKind::WireGuard(_)
             | ProxyKind::EasyTier(_) => None,
             ProxyKind::Masque(o) => Some((&o.server, o.port)),
+            ProxyKind::Oppa(o) => Some((&o.server, o.port)),
             ProxyKind::OpenVpn(o) => Some((&o.server, o.port)),
 
             ProxyKind::Ss(o) => Some((&o.server, o.port)),

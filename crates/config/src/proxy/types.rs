@@ -452,6 +452,15 @@ pub struct TuicOpts {
     pub udp_over_stream_version: u8,
 }
 
+/// FlClashYF Oppa.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct OppaOpts {
+    pub server: String,
+    pub port: u16,
+    pub password: String,
+    pub tls: TlsOpts,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct AnyTlsOpts {
     pub server: String,

@@ -5,7 +5,7 @@ use self::ss::parse_ss;
 mod tls;
 pub use self::tls::decode_ech_config;
 use self::tls::{
-    ech_opts, ignore_ws_reality, jls_auth, jls_opts, jls_plugin, plain_tls, reality_opts,
+    certificates, ech_opts, ignore_ws_reality, jls_auth, jls_opts, jls_plugin, plain_tls, reality_opts,
     shadow_tls_layer, tls_opts, tls_without_reality,
 };
 mod easytier;
@@ -60,6 +60,7 @@ pub const T1_PROXY_TYPES: &[&str] = &[
     "naive",
     "easytier",
     "trusttunnel",
+    "oppa",
 ];
 pub const T2_PROXY_TYPES: &[&str] = &["tailscale", "zerotier", "sudoku"];
 
@@ -254,6 +255,7 @@ fn parse_typed(
         "naive" => ProxyKind::Naive(Box::new(naive::parse(f)?)),
         "trusttunnel" => ProxyKind::TrustTunnel(Box::new(trusttunnel::parse(f)?)),
         "easytier" => ProxyKind::EasyTier(Box::new(easytier::parse(f)?)),
+        "oppa" => ProxyKind::Oppa(Box::new(parse_oppa(f)?)),
         _ => return quarantine(format!("unknown proxy type '{type_name}'")),
     };
     if let ProxyKind::Trojan(opts) = &kind
@@ -519,6 +521,25 @@ fn parse_anytls(f: &mut Fields<'_>) -> R<AnyTlsOpts> {
         tls,
         client_metadata: f.string("client-metadata")?,
         disable_reuse: f.boolean("disable-reuse")?,
+    })
+}
+
+fn parse_oppa(f: &mut Fields<'_>) -> R<OppaOpts> {
+    let (server, port) = server_port(f)?;
+    let password = f.req_string("password")?;
+    let mut tls = certificates(f)?;
+    tls.server_name = f.string("sni")?;
+    tls.enabled = true;
+    if f.i64("pre-connect")? < 0 {
+        return Err(Fail::Hard(ConfigError::new(
+            "Oppa pre-connect must not be negative",
+        )));
+    }
+    Ok(OppaOpts {
+        server,
+        port,
+        password,
+        tls,
     })
 }
 

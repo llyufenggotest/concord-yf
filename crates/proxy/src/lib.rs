@@ -22,6 +22,7 @@ mod mieru;
 mod naive;
 mod node;
 mod openvpn;
+mod oppa;
 mod quic;
 mod reject;
 mod rematch;
