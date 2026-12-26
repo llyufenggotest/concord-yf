@@ -61,6 +61,8 @@ pub const T1_PROXY_TYPES: &[&str] = &[
     "easytier",
     "trusttunnel",
     "oppa",
+    "xhttp",
+    "Blackstone",
 ];
 pub const T2_PROXY_TYPES: &[&str] = &["tailscale", "zerotier", "sudoku"];
 
@@ -256,6 +258,7 @@ fn parse_typed(
         "trusttunnel" => ProxyKind::TrustTunnel(Box::new(trusttunnel::parse(f)?)),
         "easytier" => ProxyKind::EasyTier(Box::new(easytier::parse(f)?)),
         "oppa" => ProxyKind::Oppa(Box::new(parse_oppa(f)?)),
+        "xhttp" | "Blackstone" => ProxyKind::Blackstone(Box::new(parse_blackstone(f, type_name)?)),
         _ => return quarantine(format!("unknown proxy type '{type_name}'")),
     };
     if let ProxyKind::Trojan(opts) = &kind
@@ -540,6 +543,38 @@ fn parse_oppa(f: &mut Fields<'_>) -> R<OppaOpts> {
         port,
         password,
         tls,
+    })
+}
+
+/// Go `adapter/parser.go` case `"Blackstone", "xhttp"`: the device pair is checked on the raw
+/// mapping, as spelled, before the decoder reads the option.
+fn parse_blackstone(f: &mut Fields<'_>, type_name: &str) -> R<BlackstoneOpts> {
+    for key in ["device_id", "device_name"] {
+        if let Some(value) = f.exact_raw(key)
+            && !value.as_str().is_some_and(|text| !text.trim().is_empty())
+        {
+            return Err(Fail::Hard(ConfigError::new(format!(
+                "Blackstone {key} must be a non-empty string"
+            ))));
+        }
+    }
+    let has_id = f.exact_raw("device_id").is_some();
+    let has_name = f.exact_raw("device_name").is_some();
+    let legacy_xhttp = type_name == "xhttp";
+    if has_id != has_name || (!legacy_xhttp && !has_id) {
+        return Err(Fail::Hard(ConfigError::new(
+            "Blackstone requires both device_id and device_name",
+        )));
+    }
+    let (server, port) = server_port(f)?;
+    Ok(BlackstoneOpts {
+        server,
+        port,
+        password: f.req_string("password")?,
+        node_id: f.req_string("node-id")?,
+        device_id: f.string("device-id")?,
+        device_name: f.string("device-name")?,
+        legacy_xhttp,
     })
 }
 
@@ -832,6 +867,97 @@ fn finish_snell_ech_tls(out: &mut SnellOpts) -> R<()> {
         out.identity = Some(true);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod blackstone_tests {
+    use serde_json::json;
+
+    use super::*;
+
+    fn node(extra: serde_json::Value) -> std::result::Result<BlackstoneOpts, String> {
+        let mut map = json!({"name": "b", "server": "bs.example", "port": 443,
+            "password": "pw", "node-id": "42"})
+        .as_object()
+        .cloned()
+        .unwrap_or_default();
+        map.extend(extra.as_object().cloned().unwrap_or_default());
+        match parse_proxy(&map, &Capabilities::full()) {
+            Ok(ProxyParse::Ok(def)) => match def.kind {
+                ProxyKind::Blackstone(opts) => Ok(*opts),
+                other => Err(format!("{other:?}")),
+            },
+            Ok(other) => Err(format!("{other:?}")),
+            Err(err) => Err(err.to_string()),
+        }
+    }
+
+    #[test]
+    fn blackstone_reads_every_go_field() {
+        let opts = node(json!({"type": "Blackstone", "device_id": "dev-1", "device_name": "Pixel"}))
+            .unwrap();
+        assert_eq!(
+            opts,
+            BlackstoneOpts {
+                server: "bs.example".into(),
+                port: 443,
+                password: "pw".into(),
+                node_id: "42".into(),
+                device_id: "dev-1".into(),
+                device_name: "Pixel".into(),
+                legacy_xhttp: false,
+            }
+        );
+        let kind = ProxyKind::Blackstone(Box::new(opts));
+        assert_eq!(kind.type_name(), "Blackstone");
+        assert_eq!(kind.outbound_kind().wire_name(), "Blackstone");
+        assert_eq!(kind.server(), Some(("bs.example", 443)));
+    }
+
+    #[test]
+    fn legacy_xhttp_may_omit_the_device_pair() {
+        let opts = node(json!({"type": "xhttp", "node-id": 7})).unwrap();
+        assert!(opts.legacy_xhttp);
+        assert_eq!(opts.node_id, "7");
+        assert!(opts.device_id.is_empty() && opts.device_name.is_empty());
+        assert_eq!(ProxyKind::Blackstone(Box::new(opts)).type_name(), "xhttp");
+        // The decoder still folds `-` spellings, which the raw-mapping check does not see.
+        let folded = node(json!({"type": "xhttp", "device-id": "d", "device-name": "n"})).unwrap();
+        assert_eq!((folded.device_id.as_str(), folded.device_name.as_str()), ("d", "n"));
+    }
+
+    #[test]
+    fn device_pair_follows_the_go_parser_checks() {
+        const PAIR: &str = "Blackstone requires both device_id and device_name";
+        assert_eq!(node(json!({"type": "Blackstone"})).unwrap_err(), PAIR);
+        assert_eq!(
+            node(json!({"type": "Blackstone", "device-id": "d", "device-name": "n"})).unwrap_err(),
+            PAIR
+        );
+        assert_eq!(node(json!({"type": "xhttp", "device_id": "d"})).unwrap_err(), PAIR);
+        assert_eq!(node(json!({"type": "Blackstone", "device_name": "n"})).unwrap_err(), PAIR);
+        for bad in [json!(""), json!(" \t"), json!(5), json!(null), json!(["d"])] {
+            let err = node(json!({"type": "xhttp", "device_id": bad, "device_name": "n"}))
+                .unwrap_err();
+            assert_eq!(err, "Blackstone device_id must be a non-empty string");
+            let err = node(json!({"type": "Blackstone", "device_id": "d", "device_name": bad}))
+                .unwrap_err();
+            assert_eq!(err, "Blackstone device_name must be a non-empty string");
+        }
+    }
+
+    #[test]
+    fn node_id_and_password_are_required() {
+        let mut map = json!({"name": "b", "type": "xhttp", "server": "s", "port": 1})
+            .as_object()
+            .cloned()
+            .unwrap_or_default();
+        let err = parse_proxy(&map, &Capabilities::full()).unwrap_err().to_string();
+        assert!(err.contains("node-id") && err.contains("password"), "{err}");
+        map.insert("password".into(), json!("p"));
+        map.insert("node-id".into(), json!("1"));
+        assert!(matches!(parse_proxy(&map, &Capabilities::full()), Ok(ProxyParse::Ok(_))));
+    }
 }
 
 #[cfg(test)]

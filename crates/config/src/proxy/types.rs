@@ -452,6 +452,21 @@ pub struct TuicOpts {
     pub udp_over_stream_version: u8,
 }
 
+/// FlClashYF dynamic Blackstone node (Go `XHttpOption`): type `Blackstone`, or the legacy
+/// `xhttp` spelling, which may omit the device pair.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct BlackstoneOpts {
+    pub server: String,
+    pub port: u16,
+    pub password: String,
+    pub node_id: String,
+    /// Empty unless the node carries both `device_id` and `device_name`.
+    pub device_id: String,
+    pub device_name: String,
+    /// Written as `type: xhttp`.
+    pub legacy_xhttp: bool,
+}
+
 /// FlClashYF Oppa.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct OppaOpts {

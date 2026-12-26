@@ -32,6 +32,7 @@ pub enum ProxyKind {
     TrustTunnel(Box<TrustTunnelOpts>),
     EasyTier(Box<EasyTierOpts>),
     Oppa(Box<OppaOpts>),
+    Blackstone(Box<BlackstoneOpts>),
 }
 
 impl ProxyKind {
@@ -65,6 +66,7 @@ impl ProxyKind {
             ProxyKind::TrustTunnel(_) => OutboundKind::TrustTunnel,
             ProxyKind::EasyTier(_) => OutboundKind::EasyTier,
             ProxyKind::Oppa(_) => OutboundKind::Oppa,
+            ProxyKind::Blackstone(_) => OutboundKind::Blackstone,
         }
     }
 
@@ -97,6 +99,8 @@ impl ProxyKind {
             ProxyKind::TrustTunnel(_) => "trusttunnel",
             ProxyKind::EasyTier(_) => "easytier",
             ProxyKind::Oppa(_) => "oppa",
+            ProxyKind::Blackstone(o) if o.legacy_xhttp => "xhttp",
+            ProxyKind::Blackstone(_) => "Blackstone",
         }
     }
 
@@ -110,6 +114,7 @@ impl ProxyKind {
             | ProxyKind::EasyTier(_) => None,
             ProxyKind::Masque(o) => Some((&o.server, o.port)),
             ProxyKind::Oppa(o) => Some((&o.server, o.port)),
+            ProxyKind::Blackstone(o) => Some((&o.server, o.port)),
             ProxyKind::OpenVpn(o) => Some((&o.server, o.port)),
 
             ProxyKind::Ss(o) => Some((&o.server, o.port)),

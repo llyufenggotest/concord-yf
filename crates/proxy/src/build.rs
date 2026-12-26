@@ -61,5 +61,9 @@ fn build_kind(def: &ProxyDef, ctx: &BuildCtx) -> Result<Arc<dyn Outbound>, Build
         ProxyKind::Mieru(opts) => crate::mieru::build(def, opts, ctx),
         ProxyKind::EasyTier(opts) => crate::easytier::build(def, opts, ctx),
         ProxyKind::Oppa(opts) => crate::oppa::build(def, opts, ctx),
+        // FlClashYF T7b3 builds the dynamic node; until then a profile reports it, not drops it.
+        ProxyKind::Blackstone(_) => Err(BuildError::invalid(
+            "Blackstone dynamic node is not wired into this core build yet",
+        )),
     }
 }

@@ -330,6 +330,12 @@ impl<'a> Fields<'a> {
         self.lookup(key)
     }
 
+    /// The value under `key` exactly as spelled, null included, without case or `_` folding:
+    /// what a Go `mapping[key]` lookup sees before the decoder runs.
+    pub(crate) fn exact_raw(&self, key: &str) -> Option<&'a Value> {
+        self.map.get(key)
+    }
+
     fn mismatch(&self, key: &str, expected: &str, value: &Value) -> ConfigError {
         ConfigError::new(format!(
             "'{}' expected type '{expected}', got unconvertible type '{}'",

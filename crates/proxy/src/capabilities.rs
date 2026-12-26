@@ -32,6 +32,9 @@ fn minimal(kind: &str) -> Value {
         "snell" => json!({"psk": "p"}),
         "ssh" => json!({"username": "u", "password": "p"}),
         "mieru" => json!({"transport": "TCP", "username": "u", "password": "p"}),
+        "xhttp" | "Blackstone" => {
+            json!({"password": "p", "node-id": "1", "device_id": "d", "device_name": "n"})
+        }
         "easytier" => json!({"network-name": "n", "peers": ["tcp://127.0.0.1:1"]}),
         _ => json!({}),
     };
