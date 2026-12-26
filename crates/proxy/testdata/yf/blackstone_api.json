@@ -1,0 +1,864 @@
+{
+ "requests": [
+  {
+   "body": "{\"data\":\"EW8vDz0oPz5BCyUDOAEMHXcIMxcCL0AdJQBRCFdIfRMla1BbDkhIGwAiDydmZHhoTRtHMxcbDA0aFlBzJhoLPz5DJQ==\"}",
+   "device_id": "",
+   "device_name": "",
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted",
+   "headers": {
+    "Content-Type": [
+     "application/json"
+    ],
+    "User-Agent": [
+     "okhttp/4.9.2"
+    ],
+    "X-Header": [
+     "EW8STBsSHQQoHA4tFjsldHdUcB8qaFoaKB9XEmxIfRwqMhceNkgbSisgHi4qITU2M0oJJxcDGg9PaEgzIBkOIS8oHAZ6fT8TIA05XAFULB09Bx05HQgUFEoJWQ4bSiVlXhAyRzZ8OAQoB2YbGwkqSgljOgoHBRVbSnx1Ow8jJRc3egwFTnt1UmI0Sx13Nn8tMg99PTM2cSNiSH1KPSNFAFNfFwhbeQl3e2xqcU1EERlbIDpHNXE4Ahw4JG9wQ2tqemtBaW42HT8sYgEvHzRUcBFYTUcBVQZdc1FoZV4QMkcmdiUIJWBxdyk9ARxbJAIGCkcXWwE0O1UX"
+    ],
+    "X-Platform": [
+     "android"
+    ],
+    "X-Version": [
+     "520"
+    ]
+   },
+   "host": "g.just4test.xyz",
+   "method": "POST",
+   "name": "legacy_plain",
+   "node": "node-1",
+   "path": "/api/v3/proxy/config",
+   "scheme": "https",
+   "token": "synthetic-token",
+   "ts": "1779367490",
+   "url_host": "104.21.41.69",
+   "x_header": "EW8STBsSHQQoHA4tFjsldHdUcB8qaFoaKB9XEmxIfRwqMhceNkgbSisgHi4qITU2M0oJJxcDGg9PaEgzIBkOIS8oHAZ6fT8TIA05XAFULB09Bx05HQgUFEoJWQ4bSiVlXhAyRzZ8OAQoB2YbGwkqSgljOgoHBRVbSnx1Ow8jJRc3egwFTnt1UmI0Sx13Nn8tMg99PTM2cSNiSH1KPSNFAFNfFwhbeQl3e2xqcU1EERlbIDpHNXE4Ahw4JG9wQ2tqemtBaW42HT8sYgEvHzRUcBFYTUcBVQZdc1FoZV4QMkcmdiUIJWBxdyk9ARxbJAIGCkcXWwE0O1UX",
+   "x_header_plain": "{\"X-CHECK-MOBILE\":\"{\\\"isRoot\\\":true,\\\"isEmulator\\\":false,\\\"bundleID\\\":\\\"com.heysocks.android\\\"}\",\"X-DEVICE-NAME\":\"Lenovo - Lenovo TB-J606F\",\"X-IDENTIFIER\":\"ed7295e154b50905\",\"X-OS-VERSION\":\"30\",\"X-TIMESTAMP\":\"1779367490\",\"X-TOKEN\":\"synthetic-token\"}"
+  },
+  {
+   "body": "{\"data\":\"EW8vDz0oPz5BCyUDOAEMHXcIMxcCL0AdJQBRCFdIfRMla1BbDkhIGw8RHnJ7ZjkmMx0DcUUKNR9TBFhnCVU2EWWi8QYtdVMDez4hQFkDbBEOBiosbwcmBGQTAFp3WXprUEEeGBNNCyoSYHF3KSkOGkdjCw==\"}",
+   "device_id": "",
+   "device_name": "",
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted",
+   "headers": {
+    "Content-Type": [
+     "application/json"
+    ],
+    "User-Agent": [
+     "okhttp/4.9.2"
+    ],
+    "X-Header": [
+     "EW8STBsSHQQoHA4tFjsldHdUcB8qaFoaKB9XEmxIfRwqMhceNkgbSisgHi4qITU2M0oJJxcDGg9PaEgzIBkOIS8oHAZ6fT8TIA05XAFULB09Bx05HQgUFEoJWQ4bSiVlXhAyRzZ8OAQoB2YbGwkqSgljOgoHBRVbSnx1Ow8jJRc3egwFTnt1UmI0Sx13Nn8tMg99PTM2cSNiSH1KPSNFAFNfFwhbeQl3e2xqcU1EERlbIDpHNXE4Ahw4JG9wQ2tqemtBaW42HT8sYgEvHzRUcBFYTUcBVQZdc1FoZV4QMkcmdiUIJWBxdy4YGlgDchUzHFpTBlwNIEdafi9DJQ=="
+    ],
+    "X-Platform": [
+     "android"
+    ],
+    "X-Version": [
+     "520"
+    ]
+   },
+   "host": "g.just4test.xyz",
+   "method": "POST",
+   "name": "legacy_special",
+   "node": "a\u003cb\u003e\u0026\"\\/é\u2028\u2029\b\f\n\t\u0001",
+   "path": "/api/v3/proxy/config",
+   "scheme": "https",
+   "token": "t\u003c\u0026\u003e",
+   "ts": "1779367490",
+   "url_host": "104.21.41.69",
+   "x_header": "EW8STBsSHQQoHA4tFjsldHdUcB8qaFoaKB9XEmxIfRwqMhceNkgbSisgHi4qITU2M0oJJxcDGg9PaEgzIBkOIS8oHAZ6fT8TIA05XAFULB09Bx05HQgUFEoJWQ4bSiVlXhAyRzZ8OAQoB2YbGwkqSgljOgoHBRVbSnx1Ow8jJRc3egwFTnt1UmI0Sx13Nn8tMg99PTM2cSNiSH1KPSNFAFNfFwhbeQl3e2xqcU1EERlbIDpHNXE4Ahw4JG9wQ2tqemtBaW42HT8sYgEvHzRUcBFYTUcBVQZdc1FoZV4QMkcmdiUIJWBxdy4YGlgDchUzHFpTBlwNIEdafi9DJQ==",
+   "x_header_plain": "{\"X-CHECK-MOBILE\":\"{\\\"isRoot\\\":true,\\\"isEmulator\\\":false,\\\"bundleID\\\":\\\"com.heysocks.android\\\"}\",\"X-DEVICE-NAME\":\"Lenovo - Lenovo TB-J606F\",\"X-IDENTIFIER\":\"ed7295e154b50905\",\"X-OS-VERSION\":\"30\",\"X-TIMESTAMP\":\"1779367490\",\"X-TOKEN\":\"t\\u003c\\u0026\\u003e\"}"
+  },
+  {
+   "body": "{\"data\":\"EW8vDz0oPz5BCyUDOAEMHXcIMxcCL0AdJQBRCFdIfRMla1BbDkhIGwAiDydmZ3hoTRtHMxcbDA0aFlBzJhoLPz5DJQ==\"}",
+   "device_id": "synthetic-id",
+   "device_name": "synthetic-name",
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted",
+   "headers": {
+    "Accept": [
+     "application/json, text/plain, */*"
+    ],
+    "Accept-Language": [
+     "zh_CN"
+    ],
+    "Content-Type": [
+     "application/json"
+    ],
+    "User-Agent": [
+     "okhttp/4.9.2"
+    ],
+    "X-Header": [
+     "EW8STBkYERRBC2EDJh9fBXgYagVaK0EEHxFaDx0ccAl0JgBfDwsQUExhSRpmFw8KKyR2bD8rS1BBFkZzDVopBQ8iE3cVCCF4Dyd2SEtKCUw7FyQlXB0mUgISQh8iRARlG0EvBwdVDzkEMBd3YCIOBEAkWjNLCBZaDj0wPi4RaFsEeDsoDh8rBy0BBlI+HXwFGC5BBhMUZERNSGtKAGoxfT8kJms3YCgNDxB4fk0rfWNaTTFHJ3E8GBYyRwMLLB14YmUQSC0WPBcdWDZDPAUbLxFFWCgVL3QvCTwRATt3OEhIGx00BTYjMC4tDEVaJVRDSzJOfSQCATYmARgkHh8KFSZjYVh2BwdaOwElClRmETFXOWs2ElBlSnRlKh8mJTN9KwlJeGkzOygcDRFtVDdEJTAZPBQHJCMCBENieGt3QR1hOnkhJmQHLRdGTGhINVgdTgxRGDc0en0uEA0aLhtCEUkxOTQ5MQE0EXsqTQ4aPxYXc3lVMmAeKBUfCxMifBNAblBYBmxWYVZBegdaWFwaPh0+CCMdCVAISBkLVxolDjYiNncwAANWL1QS"
+    ],
+    "X-Platform": [
+     "android"
+    ],
+    "X-Version": [
+     "540"
+    ]
+   },
+   "host": "cdn.heysocks.life",
+   "method": "POST",
+   "name": "device_plain",
+   "node": "node-2",
+   "path": "/api/v3/proxy/config",
+   "scheme": "https",
+   "token": "synthetic-token",
+   "ts": "1798327043",
+   "url_host": "cdn.heysocks.life",
+   "x_header": "EW8STBkYERRBC2EDJh9fBXgYagVaK0EEHxFaDx0ccAl0JgBfDwsQUExhSRpmFw8KKyR2bD8rS1BBFkZzDVopBQ8iE3cVCCF4Dyd2SEtKCUw7FyQlXB0mUgISQh8iRARlG0EvBwdVDzkEMBd3YCIOBEAkWjNLCBZaDj0wPi4RaFsEeDsoDh8rBy0BBlI+HXwFGC5BBhMUZERNSGtKAGoxfT8kJms3YCgNDxB4fk0rfWNaTTFHJ3E8GBYyRwMLLB14YmUQSC0WPBcdWDZDPAUbLxFFWCgVL3QvCTwRATt3OEhIGx00BTYjMC4tDEVaJVRDSzJOfSQCATYmARgkHh8KFSZjYVh2BwdaOwElClRmETFXOWs2ElBlSnRlKh8mJTN9KwlJeGkzOygcDRFtVDdEJTAZPBQHJCMCBENieGt3QR1hOnkhJmQHLRdGTGhINVgdTgxRGDc0en0uEA0aLhtCEUkxOTQ5MQE0EXsqTQ4aPxYXc3lVMmAeKBUfCxMifBNAblBYBmxWYVZBegdaWFwaPh0+CCMdCVAISBkLVxolDjYiNncwAANWL1QS",
+   "x_header_plain": "{\"X-ABIS\":\"arm64-v8a,armeabi-v7a,armeabi\",\"X-BUNDLE-ID\":\"\",\"X-CHECK-MOBILE\":\"{\\\"isRoot\\\":true,\\\"isEmulator\\\":false,\\\"bundleID\\\":\\\"com.heysocks.android\\\"}\",\"X-COUNTRY-CODE\":\"CN\",\"X-DEVICE-NAME\":\"synthetic-name\",\"X-IDENTIFIER\":\"synthetic-id\",\"X-INSTALLREFERRER\":\"unknown\",\"X-ISP\":\"\",\"X-LOADED\":\"false\",\"X-OS-VERSION\":\"30\",\"X-SOURCE\":\"{\\\"mvjarp\\\":\\\"gp\\\",\\\"sracun\\\":\\\"gp\\\"}\",\"X-TIMESTAMP\":\"1798327043\",\"X-TOKEN\":\"synthetic-token\"}"
+  },
+  {
+   "body": "{\"data\":\"EW8vDz0oPz5BCyUDOAEMHXcIMxcCL0AdJQBRCFdIfRMla1BbDkhIGwARHnJ7Z2xmQ0pANQQOHQ8ETUhrdwQHLDgVeic=\"}",
+   "device_id": "id\u0026\u003c\u003e\"",
+   "device_name": "Lenovo - Lenovo TB-J606F é\u2028\u001f",
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted",
+   "headers": {
+    "Accept": [
+     "application/json, text/plain, */*"
+    ],
+    "Accept-Language": [
+     "zh_CN"
+    ],
+    "Content-Type": [
+     "application/json"
+    ],
+    "User-Agent": [
+     "okhttp/4.9.2"
+    ],
+    "X-Header": [
+     "EW8STBkYERRBC2EDJh9fBXgYagVaK0EEHxFaDx0ccAl0JgBfDwsQUExhSRpmFw8KKyR2bD8rS1BBFkZzDVopBQ8iE3cVCCF4Dyd2SEtKCUw7FyQlXB0mUgISQh8iRARlG0EvBwdVDzkEMBd3YCIOBEAkWjNLCBZaDj0wPi4RaFsEeDsoDh8rBy0BBlI+HXwFGC5BBhMUZERNSGtKAGoxfT8kJms3YCgNDxB4fk0rfWNaTTFHJ3E8GBYyRwMLLB14YmUvVC0NIh1JHHUiNwoZPFxJLjIVLAZacS54hNtuH1hCC1YRHnJ7ZDxmQ0prbD8rLCQ3fSwYECVId2gIPAYtd1MDdT4hQlkCNjInVEZ5VjVYUhREaEcOJgsTM34mODd/Kx85Bxl3YGYaBlgvGRgHSE8WMnwcJDpvcEN6dnofTn0MIxA3LRNvTDQFGjlWS1ZSYEt/OWo+HRUheyUkUANMfltgZ3cCaTwnZhM1KktQQU82czgBACw4EQR4YhtBVjM+dl41EyYcMwcDJG9LQCwaAUA2ZRV6a1BqRz47dCsePwMGBXh+TVkEeE5cW11TAFlzeVUyYB4uEx8WZVkTNw0/LhwDZVxrRgs="
+    ],
+    "X-Platform": [
+     "android"
+    ],
+    "X-Version": [
+     "540"
+    ]
+   },
+   "host": "cdn.heysocks.life",
+   "method": "POST",
+   "name": "device_special",
+   "node": "n\u0026",
+   "path": "/api/v3/proxy/config",
+   "scheme": "https",
+   "token": "tok\u2029",
+   "ts": "1798327043",
+   "url_host": "cdn.heysocks.life",
+   "x_header": "EW8STBkYERRBC2EDJh9fBXgYagVaK0EEHxFaDx0ccAl0JgBfDwsQUExhSRpmFw8KKyR2bD8rS1BBFkZzDVopBQ8iE3cVCCF4Dyd2SEtKCUw7FyQlXB0mUgISQh8iRARlG0EvBwdVDzkEMBd3YCIOBEAkWjNLCBZaDj0wPi4RaFsEeDsoDh8rBy0BBlI+HXwFGC5BBhMUZERNSGtKAGoxfT8kJms3YCgNDxB4fk0rfWNaTTFHJ3E8GBYyRwMLLB14YmUvVC0NIh1JHHUiNwoZPFxJLjIVLAZacS54hNtuH1hCC1YRHnJ7ZDxmQ0prbD8rLCQ3fSwYECVId2gIPAYtd1MDdT4hQlkCNjInVEZ5VjVYUhREaEcOJgsTM34mODd/Kx85Bxl3YGYaBlgvGRgHSE8WMnwcJDpvcEN6dnofTn0MIxA3LRNvTDQFGjlWS1ZSYEt/OWo+HRUheyUkUANMfltgZ3cCaTwnZhM1KktQQU82czgBACw4EQR4YhtBVjM+dl41EyYcMwcDJG9LQCwaAUA2ZRV6a1BqRz47dCsePwMGBXh+TVkEeE5cW11TAFlzeVUyYB4uEx8WZVkTNw0/LhwDZVxrRgs=",
+   "x_header_plain": "{\"X-ABIS\":\"arm64-v8a,armeabi-v7a,armeabi\",\"X-BUNDLE-ID\":\"\",\"X-CHECK-MOBILE\":\"{\\\"isRoot\\\":true,\\\"isEmulator\\\":false,\\\"bundleID\\\":\\\"com.heysocks.android\\\"}\",\"X-COUNTRY-CODE\":\"CN\",\"X-DEVICE-NAME\":\"Lenovo - Lenovo TB-J606F é\\u2028\\u001f\",\"X-IDENTIFIER\":\"id\\u0026\\u003c\\u003e\\\"\",\"X-INSTALLREFERRER\":\"unknown\",\"X-ISP\":\"\",\"X-LOADED\":\"false\",\"X-OS-VERSION\":\"30\",\"X-SOURCE\":\"{\\\"mvjarp\\\":\\\"gp\\\",\\\"sracun\\\":\\\"gp\\\"}\",\"X-TIMESTAMP\":\"1798327043\",\"X-TOKEN\":\"tok\\u2029\"}"
+  },
+  {
+   "body": "{\"data\":\"EW8vDz0oPz5BCyUDOAEMHXcIMxcCL0AdJQBRCFdIfRMla1BbDkhIGwAiDydmZnhoTRtHMxcbDA0aFlBzJhoLPz5DJQ==\"}",
+   "device_id": "synthetic-id",
+   "device_name": "",
+   "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted",
+   "headers": {
+    "Content-Type": [
+     "application/json"
+    ],
+    "User-Agent": [
+     "okhttp/4.9.2"
+    ],
+    "X-Header": [
+     "EW8STBsSHQQoHA4tFjsldHdUcB8qaFoaKB9XEmxIfRwqMhceNkgbSisgHi4qITU2M0oJJxcDGg9PaEgzIBkOIS8oHAZ6fT8TIA05XAFULB09Bx05HQgUFEoJWQ4bSiVlXhAyRzZ8OAQoB2YbGwkqSgljOgoHBRVbSnx1Ow8jJRc3egwFTnt1UmI0Sx13Nn8tMg99PTM2cSNiSH1KPSNFAFNfFwhbeQl3e2xqcU1EERlbIDpHNXE4Ahw4JG9wQ2tqemtBaW42HT8sYgEvHzRUcBFYTUcBVQZdc1FoZV4QMkcmdiUIJWBxdyk9ARxbJAIGCkcXWwE0O1UX"
+    ],
+    "X-Platform": [
+     "android"
+    ],
+    "X-Version": [
+     "520"
+    ]
+   },
+   "host": "g.just4test.xyz",
+   "method": "POST",
+   "name": "device_half",
+   "node": "node-3",
+   "path": "/api/v3/proxy/config",
+   "scheme": "https",
+   "token": "synthetic-token",
+   "ts": "1779367490",
+   "url_host": "104.21.41.69",
+   "x_header": "EW8STBsSHQQoHA4tFjsldHdUcB8qaFoaKB9XEmxIfRwqMhceNkgbSisgHi4qITU2M0oJJxcDGg9PaEgzIBkOIS8oHAZ6fT8TIA05XAFULB09Bx05HQgUFEoJWQ4bSiVlXhAyRzZ8OAQoB2YbGwkqSgljOgoHBRVbSnx1Ow8jJRc3egwFTnt1UmI0Sx13Nn8tMg99PTM2cSNiSH1KPSNFAFNfFwhbeQl3e2xqcU1EERlbIDpHNXE4Ahw4JG9wQ2tqemtBaW42HT8sYgEvHzRUcBFYTUcBVQZdc1FoZV4QMkcmdiUIJWBxdyk9ARxbJAIGCkcXWwE0O1UX",
+   "x_header_plain": "{\"X-CHECK-MOBILE\":\"{\\\"isRoot\\\":true,\\\"isEmulator\\\":false,\\\"bundleID\\\":\\\"com.heysocks.android\\\"}\",\"X-DEVICE-NAME\":\"Lenovo - Lenovo TB-J606F\",\"X-IDENTIFIER\":\"ed7295e154b50905\",\"X-OS-VERSION\":\"30\",\"X-TIMESTAMP\":\"1779367490\",\"X-TOKEN\":\"synthetic-token\"}"
+  }
+ ],
+ "responses": [
+  {
+   "body_b64": "eyJkYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJIn0=",
+   "device": false,
+   "name": "ok_json",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJIn0=",
+   "device": true,
+   "name": "ok_json",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "TlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJ",
+   "device": false,
+   "name": "ok_raw",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "TlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJ",
+   "device": true,
+   "name": "ok_raw",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "Ik5Vc3ZMd2NTV25BWWVnTmFMQnBBVzFCSUJ4WWxNeUlITGdKM2R6WXNOVVpaSDFVTER5NEJNU3NwSVdBN0dBeGpJQ1p4ZVhnNUpTTnpjVFVBQ2pRUEtBcGxIU1pQRHlzWE8xQS9MZ0k4T3lFSkVoZEFEaFkrRTNCMEdDOFhRVVFvZEJZTkNRSVZEVEJVVFJJM00yNFREVUJ0U0FrV0tHTjFJQVVsQTNZN0xnQXFRRFY4TVJBSVRSOE1SdzRhSHhOM0l6Y3dNVDQ3QlZjK0VEc0haUVJnZFFOeEx6RUJFeUFBSGg0ZVVSQXJVZzlUUGdFMVJYb2VjQ2dXQVJzL0xUMFJHZ2tKYkI5ZEFnVjVDeG9kRlI4Y0VCb2lPQWRYWlZ3M1pqZFJPMEo1RUdrOE9SRUFOMThuR3lZSE9pTnBWM1k4QVN4MVlCczVJUUVyV1NoK0FVTk9KU1FmR25zTUhsSUpJaVJ4ZmdBQ0tBcEVMM0o4UVJvTUExd1NZRGtrSkNrdUJDbEdjVjVOTEhNRklISldRQmNlQ2tSWEZYSUJCd3NiUHdRMlEwNGVCQ28xQkM4SFVTRWZPUWQxTmljTUlEd0llMzA0T1JrdlJSTmhld1pwS1VBOUUwWlZNeGNHUkFRRloxWlhDUXdwZTNvR2NpZ2FMQm9CSmhFV05RWXVDVWxsTHlac1FWa2FEejhKS3c4TEF5MEhaMHBlZEFoSSIK",
+   "device": false,
+   "name": "ok_quoted",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "Ik5Vc3ZMd2NTV25BWWVnTmFMQnBBVzFCSUJ4WWxNeUlITGdKM2R6WXNOVVpaSDFVTER5NEJNU3NwSVdBN0dBeGpJQ1p4ZVhnNUpTTnpjVFVBQ2pRUEtBcGxIU1pQRHlzWE8xQS9MZ0k4T3lFSkVoZEFEaFkrRTNCMEdDOFhRVVFvZEJZTkNRSVZEVEJVVFJJM00yNFREVUJ0U0FrV0tHTjFJQVVsQTNZN0xnQXFRRFY4TVJBSVRSOE1SdzRhSHhOM0l6Y3dNVDQ3QlZjK0VEc0haUVJnZFFOeEx6RUJFeUFBSGg0ZVVSQXJVZzlUUGdFMVJYb2VjQ2dXQVJzL0xUMFJHZ2tKYkI5ZEFnVjVDeG9kRlI4Y0VCb2lPQWRYWlZ3M1pqZFJPMEo1RUdrOE9SRUFOMThuR3lZSE9pTnBWM1k4QVN4MVlCczVJUUVyV1NoK0FVTk9KU1FmR25zTUhsSUpJaVJ4ZmdBQ0tBcEVMM0o4UVJvTUExd1NZRGtrSkNrdUJDbEdjVjVOTEhNRklISldRQmNlQ2tSWEZYSUJCd3NiUHdRMlEwNGVCQ28xQkM4SFVTRWZPUWQxTmljTUlEd0llMzA0T1JrdlJSTmhld1pwS1VBOUUwWlZNeGNHUkFRRloxWlhDUXdwZTNvR2NpZ2FMQm9CSmhFV05RWXVDVWxsTHlac1FWa2FEejhKS3c4TEF5MEhaMHBlZEFoSSIK",
+   "device": true,
+   "name": "ok_quoted",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "ICAnTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJJyANCgk=",
+   "device": false,
+   "name": "ok_ws",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "ICAnTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJJyANCgk=",
+   "device": true,
+   "name": "ok_ws",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjoiVWVKRFRuTnplRXBqcHpUK2dQcXVTV3BxcGpDRnVPYWJBeEpBVUhpckdVSEo3ckVZZ3dSRkZCUmpYTGpWVCtoUFhvckVnMGVuUGpGL3BZSzQ1dmd6ekcyaklNRHh0MnoyTVFCNm1PNU0yb2tuVmhPWGlqbVI1am5Qc2JpMTFXRFUyTjFucFlZTjJOT3A1L3lrcUl5YzI2SS9WUFVpQ1Z3dEloTmxocFVrYXF4dXJwbjBMZ0VNTWR6eDJxNE5zTXJNK0FGZ1BMWUJZR1pxcFFoUU50c3J6TWZkSWEyWVA2S1M1UnJ1K3o5czBsZE05YkUyOWFST3ZRZ0ZraTRCWUNyQ3FnMFFLdHQ3Y25LUC8rWlZVTHJvRFZrajlFay9OSUJQNXI1WDhyblpLSTdOZXlMYmIzcHJycUcvcmFBcms2ZzV6QlVjQW11a3RxSUVENnhjWlgydlJkbXQ5Q1NSWlR1STFyU2RUVVNYeWs4V3hVOWE0bVQrRmZEMjZLTU9iRXN2VjBiVi9OQUljcTg3YVAxZm00OGEvL3FwNnNlcUEwTm5BODhwbzJrWFN0T3l2eFZCdWZKSCtzSHlXd1V5Y2RQU21SbWFscXhtTldyT3MrUVRxTXpTUW0wNCJ9",
+   "device": false,
+   "name": "ok_gzip",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjoiVWVKRFRuTnplRXBqcHpUK2dQcXVTV3BxcGpDRnVPYWJBeEpBVUhpckdVSEo3ckVZZ3dSRkZCUmpYTGpWVCtoUFhvckVnMGVuUGpGL3BZSzQ1dmd6ekcyaklNRHh0MnoyTVFCNm1PNU0yb2tuVmhPWGlqbVI1am5Qc2JpMTFXRFUyTjFucFlZTjJOT3A1L3lrcUl5YzI2SS9WUFVpQ1Z3dEloTmxocFVrYXF4dXJwbjBMZ0VNTWR6eDJxNE5zTXJNK0FGZ1BMWUJZR1pxcFFoUU50c3J6TWZkSWEyWVA2S1M1UnJ1K3o5czBsZE05YkUyOWFST3ZRZ0ZraTRCWUNyQ3FnMFFLdHQ3Y25LUC8rWlZVTHJvRFZrajlFay9OSUJQNXI1WDhyblpLSTdOZXlMYmIzcHJycUcvcmFBcms2ZzV6QlVjQW11a3RxSUVENnhjWlgydlJkbXQ5Q1NSWlR1STFyU2RUVVNYeWs4V3hVOWE0bVQrRmZEMjZLTU9iRXN2VjBiVi9OQUljcTg3YVAxZm00OGEvL3FwNnNlcUEwTm5BODhwbzJrWFN0T3l2eFZCdWZKSCtzSHlXd1V5Y2RQU21SbWFscXhtTldyT3MrUVRxTXpTUW0wNCJ9",
+   "device": true,
+   "name": "ok_gzip",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo5LCJkYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlOT1Q1OE0wRmRQM1FoR1FBd0RuVmZXa0FQTGpjWEYwdz0ifQ==",
+   "device": false,
+   "name": "unrouted_code",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo5LCJkYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlOT1Q1OE0wRmRQM1FoR1FBd0RuVmZXa0FQTGpjWEYwdz0ifQ==",
+   "device": true,
+   "name": "unrouted_code",
+   "result": {
+    "err": "blackstone control stage=node-selection last=response_read cause=unclassified http=200 business=9 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo0LCJkYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwQndZQVIwUXJjQUVKSkJFUUlRb2pGeHdkQW1VVklGeHlTak1PTzJOY09BVjRQaVk4QWdjOUFUY3JFeEJDWkFBc0F6OHpHeFIySnhFN2RnczZYQUE1Q1daZVpScGtBaEEyS1I4akFUNU1PQjRWSHhRclVoTUtQQVlsVmdNWWNRbzlCVjhOQWlvRkt3RUxkekVPTHg4RkRCdzdFZ0VLRkNBUklqcERjQVVrQTE1NE9HQmpWU2NnRkNZdFhYdzJQeFFIT2lORFYxMFdCVE4yQmsweEpCRTdSaHNhSkI0S1lSa1FDRkY1TGxJSkVDUXpJVlVDQmdsY01tQjRFZ2swT1hrUFpnTWpDUU1NUGpZZmRRY2VPM1k3S1hodmFoUldKR1YwUHdjakJ3c2JFUVFWR2xNd0ZoRWNIQWdiQWhnY0VDbzNNalVxQ0RrZ1VrOHdLeVFIUUM5VlB6WjJKQVEyRlY5d09UOFFmU2NBRFFVYkJSaz0ifQ==",
+   "device": false,
+   "name": "vless_bad",
+   "result": {
+    "err": "blackstone control stage=node-capability last=response_read cause=unclassified http=200 business=4 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo0LCJkYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwQndZQVIwUXJjQUVKSkJFUUlRb2pGeHdkQW1VVklGeHlTak1PTzJOY09BVjRQaVk4QWdjOUFUY3JFeEJDWkFBc0F6OHpHeFIySnhFN2RnczZYQUE1Q1daZVpScGtBaEEyS1I4akFUNU1PQjRWSHhRclVoTUtQQVlsVmdNWWNRbzlCVjhOQWlvRkt3RUxkekVPTHg4RkRCdzdFZ0VLRkNBUklqcERjQVVrQTE1NE9HQmpWU2NnRkNZdFhYdzJQeFFIT2lORFYxMFdCVE4yQmsweEpCRTdSaHNhSkI0S1lSa1FDRkY1TGxJSkVDUXpJVlVDQmdsY01tQjRFZ2swT1hrUFpnTWpDUU1NUGpZZmRRY2VPM1k3S1hodmFoUldKR1YwUHdjakJ3c2JFUVFWR2xNd0ZoRWNIQWdiQWhnY0VDbzNNalVxQ0RrZ1VrOHdLeVFIUUM5VlB6WjJKQVEyRlY5d09UOFFmU2NBRFFVYkJSaz0ifQ==",
+   "device": true,
+   "name": "vless_bad",
+   "result": {
+    "err": "blackstone control stage=node-capability last=response_read cause=unclassified http=200 business=4 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjowLCJkYXRhIjoiTlVzb0lSY1dXbkJXYUVBSFlVcFpDZzFJZkdVQ0d4c3lHakZUR3dRR05RZFFIaE5nUlNZRUFpWmhWMVlBR0RwSiJ9",
+   "device": false,
+   "name": "enc_admission",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=5000 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjowLCJkYXRhIjoiTlVzb0lSY1dXbkJXYUVBSFlVcFpDZzFJZkdVQ0d4c3lHakZUR3dRR05RZFFIaE5nUlNZRUFpWmhWMVlBR0RwSiJ9",
+   "device": true,
+   "name": "enc_admission",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=5000 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjozLCJkYXRhIjoiISEhIn0=",
+   "device": false,
+   "name": "bad_data_code",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=3 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjozLCJkYXRhIjoiISEhIn0=",
+   "device": true,
+   "name": "bad_data_code",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=3 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjoiNDIiLCJkYXRhIjoiIn0=",
+   "device": false,
+   "name": "empty_data_code_str",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=42 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjoiNDIiLCJkYXRhIjoiIn0=",
+   "device": true,
+   "name": "empty_data_code_str",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=42 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo3LjB9",
+   "device": false,
+   "name": "code_float",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=7 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo3LjB9",
+   "device": true,
+   "name": "code_float",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=7 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo3LjV9",
+   "device": false,
+   "name": "code_frac",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo3LjV9",
+   "device": true,
+   "name": "code_frac",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjoxZTIxfQ==",
+   "device": false,
+   "name": "code_big",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjoxZTIxfQ==",
+   "device": true,
+   "name": "code_big",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjoxZTQwMH0=",
+   "device": false,
+   "name": "code_overflow",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjoxZTQwMH0=",
+   "device": true,
+   "name": "code_overflow",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjo1fQ==",
+   "device": false,
+   "name": "data_number",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjo1fQ==",
+   "device": true,
+   "name": "data_number",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJEYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJIn0=",
+   "device": false,
+   "name": "data_case",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJEYXRhIjoiTlVzdkx3Y1NXbkFZZWdOYUxCcEFXMUJJQnhZbE15SUhMZ0ozZHpZc05VWlpIMVVMRHk0Qk1Tc3BJV0E3R0F4aklDWnhlWGc1SlNOemNUVUFDalFQS0FwbEhTWlBEeXNYTzFBL0xnSThPeUVKRWhkQURoWStFM0IwR0M4WFFVUW9kQllOQ1FJVkRUQlVUUkkzTTI0VERVQnRTQWtXS0dOMUlBVWxBM1k3TGdBcVFEVjhNUkFJVFI4TVJ3NGFIeE4zSXpjd01UNDdCVmMrRURzSFpRUmdkUU54THpFQkV5QUFIaDRlVVJBclVnOVRQZ0UxUlhvZWNDZ1dBUnMvTFQwUkdna0piQjlkQWdWNUN4b2RGUjhjRUJvaU9BZFhaVnczWmpkUk8wSjVFR2s4T1JFQU4xOG5HeVlIT2lOcFYzWThBU3gxWUJzNUlRRXJXU2grQVVOT0pTUWZHbnNNSGxJSklpUnhmZ0FDS0FwRUwzSjhRUm9NQTF3U1lEa2tKQ2t1QkNsR2NWNU5MSE1GSUhKV1FCY2VDa1JYRlhJQkJ3c2JQd1EyUTA0ZUJDbzFCQzhIVVNFZk9RZDFOaWNNSUR3SWUzMDRPUmt2UlJOaGV3WnBLVUE5RTBaVk14Y0dSQVFGWjFaWENRd3BlM29HY2lnYUxCb0JKaEVXTlFZdUNVbGxMeVpzUVZrYUR6OEpLdzhMQXkwSFowcGVkQWhJIn0=",
+   "device": true,
+   "name": "data_case",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "bnVsbA==",
+   "device": false,
+   "name": "null",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "bnVsbA==",
+   "device": true,
+   "name": "null",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "W10=",
+   "device": false,
+   "name": "array",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "W10=",
+   "device": true,
+   "name": "array",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "",
+   "device": false,
+   "name": "empty",
+   "result": {
+    "err": "blackstone control stage=parse last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "",
+   "device": true,
+   "name": "empty",
+   "result": {
+    "err": "blackstone control stage=parse last=response_read cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo1LCJkYXRhIjoi/yJ9",
+   "device": false,
+   "name": "invalid_utf8",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=5 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo1LCJkYXRhIjoi/yJ9",
+   "device": true,
+   "name": "invalid_utf8",
+   "result": {
+    "err": "blackstone control stage=decrypt last=response_read cause=unclassified http=200 business=5 message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjoieCIsImRhdGEiOiJOVXN2THdjU1duQVllZ05hTEJwQVcxQklCeFlsTXlJSExnSjNkellzTlVaWkgxVUxEeTRCTVNzcElXQTdHQXhqSUNaeGVYZzVKU056Y1RVQUNqUVBLQXBsSFNaUER5c1hPMUEvTGdJOE95RUpFaGRBRGhZK0UzQjBHQzhYUVVRb2RCWU5DUUlWRFRCVVRSSTNNMjRURFVCdFNBa1dLR04xSUFVbEEzWTdMZ0FxUURWOE1SQUlUUjhNUnc0YUh4TjNJemN3TVQ0N0JWYytFRHNIWlFSZ2RRTnhMekVCRXlBQUhoNGVVUkFyVWc5VFBnRTFSWG9lY0NnV0FScy9MVDBSR2drSmJCOWRBZ1Y1Q3hvZEZSOGNFQm9pT0FkWFpWdzNaamRSTzBKNUVHazhPUkVBTjE4bkd5WUhPaU5wVjNZOEFTeDFZQnM1SVFFcldTaCtBVU5PSlNRZkduc01IbElKSWlSeGZnQUNLQXBFTDNKOFFSb01BMXdTWURra0pDa3VCQ2xHY1Y1TkxITUZJSEpXUUJjZUNrUlhGWElCQndzYlB3UTJRMDRlQkNvMUJDOEhVU0VmT1FkMU5pY01JRHdJZTMwNE9Sa3ZSUk5oZXdacEtVQTlFMFpWTXhjR1JBUUZaMVpYQ1F3cGUzb0djaWdhTEJvQkpoRVdOUVl1Q1VsbEx5WnNRVmthRHo4Skt3OExBeTBIWjBwZWRBaEkifQ==",
+   "device": false,
+   "name": "dup_data",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJkYXRhIjoieCIsImRhdGEiOiJOVXN2THdjU1duQVllZ05hTEJwQVcxQklCeFlsTXlJSExnSjNkellzTlVaWkgxVUxEeTRCTVNzcElXQTdHQXhqSUNaeGVYZzVKU056Y1RVQUNqUVBLQXBsSFNaUER5c1hPMUEvTGdJOE95RUpFaGRBRGhZK0UzQjBHQzhYUVVRb2RCWU5DUUlWRFRCVVRSSTNNMjRURFVCdFNBa1dLR04xSUFVbEEzWTdMZ0FxUURWOE1SQUlUUjhNUnc0YUh4TjNJemN3TVQ0N0JWYytFRHNIWlFSZ2RRTnhMekVCRXlBQUhoNGVVUkFyVWc5VFBnRTFSWG9lY0NnV0FScy9MVDBSR2drSmJCOWRBZ1Y1Q3hvZEZSOGNFQm9pT0FkWFpWdzNaamRSTzBKNUVHazhPUkVBTjE4bkd5WUhPaU5wVjNZOEFTeDFZQnM1SVFFcldTaCtBVU5PSlNRZkduc01IbElKSWlSeGZnQUNLQXBFTDNKOFFSb01BMXdTWURra0pDa3VCQ2xHY1Y1TkxITUZJSEpXUUJjZUNrUlhGWElCQndzYlB3UTJRMDRlQkNvMUJDOEhVU0VmT1FkMU5pY01JRHdJZTMwNE9Sa3ZSUk5oZXdacEtVQTlFMFpWTXhjR1JBUUZaMVpYQ1F3cGUzb0djaWdhTEJvQkpoRVdOUVl1Q1VsbEx5WnNRVmthRHo4Skt3OExBeTBIWjBwZWRBaEkifQ==",
+   "device": true,
+   "name": "dup_data",
+   "result": {
+    "configs": [
+     {
+      "Cipher": "",
+      "Name": "synthetic",
+      "PaddingLen": "",
+      "Password": "synthetic:00",
+      "Port": "443",
+      "Server": "127.0.0.1",
+      "TcpFake": "",
+      "Type": "xhttp",
+      "UDP": false,
+      "UOT": false,
+      "UOTV": 0,
+      "UdpFake": "",
+      "VlessUUID": null
+     }
+    ]
+   },
+   "status": 200
+  },
+  {
+   "body_b64": "eyJjb2RlIjo0MDEsIm1zZyI6ImZpeHR1cmUtc2VjcmV0In0=",
+   "device": false,
+   "name": "status_401",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted"
+   },
+   "status": 401
+  },
+  {
+   "body_b64": "eyJjb2RlIjo0MDEsIm1zZyI6ImZpeHR1cmUtc2VjcmV0In0=",
+   "device": true,
+   "name": "status_401",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=401 business=401 message=redacted"
+   },
+   "status": 401
+  },
+  {
+   "body_b64": "b29wcw==",
+   "device": false,
+   "name": "status_500_text",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=500 business=unknown message=redacted"
+   },
+   "status": 500
+  },
+  {
+   "body_b64": "b29wcw==",
+   "device": true,
+   "name": "status_500_text",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=500 business=unknown message=redacted"
+   },
+   "status": 500
+  },
+  {
+   "body_b64": "eyJjb2RlIjoieCJ9",
+   "device": false,
+   "name": "status_403_str",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=403 business=unknown message=redacted"
+   },
+   "status": 403
+  },
+  {
+   "body_b64": "eyJjb2RlIjoieCJ9",
+   "device": true,
+   "name": "status_403_str",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=403 business=unknown message=redacted"
+   },
+   "status": 403
+  },
+  {
+   "body_b64": "eyJjb2RlIjoxMSwiZGF0YSI6Ik5Vc3ZMd2NTV25BWWVnTmFMQnBBVzFCSUJ4WWxNeUlITGdKM2R6WXNOVVpaSDFVTER5NEJNU3NwSVdBN0dBeGpJQ1p4ZVhnNUpTTnpjVFVBQ2pRUEtBcGxIU1pQRHlzWE8xQS9MZ0k4T3lFSkVoZEFEaFkrRTNCMEdDOFhRVVFvZEJZTkNRSVZEVEJVVFJJM00yNFREVUJ0U0FrV0tHTjFJQVVsQTNZN0xnQXFRRFY4TVJBSVRSOE1SdzRhSHhOM0l6Y3dNVDQ3QlZjK0VEc0haUVJnZFFOeEx6RUJFeUFBSGg0ZVVSQXJVZzlUUGdFMVJYb2VjQ2dXQVJzL0xUMFJHZ2tKYkI5ZEFnVjVDeG9kRlI4Y0VCb2lPQWRYWlZ3M1pqZFJPMEo1RUdrOE9SRUFOMThuR3lZSE9pTnBWM1k4QVN4MVlCczVJUUVyV1NoK0FVTk9KU1FmR25zTUhsSUpJaVJ4ZmdBQ0tBcEVMM0o4UVJvTUExd1NZRGtrSkNrdUJDbEdjVjVOTEhNRklISldRQmNlQ2tSWEZYSUJCd3NiUHdRMlEwNGVCQ28xQkM4SFVTRWZPUWQxTmljTUlEd0llMzA0T1JrdlJSTmhld1pwS1VBOUUwWlZNeGNHUkFRRloxWlhDUXdwZTNvR2NpZ2FMQm9CSmhFV05RWXVDVWxsTHlac1FWa2FEejhKS3c4TEF5MEhaMHBlZEFoSSJ9",
+   "device": false,
+   "name": "status_502_ok_env",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=502 business=11 message=redacted"
+   },
+   "status": 502
+  },
+  {
+   "body_b64": "eyJjb2RlIjoxMSwiZGF0YSI6Ik5Vc3ZMd2NTV25BWWVnTmFMQnBBVzFCSUJ4WWxNeUlITGdKM2R6WXNOVVpaSDFVTER5NEJNU3NwSVdBN0dBeGpJQ1p4ZVhnNUpTTnpjVFVBQ2pRUEtBcGxIU1pQRHlzWE8xQS9MZ0k4T3lFSkVoZEFEaFkrRTNCMEdDOFhRVVFvZEJZTkNRSVZEVEJVVFJJM00yNFREVUJ0U0FrV0tHTjFJQVVsQTNZN0xnQXFRRFY4TVJBSVRSOE1SdzRhSHhOM0l6Y3dNVDQ3QlZjK0VEc0haUVJnZFFOeEx6RUJFeUFBSGg0ZVVSQXJVZzlUUGdFMVJYb2VjQ2dXQVJzL0xUMFJHZ2tKYkI5ZEFnVjVDeG9kRlI4Y0VCb2lPQWRYWlZ3M1pqZFJPMEo1RUdrOE9SRUFOMThuR3lZSE9pTnBWM1k4QVN4MVlCczVJUUVyV1NoK0FVTk9KU1FmR25zTUhsSUpJaVJ4ZmdBQ0tBcEVMM0o4UVJvTUExd1NZRGtrSkNrdUJDbEdjVjVOTEhNRklISldRQmNlQ2tSWEZYSUJCd3NiUHdRMlEwNGVCQ28xQkM4SFVTRWZPUWQxTmljTUlEd0llMzA0T1JrdlJSTmhld1pwS1VBOUUwWlZNeGNHUkFRRloxWlhDUXdwZTNvR2NpZ2FMQm9CSmhFV05RWXVDVWxsTHlac1FWa2FEejhKS3c4TEF5MEhaMHBlZEFoSSJ9",
+   "device": true,
+   "name": "status_502_ok_env",
+   "result": {
+    "err": "blackstone control stage=response last=response_read cause=unclassified http=502 business=11 message=redacted"
+   },
+   "status": 502
+  },
+  {
+   "device": false,
+   "name": "oversize",
+   "oversize": true,
+   "result": {
+    "err": "blackstone control stage=read last=response_headers cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  },
+  {
+   "device": true,
+   "name": "oversize",
+   "oversize": true,
+   "result": {
+    "err": "blackstone control stage=read last=response_headers cause=unclassified http=200 business=unknown message=redacted"
+   },
+   "status": 200
+  }
+ ]
+}

@@ -214,7 +214,7 @@ fn envelope_data(raw: &[u8]) -> io::Result<Option<Map>> {
 }
 
 /// Go `blackstoneNumericCode`: a JSON number (`'f', -1`) or a string, read as a base-10 int64.
-fn business_code(response: &Value) -> String {
+pub(super) fn business_code(response: &Value) -> String {
     let text = match response.get("code") {
         Some(Value::Number(n)) => n.as_f64().map(|f| format!("{f}")).unwrap_or_default(),
         Some(Value::String(s)) => s.clone(),
