@@ -88,6 +88,8 @@ pub struct TlsOpts {
     pub jls: Option<JlsOpts>,
     pub ech: Option<EchOpts>,
     pub shadow_tls: Option<ShadowTlsLayer>,
+    /// Offer only TLS 1.3, as FlClashYF Pure VLESS requires.
+    pub tls13_only: bool,
 }
 
 impl TlsOpts {
@@ -357,6 +359,10 @@ pub struct VlessOpts {
     pub packet_addr: bool,
     pub xudp: bool,
     pub packet_encoding: String,
+    /// FlClashYF Blackstone: prepend `md5(uuid)` to the private header.
+    pub e: bool,
+    /// FlClashYF Blackstone: hex private header data.
+    pub h: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -371,6 +377,8 @@ pub struct TrojanOpts {
     pub server: String,
     pub port: u16,
     pub password: String,
+    /// FlClashYF Fastup key material; read only when `password` ends in `#fastup`.
+    pub mpw: String,
     pub tls: TlsOpts,
     pub transport: Transport,
     pub ss: Option<TrojanSsOpts>,

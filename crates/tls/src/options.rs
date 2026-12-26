@@ -68,6 +68,7 @@ pub struct TlsOptions {
     pub ech_lookup: Option<Arc<dyn EchLookup>>,
     /// Where a failed REALITY handshake browses the cover site.
     pub tasks: Option<concord_common::Tasks>,
+    pub tls13_only: bool,
 }
 
 #[cfg(test)]

@@ -77,6 +77,23 @@ struct Trojan {
     ss: Option<SsLayer>,
 }
 
+const FASTUP_SUFFIX: &str = "#fastup";
+const FASTUP_DEFAULT_MPW: &[u8] = &[110, 121, 97, 50, 48, 50, 52, 49, 50, 48, 57];
+
+/// FlClashYF Fastup: a password ending in exactly `#fastup` authenticates with
+/// `hex(md5(password-without-suffix + mpw))`; any other password is used as is.
+pub(crate) fn fastup_password(password: &str, mpw: &str) -> Option<String> {
+    let base = password.strip_suffix(FASTUP_SUFFIX)?;
+    let mut hasher = md5::Md5::new();
+    md5::Digest::update(&mut hasher, base.as_bytes());
+    if mpw.is_empty() {
+        md5::Digest::update(&mut hasher, FASTUP_DEFAULT_MPW);
+    } else {
+        md5::Digest::update(&mut hasher, mpw.as_bytes());
+    }
+    Some(hex::encode(md5::Digest::finalize(hasher)))
+}
+
 pub(crate) fn password_key(password: &str) -> [u8; 56] {
     let digest = Sha224::digest(password.as_bytes());
     let mut out = [0u8; 56];
@@ -301,7 +318,11 @@ pub(crate) fn build(
             def.common.udp,
         ),
         link,
-        key: password_key(&opts.password),
+        key: password_key(
+            fastup_password(&opts.password, &opts.mpw)
+                .as_deref()
+                .unwrap_or(&opts.password),
+        ),
         ss: ss_layer(opts)?,
     }))
 }
@@ -309,6 +330,25 @@ pub(crate) fn build(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fastup_derives_the_md5_password_only_for_the_exact_suffix() {
+        let derived = fastup_password("synthetic-password#fastup", "rotated-mpw").unwrap();
+        assert_eq!(
+            derived,
+            hex::encode(<md5::Md5 as md5::Digest>::digest(b"synthetic-passwordrotated-mpw"))
+        );
+        let default = fastup_password("p#fastup", "").unwrap();
+        let mut wire = b"p".to_vec();
+        wire.extend_from_slice(FASTUP_DEFAULT_MPW);
+        assert_eq!(default, hex::encode(<md5::Md5 as md5::Digest>::digest(&wire)));
+        // Values produced by the Go `deriveTrojanPassword` (golden/fastup.json).
+        assert_eq!(derived, "7738f6de6ad5564a0104fa64eadfccfe");
+        assert_eq!(default, "e0fe03ff706f06d11a079358df736cc7");
+        assert_eq!(fastup_password("ordinary#fastup-not-a-suffix", "x"), None);
+        assert_eq!(fastup_password("ordinary", "x"), None);
+        assert_eq!(fastup_password("p#FASTUP", "x"), None);
+    }
 
     #[test]
     fn the_key_is_the_hex_sha224_of_the_password() {

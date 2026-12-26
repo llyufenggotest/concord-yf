@@ -1,4 +1,5 @@
 pub(crate) mod encryption;
+mod private;
 mod stream;
 mod vision_io;
 
@@ -9,7 +10,9 @@ use async_trait::async_trait;
 use concord_common::{
     Address, BoxStream, DialCx, Outbound, OutboundInfo, PacketBuf, PacketSession,
 };
-use concord_config::proxy::{ProxyDef, VlessOpts};
+use concord_config::proxy::{ProxyDef, Transport, VlessOpts};
+
+use self::private::Mode;
 
 #[cfg(feature = "server")]
 pub(crate) use self::encryption::Server as Decryption;
@@ -39,12 +42,32 @@ struct Vless {
     vision: bool,
     mode: VlessUdpMode,
     encryption: Option<Arc<encryption::Client>>,
+    private: Mode,
 }
 
 impl Vless {
     async fn stream(&self, cx: &DialCx<'_>, command: u8, dst: &Address) -> io::Result<BoxStream> {
         let flow = self.vision.then_some(FLOW_VISION);
-        let header = request_header(&self.user, flow, command, dst)?;
+        let header = match &self.private {
+            Mode::Standard => request_header(&self.user, flow, command, dst)?,
+            Mode::X365 => private::x365_header(&self.user, command, dst)?,
+            Mode::Juzi => private::juzi_header(request_header(&self.user, flow, command, dst)?, &self.user),
+            Mode::Pure => private::pure_header(&self.user, command, dst)?,
+            Mode::Blackstone(state) => {
+                private::blackstone_header(request_header(&self.user, flow, command, dst)?, &self.user, state)
+            }
+        };
+        match &self.private {
+            Mode::X365 | Mode::Pure => {
+                let io = self.link.open(cx).await?;
+                return Ok(Box::new(private::fixed_reply(HeadFirst::new(io, header), &self.private)));
+            }
+            Mode::Blackstone(state) if !self.vision && self.encryption.is_none() => {
+                let io = self.link.open(cx).await?;
+                return Ok(Box::new(private::blackstone_reply(HeadFirst::new(io, header), state.clone())));
+            }
+            _ => {}
+        }
         if let Some(encryption) = &self.encryption {
             let encrypted = encryption.handshake(self.link.open(cx).await?).await?;
             if self.vision {
@@ -92,6 +115,9 @@ impl Outbound for Vless {
         cx: &DialCx<'_>,
         hint: &Address,
     ) -> io::Result<Arc<dyn PacketSession>> {
+        if self.private == Mode::Pure {
+            return Err(io::Error::other("Pure: UDP/XUDP unsupported"));
+        }
         match self.mode {
             VlessUdpMode::Xudp => {
                 let stream = self.stream(cx, CMD_MUX, hint).await?;
@@ -167,11 +193,99 @@ fn vless_udp_mode(opts: &VlessOpts) -> VlessUdpMode {
     }
 }
 
+const X365_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+
+/// The Go `configurePureVless`: Pure accepts only TLS 1.3 WebSocket `/websocket` with
+/// ALPN http/1.1 and no UDP, flow, encryption or alternate TLS engine.
+fn pure_opts(def: &ProxyDef, opts: &VlessOpts) -> Result<VlessOpts, BuildError> {
+    let invalid = |text: &str| Err(BuildError::invalid(text.to_string()));
+    if !opts.flow.is_empty()
+        || !matches!(opts.encryption.as_str(), "" | "none")
+        || def.common.udp
+        || opts.packet_addr
+        || opts.xudp
+        || !opts.packet_encoding.is_empty()
+    {
+        return invalid("Pure: flow, encryption, UDP/XUDP and packet encoding unsupported");
+    }
+    let Transport::Ws(ws) = &opts.transport else {
+        return invalid("Pure: requires TLS WebSocket transport");
+    };
+    if !opts.tls.enabled {
+        return invalid("Pure: requires TLS WebSocket transport");
+    }
+    let tls = &opts.tls;
+    if !tls.client_fingerprint.is_empty()
+        || tls.ech.as_ref().is_some_and(|ech| ech.enable)
+        || tls.is_reality()
+        || tls.shadow_tls.is_some()
+        || tls.jls.is_some()
+    {
+        return invalid("Pure: Reality, uTLS, ECH and alternate TLS engines unsupported");
+    }
+    if !tls.alpn.is_empty() && tls.alpn != ["http/1.1"] {
+        return invalid("Pure: requires ALPN http/1.1");
+    }
+    if ws.max_early_data != 0
+        || !ws.early_data_header_name.is_empty()
+        || ws.v2ray_http_upgrade
+        || ws.v2ray_http_upgrade_fast_open
+        || !ws.headers.is_empty()
+        || !(ws.path.is_empty() || ws.path == "/websocket")
+    {
+        return invalid("Pure: early data and custom WebSocket options unsupported");
+    }
+    let mut out = opts.clone();
+    out.tls.alpn = vec!["http/1.1".to_string()];
+    out.tls.alpn_set = true;
+    out.tls.tls13_only = true;
+    if let Transport::Ws(ws) = &mut out.transport {
+        ws.path = "/websocket".to_string();
+    }
+    Ok(out)
+}
+
+fn x365_opts(opts: &VlessOpts) -> VlessOpts {
+    let mut out = opts.clone();
+    if let Transport::Xhttp(xhttp) = &mut out.transport
+        && !xhttp.headers.keys().any(|key| key.eq_ignore_ascii_case("User-Agent"))
+    {
+        xhttp
+            .headers
+            .insert("User-Agent".to_string(), X365_USER_AGENT.to_string());
+    }
+    out
+}
+
 pub(crate) fn build(
     def: &ProxyDef,
     opts: &VlessOpts,
     ctx: &BuildCtx,
 ) -> Result<Arc<dyn Outbound>, BuildError> {
+    let trimmed = opts.uuid.trim();
+    if opts.uuid.to_ascii_lowercase().contains("#blackstone") && trimmed != opts.uuid {
+        return Err(BuildError::invalid(
+            "Blackstone: UUID selector must not contain surrounding whitespace",
+        ));
+    }
+    let parsed = private::parse(trimmed, opts.e, &opts.h)
+        .map_err(|err| BuildError::invalid(err.to_string()))?;
+    let adjusted;
+    let opts = match parsed.mode {
+        Mode::Pure => {
+            adjusted = pure_opts(def, opts)?;
+            &adjusted
+        }
+        Mode::X365 => {
+            adjusted = x365_opts(opts);
+            &adjusted
+        }
+        _ => opts,
+    };
+    let user = match parsed.mode {
+        Mode::Pure => private::pure_uuid(&parsed.id),
+        _ => user_id(&parsed.id),
+    };
     let vision = if opts.flow.len() >= 16 {
         if opts.flow.get(..16) != Some(FLOW_VISION) {
             return Err(BuildError::invalid(format!(
@@ -204,10 +318,11 @@ pub(crate) fn build(
             def.common.udp,
         ),
         link,
-        user: user_id(&opts.uuid),
+        user,
         vision,
         mode,
         encryption,
+        private: parsed.mode,
     }))
 }
 

@@ -161,6 +161,7 @@ pub(crate) fn tls_options(
         jls: None,
         ech_config_list,
         ech_lookup,
+        tls13_only: tls.tls13_only,
     })
 }
 

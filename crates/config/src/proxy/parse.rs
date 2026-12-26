@@ -226,7 +226,7 @@ fn parse_typed(
         f.ignore("tlsmirror-opts", "this type does not use TLSMirror");
     }
     let common = common_opts(f)?;
-    let smux = smux_opts(f)?;
+    let mut smux = smux_opts(f)?;
     let kind = match type_name {
         "direct" => ProxyKind::Direct(DirectOpts),
         "reject" => ProxyKind::Reject(RejectOpts),
@@ -256,6 +256,16 @@ fn parse_typed(
         "easytier" => ProxyKind::EasyTier(Box::new(easytier::parse(f)?)),
         _ => return quarantine(format!("unknown proxy type '{type_name}'")),
     };
+    if let ProxyKind::Trojan(opts) = &kind
+        && opts.password.ends_with("#fastup")
+    {
+        // FlClashYF Fastup always rides h2mux, whatever the node's own smux says.
+        smux = Some(SmuxOpts {
+            enabled: true,
+            protocol: "h2mux".to_string(),
+            ..SmuxOpts::default()
+        });
+    }
     Ok((kind, common, smux))
 }
 
@@ -342,6 +352,8 @@ fn parse_vless(f: &mut Fields<'_>) -> R<VlessOpts> {
         packet_addr,
         xudp,
         packet_encoding,
+        e: f.boolean("e")?,
+        h: f.string("h")?,
     })
 }
 
@@ -365,10 +377,12 @@ fn parse_trojan(f: &mut Fields<'_>) -> R<TrojanOpts> {
         }),
         None => None,
     };
+    let mpw = f.string("mpw")?;
     Ok(TrojanOpts {
         server,
         port,
         password,
+        mpw,
         tls,
         transport,
         ss,

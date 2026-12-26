@@ -1,6 +1,7 @@
 mod chunk;
 pub(crate) mod crypto;
 pub(crate) mod udp;
+mod view_turbo;
 pub(crate) mod window;
 
 use std::io;
@@ -42,6 +43,7 @@ struct Shadowsocks {
     cipher: Cipher,
     uot: Option<u8>,
     clock: Clock,
+    view_turbo: Option<String>,
 }
 
 impl Shadowsocks {
@@ -54,7 +56,10 @@ impl Shadowsocks {
                 Box::new(stream)
             }
         }
-        let stream = self.link.open(cx).await?;
+        let mut stream = self.link.open(cx).await?;
+        if let Some(token) = &self.view_turbo {
+            stream = view_turbo::wrap(stream, token);
+        }
         Ok(match &self.cipher {
             Cipher::Keyed { key, context } => boxed(
                 ClientStream::new(stream, context.clone(), key, target),
@@ -206,12 +211,12 @@ fn plugin_link(def: &ProxyDef, opts: &SsOpts, ctx: &BuildCtx) -> Result<Link, Bu
     })
 }
 
-fn keyed(opts: &SsOpts, ctx: &BuildCtx) -> Result<Cipher, BuildError> {
+fn keyed(opts: &SsOpts, password: &str, ctx: &BuildCtx) -> Result<Cipher, BuildError> {
     let kind = parse_method(&opts.cipher)?;
-    if opts.password.is_empty() && !kind.is_none() && !kind.is_aead_2022() {
+    if password.is_empty() && !kind.is_none() && !kind.is_aead_2022() {
         return Err(BuildError::invalid("missing password"));
     }
-    let key = SsKey::new(kind, &opts.password)?;
+    let key = SsKey::new(kind, password)?;
     if !key.identity_keys().is_empty()
         && matches!(
             kind,
@@ -236,12 +241,18 @@ pub(crate) fn build(
     opts: &SsOpts,
     ctx: &BuildCtx,
 ) -> Result<Arc<dyn Outbound>, BuildError> {
-    let cipher = match SsrCipher::chacha(&opts.cipher, &opts.password) {
-        Some(_) if opts.password.is_empty() => {
+    let view_turbo = view_turbo::parse_password(&opts.password).map(str::to_string);
+    let password = if view_turbo.is_some() {
+        view_turbo::CIPHER_PASSWORD
+    } else {
+        opts.password.as_str()
+    };
+    let cipher = match SsrCipher::chacha(&opts.cipher, password) {
+        Some(_) if password.is_empty() => {
             return Err(BuildError::invalid("missing password"));
         }
         Some(cipher) => Cipher::Stream(cipher),
-        None => keyed(opts, ctx)?,
+        None => keyed(opts, password, ctx)?,
     };
     let link = plugin_link(def, opts, ctx)?;
     let info = link.egress.info(
@@ -258,6 +269,7 @@ pub(crate) fn build(
         cipher,
         uot,
         clock: ctx.clock.clone(),
+        view_turbo,
     }))
 }
 
