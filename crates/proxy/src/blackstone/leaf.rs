@@ -4,8 +4,7 @@
 //! Go reads a leaf through `json.Marshal` + `json.Unmarshal` into a typed struct: map keys are
 //! marshaled in byte order, each is matched to a field exactly or by Unicode case folding, and a
 //! later key overwrites an earlier one. [`assignments`] replays that, so the same leaf is
-//! accepted, defaulted or refused as in Go. VLESS leaves are decoded by the next step and are
-//! refused until then.
+//! accepted, defaulted or refused as in Go. VLESS leaves are decoded by [`super::vless`].
 //!
 //! Not covered: a YAML timestamp in a string field (Go would take its RFC 3339 text) is refused.
 
@@ -54,8 +53,7 @@ impl std::error::Error for LeafError {}
 /// could substitute another member. Certificate payloads are checked after decryption.
 pub(crate) fn validate_selected(leaf: &Map) -> Result<(), LeafError> {
     match leaf.get("type").and_then(Value::as_str) {
-        // Go `parseBlackstoneVless`, decoded by the next step; refused until then.
-        Some("vless") => Err(LeafError::Capability("vless-fields")),
+        Some("vless") => super::vless::parse_vless(leaf).map(drop),
         Some("ss") => validate_terminal(leaf),
         Some("xhttp") => match leaf.get("certificate") {
             None => validate_terminal(leaf),
@@ -215,7 +213,7 @@ fn sprint_int(value: &Value) -> Option<i64> {
     }
 }
 
-fn is_marker(map: &Map, key: &str) -> bool {
+pub(super) fn is_marker(map: &Map, key: &str) -> bool {
     map.len() == 1 && map.get(key).is_some_and(Value::is_string)
 }
 
@@ -286,7 +284,7 @@ fn json_number_literal(text: &str) -> bool {
 
 /// `key` equals the ASCII `field` under Unicode simple folding: ASCII case, U+017F (long s) for
 /// `s` and U+212A (Kelvin sign) for `k`.
-fn folds_to(key: &str, field: &str) -> bool {
+pub(super) fn folds_to(key: &str, field: &str) -> bool {
     let mut chars = key.chars();
     let same = field.bytes().all(|f| {
         chars.next().is_some_and(|c| {
@@ -463,12 +461,6 @@ mod tests {
         }
         assert_eq!(checked, 56);
         assert!(failures.is_empty(), "{}", failures.join("\n"));
-    }
-
-    #[test]
-    fn vless_is_refused_until_decoded() {
-        let leaf = leaf("{name: a, type: vless, server: v.example, port: 443, uuid: 0123456789abcdef0123456789abcdef, e: true, h: abcd}");
-        assert_eq!(validate_selected(&leaf), Err(LeafError::Capability("vless-fields")));
     }
 
     #[test]
