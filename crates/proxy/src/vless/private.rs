@@ -48,13 +48,11 @@ impl Eq for BlackstoneState {}
 
 impl BlackstoneState {
     fn snapshot(&self) -> Vec<u8> {
-        self.h.read().map(|h| h.clone()).unwrap_or_default()
+        concord_common::sync::read(&self.h).clone()
     }
 
     fn replace(&self, h: Vec<u8>) {
-        if let Ok(mut slot) = self.h.write() {
-            *slot = h;
-        }
+        *concord_common::sync::write(&self.h) = h;
     }
 }
 

@@ -53,7 +53,7 @@ pub(crate) fn wrap(io: BoxStream, token: &str) -> BoxStream {
 }
 
 fn letters(rng: &mut impl Rng, out: &mut Vec<u8>, len: usize) {
-    out.extend((0..len).map(|_| LETTERS[rng.random_range(0..LETTERS.len())]));
+    out.extend((0..len).filter_map(|_| LETTERS.get(rng.random_range(0..LETTERS.len())).copied()));
 }
 
 /// Encodes the first record and returns the lengths of the writes Go issues for it: the fake

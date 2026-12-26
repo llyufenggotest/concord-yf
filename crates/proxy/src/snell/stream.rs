@@ -8,7 +8,9 @@ use concord_common::{BoxRead, BoxWrite, CoreError, Stream};
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 
 use super::codec::{Decode, Encode};
-use super::frame::{Chunk, MAX_CHUNK, Opener, Scheme, Sealer};
+#[cfg(any(test, feature = "server"))]
+use super::frame::Scheme;
+use super::frame::{Chunk, MAX_CHUNK, Opener, Sealer};
 
 pub(crate) const READ_CHUNK: usize = 17 * 1024;
 pub(crate) const REPLY_TUNNEL: u8 = 0;
@@ -76,6 +78,7 @@ pub(super) struct SnellStream<S, E = Sealer, D = Opener> {
 }
 
 impl<S> SnellStream<S> {
+    #[cfg(any(test, feature = "server"))]
     pub(super) fn new(inner: S, scheme: Scheme, psk: &[u8]) -> Self {
         Self::with_codecs(inner, Sealer::new(scheme, psk), Opener::new(scheme, psk))
     }

@@ -18,6 +18,11 @@ pub(crate) fn build_seed() -> &'static str {
 
 const BASE32: &[u8; 32] = b"abcdefghijklmnopqrstuvwxyz234567";
 
+fn symbol(value: u64) -> char {
+    // The mask keeps the index below 32.
+    char::from(BASE32.get((value & 31) as usize).copied().unwrap_or(b'a'))
+}
+
 fn base32_lower(data: &[u8]) -> String {
     let mut out = String::with_capacity(data.len().div_ceil(5) * 8);
     let mut buffer: u64 = 0;
@@ -27,11 +32,11 @@ fn base32_lower(data: &[u8]) -> String {
         bits += 8;
         while bits >= 5 {
             bits -= 5;
-            out.push(char::from(BASE32[((buffer >> bits) & 31) as usize]));
+            out.push(symbol(buffer >> bits));
         }
     }
     if bits > 0 {
-        out.push(char::from(BASE32[((buffer << (5 - bits)) & 31) as usize]));
+        out.push(symbol(buffer << (5 - bits)));
     }
     out
 }
