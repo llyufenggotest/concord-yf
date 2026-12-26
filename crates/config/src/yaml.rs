@@ -9,6 +9,7 @@ use crate::error::{ConfigError, Result};
 use crate::rule::RuleLines;
 
 mod emit;
+pub mod strict;
 #[cfg(test)]
 pub(crate) use emit::to_yaml;
 pub use emit::{write_entry, write_map, write_rules};

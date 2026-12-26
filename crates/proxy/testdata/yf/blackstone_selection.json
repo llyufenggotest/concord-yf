@@ -1,0 +1,819 @@
+[
+ {
+  "name": "base",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "direct-target",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - MATCH,DIRECT\n",
+  "ok": false,
+  "selected": [],
+  "err": "missing final MATCH group"
+ },
+ {
+  "name": "duplicate-group",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous group name"
+ },
+ {
+  "name": "duplicate-leaf",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous leaf name"
+ },
+ {
+  "name": "early-match",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - MATCH,Primary\n    - DOMAIN,example.invalid,DIRECT\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "extra-groups-ok",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Other\n      proxies:\n        - 日本#Other\n      type: select\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "extra-top-key",
+  "yaml": "dns:\n    enable: true\nmode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "global",
+  "yaml": "mode: global\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved selection mode or rules"
+ },
+ {
+  "name": "global-target-lower",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - 'MATCH, global '\n",
+  "ok": false,
+  "selected": [],
+  "err": "missing final MATCH group"
+ },
+ {
+  "name": "group-dangling",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - missing\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-direct",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - DIRECT\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-disable-udp-int",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - disable-udp: 1\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid group boolean"
+ },
+ {
+  "name": "group-disable-udp-ok",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - disable-udp: false\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-duplicate-member",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-empty",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies: []\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "empty main group"
+ },
+ {
+  "name": "group-exclude-filter",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - exclude-filter: other\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-exclude-type",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - exclude-type: vless\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-fallback",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: fallback\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group"
+ },
+ {
+  "name": "group-filter",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - filter: .*\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-include-all",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - include-all: false\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-include-all-proxies",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - include-all-proxies: true\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-interval-float",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - interval: 300\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-interval-float-frac",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - interval: 1.5\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid health option"
+ },
+ {
+  "name": "group-interval-ok",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - interval: 300\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-lazy-ok",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - lazy: true\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-lazy-str",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - lazy: \"true\"\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid group boolean"
+ },
+ {
+  "name": "group-leaf-collision",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: Primary\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous group name"
+ },
+ {
+  "name": "group-missing-member-field",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies: null\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "empty main group"
+ },
+ {
+  "name": "group-name-reserved",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: PASS\n      type: select\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous group name"
+ },
+ {
+  "name": "group-nested",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - Nested\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-nonarray",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies: 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "empty main group"
+ },
+ {
+  "name": "group-nonstring",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 42\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-once-bound",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      once-check: 86401\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid once-check"
+ },
+ {
+  "name": "group-once-max",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      once-check: 86400\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-once-negative",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      once-check: -1\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid once-check"
+ },
+ {
+  "name": "group-once-type",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      once-check: \"3\"\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid once-check"
+ },
+ {
+  "name": "group-provider",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n      use:\n        - remote\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-reject",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - REJECT\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-select",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: select\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group"
+ },
+ {
+  "name": "group-self-cycle",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - Primary\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-substring",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid exact main-group leaf"
+ },
+ {
+  "name": "group-tolerance-bool",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      tolerance: true\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid health option"
+ },
+ {
+  "name": "group-tolerance-ok",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      tolerance: 50\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-two-members",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Other\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Other",
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "group-unknown-option",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - future: false\n      name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group option"
+ },
+ {
+  "name": "group-unknown-type",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: future\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group"
+ },
+ {
+  "name": "group-url-int",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n      url: 5\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid health URL"
+ },
+ {
+  "name": "group-url-ok",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n      url: https://example.invalid/generate_204\n    - name: Nested\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "groups-null",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups: null\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group"
+ },
+ {
+  "name": "leaf-name-empty",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: \"\"\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous leaf name"
+ },
+ {
+  "name": "leaf-name-int",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 5\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous leaf name"
+ },
+ {
+  "name": "leaf-null",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\n    - null\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous leaf name"
+ },
+ {
+  "name": "leaf-scalar",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\n    - x\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection fields"
+ },
+ {
+  "name": "match-empty",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - 'MATCH, '\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "match-lower",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - match,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "missing final MATCH group"
+ },
+ {
+  "name": "match-options",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - MATCH,Primary,no-resolve\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "match-spaces",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - ' MATCH , Primary '\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "missing-group",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved main group"
+ },
+ {
+  "name": "missing-match",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "missing final MATCH group"
+ },
+ {
+  "name": "missing-mode",
+  "yaml": "proxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved selection mode or rules"
+ },
+ {
+  "name": "missing-rules",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved selection mode or rules"
+ },
+ {
+  "name": "mode-bool",
+  "yaml": "mode: true\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved selection mode or rules"
+ },
+ {
+  "name": "multiple-match",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - MATCH,Primary\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "proxies-scalar",
+  "yaml": "mode: rule\nproxies: x\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection fields"
+ },
+ {
+  "name": "reserved-leaf",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: DIRECT\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous leaf name"
+ },
+ {
+  "name": "reserved-leaf-spaced",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: ' reject-drop '\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - DOMAIN,example.invalid,DIRECT\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous leaf name"
+ },
+ {
+  "name": "rules-int-item",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - 7\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "rules-map-item",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - a: 1\n    - MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection fields"
+ },
+ {
+  "name": "rules-null-item",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules:\n    - null\n    - MATCH,Primary\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "rules-scalar",
+  "yaml": "mode: rule\nproxies:\n    - name: 日本#Bunny|transport-a\n      password: synthetic:00\n      port: 4321\n      server: 127.0.0.1\n      type: xhttp\n    - name: 日本#Other\n      password: synthetic:00\n      port: 443\n      server: 192.0.2.1\n      type: xhttp\nproxy-groups:\n    - name: Primary\n      proxies:\n        - 日本#Bunny|transport-a\n      type: url-test\nrules: MATCH,Primary\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection fields"
+ },
+ {
+  "name": "yaml-True-lazy",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], lazy: True}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-alias",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: \u0026anchor x\nother: *anchor\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved YAML indirection"
+ },
+ {
+  "name": "yaml-anchor-only",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: \u0026a x\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved YAML indirection"
+ },
+ {
+  "name": "yaml-block-style",
+  "yaml": "mode: rule\nrules:\n  - MATCH,Primary\nproxies:\n  - name: a\n    type: xhttp\n  - name: b\n    type: ss\nproxy-groups:\n  - name: Primary\n    type: url-test\n    proxies:\n      - b\n      - a\n",
+  "ok": true,
+  "selected": [
+   "b",
+   "a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-bool-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {true: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-comment-only",
+  "yaml": "# nothing\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection document"
+ },
+ {
+  "name": "yaml-date-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {2001-02-03: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-depth-63",
+  "yaml": "mode: rule\nrules: [MATCH,Primary]\nproxies: [{name: a, type: xhttp}]\nproxy-groups: [{name: Primary, type: url-test, proxies: [a]}]\nx: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "yaml-depth-64",
+  "yaml": "mode: rule\nrules: [MATCH,Primary]\nproxies: [{name: a, type: xhttp}]\nproxy-groups: [{name: Primary, type: url-test, proxies: [a]}]\nx: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "yaml-depth-65",
+  "yaml": "mode: rule\nrules: [MATCH,Primary]\nproxies: [{name: a, type: xhttp}]\nproxy-groups: [{name: Primary, type: url-test, proxies: [a]}]\nx: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved YAML indirection"
+ },
+ {
+  "name": "yaml-depth-scalar-64",
+  "yaml": "mode: rule\nrules: [MATCH,Primary]\nproxies: [{name: a, type: xhttp}]\nproxy-groups: [{name: Primary, type: url-test, proxies: [a]}]\nx: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n",
+  "ok": false,
+  "selected": [],
+  "err": "ambiguous final MATCH"
+ },
+ {
+  "name": "yaml-depth-scalar-65",
+  "yaml": "mode: rule\nrules: [MATCH,Primary]\nproxies: [{name: a, type: xhttp}]\nproxy-groups: [{name: Primary, type: url-test, proxies: [a]}]\nx: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved YAML indirection"
+ },
+ {
+  "name": "yaml-duplicate-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nmode: rule\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-empty",
+  "yaml": "",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection document"
+ },
+ {
+  "name": "yaml-exp-once",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], once-check: 1e3}\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid once-check"
+ },
+ {
+  "name": "yaml-explicit-end",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\n...\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-explicit-start",
+  "yaml": "---\nmode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-explicit-str-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {!!str 1: x}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-extra-document",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\n---\nmode: rule\n",
+  "ok": false,
+  "selected": [],
+  "err": "multiple selection documents"
+ },
+ {
+  "name": "yaml-float-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {.5: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-hex-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {0x1f: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-hex-once",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], once-check: 0x10}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-int-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {1: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-int-mode",
+  "yaml": "mode: 1\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\n",
+  "ok": false,
+  "selected": [],
+  "err": "unproved selection mode or rules"
+ },
+ {
+  "name": "yaml-merge",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {\u003c\u003c: {x: 1}}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-nested-dup",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {a: 1, a: 2}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-null-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {~: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-null-url",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], url: ~}\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid health URL"
+ },
+ {
+  "name": "yaml-octal-once",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], once-check: 0o17}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-plus-once",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], once-check: +5}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-quoted-int-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {\"1\": x}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-quoted-once",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], once-check: '3'}\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid once-check"
+ },
+ {
+  "name": "yaml-quoted-type",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: \"url-test\", proxies: [日本#Bunny|transport-a]}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-scalar-root",
+  "yaml": "rule\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection fields"
+ },
+ {
+  "name": "yaml-seq-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {[a]: x}\n",
+  "ok": false,
+  "selected": [],
+  "err": "duplicate or invalid selection key"
+ },
+ {
+  "name": "yaml-tab-error",
+  "yaml": "mode: rule\n\tx: 1\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid selection document"
+ },
+ {
+  "name": "yaml-underscore-once",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], once-check: 1_000}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-word-key",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a]}\nunused: {yes: x}\n",
+  "ok": true,
+  "selected": [
+   "日本#Bunny|transport-a"
+  ],
+  "err": ""
+ },
+ {
+  "name": "yaml-yes-lazy",
+  "yaml": "mode: rule\nrules: [\"DOMAIN,example.invalid,DIRECT\", \"MATCH,Primary\"]\nproxies:\n - {name: 日本#Bunny|transport-a, type: xhttp, server: 127.0.0.1, port: 4321, password: 'synthetic:00'}\n - {name: 日本#Other, type: xhttp, server: 192.0.2.1, port: 443, password: 'synthetic:00'}\nproxy-groups:\n - {name: Primary, type: url-test, proxies: [日本#Bunny|transport-a], lazy: yes}\n",
+  "ok": false,
+  "selected": [],
+  "err": "invalid group boolean"
+ }
+]
