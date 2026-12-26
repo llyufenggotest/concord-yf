@@ -1,5 +1,7 @@
 mod codec;
 mod frame;
+#[allow(dead_code, reason = "wired into the v4 writer by the Oix ech-tls path")]
+mod identity;
 mod stream;
 mod udp;
 mod v6;
