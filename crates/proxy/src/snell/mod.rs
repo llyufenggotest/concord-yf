@@ -2,6 +2,7 @@ mod codec;
 mod frame;
 mod identity;
 mod oix;
+mod pool;
 mod stream;
 mod udp;
 mod v6;
@@ -52,14 +53,23 @@ pub(crate) const UDP: u8 = 6;
 
 struct Snell {
     info: OutboundInfo,
+    core: Arc<Core>,
+    reuse: bool,
+    /// FlClashYF Oix v4 reuse: idle connections, preconnect and the reused-connection redial.
+    pool: Option<Arc<pool::Pool>>,
+}
+
+/// What dials one server connection; shared with the pool's background dials.
+struct Core {
     link: Link,
     psk: Vec<u8>,
     version: u32,
-    reuse: bool,
     oix: Option<oix::OixDial>,
+    /// An identity session answers the warm-up ping and stays open (Go `Warmup`).
+    identity_ping: bool,
 }
 
-impl Snell {
+impl Core {
     async fn open(&self, cx: &DialCx<'_>) -> io::Result<(BoxStream, Option<identity::Identity>)> {
         match &self.oix {
             Some(oix) => oix.open(&self.link, cx, &self.psk).await,
@@ -73,6 +83,23 @@ impl Snell {
             2 | 3 => Scheme::Aes,
             _ => Scheme::V4,
         }
+    }
+
+    fn sealer(&self, identity: Option<identity::Identity>) -> Sealer {
+        let sealer = Sealer::new(self.scheme(), &self.psk);
+        match identity {
+            Some(identity) => sealer.with_identity(identity),
+            None => sealer,
+        }
+    }
+
+    async fn fresh(&self, cx: &DialCx<'_>) -> io::Result<SnellStream<BoxStream>> {
+        let (raw, identity) = self.open(cx).await?;
+        Ok(SnellStream::with_codecs(
+            raw,
+            self.sealer(identity),
+            Opener::new(self.scheme(), &self.psk),
+        ))
     }
 }
 
@@ -95,18 +122,25 @@ impl Outbound for Snell {
     }
 
     fn underlay(&self) -> concord_common::Underlay<'_> {
-        self.link.egress.underlay()
+        self.core.link.egress.underlay()
+    }
+
+    fn reset_sessions(&self) {
+        if let Some(pool) = &self.pool {
+            pool.clear();
+        }
+    }
+
+    fn link_changed(&self) {
+        self.reset_sessions();
     }
 
     async fn connect(&self, cx: &DialCx<'_>, dst: &Address) -> io::Result<BoxStream> {
-        let (raw, identity) = self.open(cx).await?;
-        let scheme = self.scheme();
-        let sealer = match identity {
-            Some(identity) => Sealer::new(scheme, &self.psk).with_identity(identity),
-            None => Sealer::new(scheme, &self.psk),
-        };
-        let mut stream = SnellStream::with_codecs(raw, sealer, Opener::new(scheme, &self.psk));
-        let command = if self.version == 2 || self.reuse {
+        if let Some(pool) = &self.pool {
+            return pool::connect(pool, &self.core, cx, dst).await;
+        }
+        let mut stream = self.core.fresh(cx).await?;
+        let command = if self.core.version == 2 || self.reuse {
             CONNECT_V2
         } else {
             stream.without_end_chunk();
@@ -122,20 +156,17 @@ impl Outbound for Snell {
         cx: &DialCx<'_>,
         _hint: &Address,
     ) -> io::Result<Arc<dyn PacketSession>> {
-        if self.version < 3 {
+        if self.core.version < 3 {
             return Err(io::Error::other("unsupport UDP version"));
         }
-        let (mut raw, identity) = self.open(cx).await?;
-        let scheme = self.scheme();
-        let mut sealer = match identity {
-            Some(identity) => Sealer::new(scheme, &self.psk).with_identity(identity),
-            None => Sealer::new(scheme, &self.psk),
-        };
+        let (mut raw, identity) = self.core.open(cx).await?;
+        let scheme = self.core.scheme();
+        let mut sealer = self.core.sealer(identity);
         let mut head = Vec::new();
         sealer.seal_chunk(&mut head, &[PROTOCOL, UDP, 0])?;
         raw.write_all(&head).await?;
         raw.flush().await?;
-        let session = SnellPackets::new(raw, scheme, &self.psk, sealer, self.link.tasks());
+        let session = SnellPackets::new(raw, scheme, &self.core.psk, sealer, self.core.link.tasks());
         if scheme == Scheme::V4 {
             session.read_reply().await?;
         }
@@ -268,13 +299,22 @@ pub(crate) fn build(
             mode,
             reuse: opts.reuse,
         }),
-        Version::Legacy(version) => Arc::new(Snell {
-            info,
-            link,
-            psk,
-            version,
-            reuse: version == 2 || (version == 4 && opts.reuse),
-            oix: oix::OixDial::build(opts, version, ctx)?,
-        }),
+        Version::Legacy(version) => {
+            let reuse = version == 2 || (version == 4 && opts.reuse);
+            let pooled = opts.oix && version == 4 && reuse;
+            let preconnect = opts.ech_tls.as_ref().map_or(0, |tls| tls.preconnect);
+            Arc::new(Snell {
+                info,
+                core: Arc::new(Core {
+                    link,
+                    psk,
+                    version,
+                    oix: oix::OixDial::build(opts, version, ctx)?,
+                    identity_ping: version == 4 && opts.identity == Some(true),
+                }),
+                reuse,
+                pool: pooled.then(|| pool::Pool::new(ctx.tasks.clone(), preconnect)),
+            })
+        }
     })
 }

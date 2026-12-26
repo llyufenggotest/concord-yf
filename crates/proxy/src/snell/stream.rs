@@ -13,6 +13,9 @@ use super::frame::Scheme;
 use super::frame::{Chunk, MAX_CHUNK, Opener, Sealer};
 
 pub(crate) const READ_CHUNK: usize = 17 * 1024;
+/// The FlClashYF Oix warm-up exchange: an encrypted `[PROTOCOL, PING, 0]` answered by PONG.
+const WARM_PING: [u8; 3] = [1, 0, 0];
+const WARM_PONG: u8 = 1;
 pub(crate) const REPLY_TUNNEL: u8 = 0;
 pub(crate) const REPLY_ERROR: u8 = 2;
 
@@ -62,6 +65,8 @@ struct Incoming<D> {
     reply: Reply,
     awaiting_reply: bool,
     peer_zero: bool,
+    /// The peer ended with a zero chunk rather than closing the transport.
+    zero_chunk: bool,
 }
 
 struct Outgoing<E> {
@@ -69,6 +74,8 @@ struct Outgoing<E> {
     out: Vec<u8>,
     sent: usize,
     sent_zero: bool,
+    /// Shutdown sends the zero chunk and leaves the transport open for the next request.
+    keep_open: bool,
 }
 
 pub(super) struct SnellStream<S, E = Sealer, D = Opener> {
@@ -95,12 +102,14 @@ impl<S, E: Encode, D: Decode> SnellStream<S, E, D> {
                 reply: Reply::Start,
                 awaiting_reply: true,
                 peer_zero: false,
+                zero_chunk: false,
             },
             outgoing: Outgoing {
                 sealer,
                 out: Vec::new(),
                 sent: 0,
                 sent_zero: false,
+                keep_open: false,
             },
         }
     }
@@ -113,6 +122,62 @@ impl<S, E: Encode, D: Decode> SnellStream<S, E, D> {
     /// CONNECT half-closes the TCP connection and nothing more.
     pub(super) fn without_end_chunk(&mut self) {
         self.outgoing.sent_zero = true;
+    }
+
+    /// For a pooled CONNECT_V2 stream: shutdown ends the request, not the connection.
+    pub(super) fn keep_transport_open(&mut self) {
+        self.outgoing.keep_open = true;
+    }
+
+    /// The server's reply to the current request has arrived.
+    pub(super) fn answered(&self) -> bool {
+        !self.incoming.awaiting_reply
+    }
+
+    /// Both sides ended the request with a zero chunk and nothing is left over, so the
+    /// connection, cipher state included, can carry another request.
+    pub(super) fn reusable(&self) -> bool {
+        self.outgoing.keep_open
+            && self.outgoing.sent_zero
+            && self.outgoing.out.is_empty()
+            && self.incoming.zero_chunk
+            && self.incoming.input.is_empty()
+            && self.incoming.plain.is_empty()
+            && self.incoming.opener.at_chunk_boundary()
+    }
+
+    pub(super) fn reset_for_reuse(&mut self) {
+        self.incoming.reply = Reply::Start;
+        self.incoming.awaiting_reply = true;
+        self.incoming.peer_zero = false;
+        self.incoming.zero_chunk = false;
+        self.outgoing.sent_zero = false;
+        self.outgoing.sent = 0;
+    }
+
+    pub(super) fn inner_mut(&mut self) -> &mut S {
+        &mut self.inner
+    }
+}
+
+impl<S: AsyncRead + AsyncWrite + Unpin, E: Encode, D: Decode> SnellStream<S, E, D> {
+    /// Sends the warm-up ping and checks the pong, leaving the stream ready for a request.
+    pub(super) async fn ping(&mut self) -> io::Result<()> {
+        self.outgoing.queue(&WARM_PING)?;
+        let (incoming, outgoing, inner) = (&mut self.incoming, &mut self.outgoing, &mut self.inner);
+        std::future::poll_fn(|cx| outgoing.poll_flush(cx, inner)).await?;
+        if !std::future::poll_fn(|cx| incoming.poll_fill(cx, inner)).await? {
+            return Err(io::ErrorKind::UnexpectedEof.into());
+        }
+        let reply = incoming.plain.first().copied();
+        incoming.plain.advance(1);
+        if reply != Some(WARM_PONG) || !incoming.plain.is_empty() {
+            return Err(io::Error::other(format!(
+                "unexpected Snell warmup reply: {}",
+                reply.unwrap_or_default()
+            )));
+        }
+        Ok(())
     }
 }
 
@@ -172,6 +237,9 @@ impl<E: Encode> Outgoing<E> {
             self.sent_zero = true;
         }
         ready!(self.drain(cx, io))?;
+        if self.keep_open {
+            return Pin::new(io).poll_flush(cx);
+        }
         Pin::new(io).poll_shutdown(cx)
     }
 }
@@ -190,6 +258,7 @@ impl<D: Decode> Incoming<D> {
                 Some(Chunk::Data) => continue,
                 Some(Chunk::Zero) => {
                     self.peer_zero = true;
+                    self.zero_chunk = true;
                     return Poll::Ready(Ok(false));
                 }
                 None => {}
