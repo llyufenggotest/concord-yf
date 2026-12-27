@@ -132,12 +132,14 @@ pub(crate) fn selected_ss_config(leaf: &Map) -> Result<RealConfig, LeafError> {
     Ok(cfg)
 }
 
-/// Go `blackstoneSelectedSS`: the delegate of a selected SS leaf, keyed by `password#BLACKSTONE`.
-/// No plugin is enabled, so building it dials nothing; the constructor's text (endpoint and key
-/// details) is never attached.
+/// Go `blackstoneSelectedSS`: the delegate of a selected SS leaf, keyed by `password#BLACKSTONE`,
+/// dialing with the parent's `basic` options (Go `BasicOption`, empty for validation). No plugin
+/// is enabled, so building it dials nothing; the constructor's text (endpoint and key details) is
+/// never attached.
 pub(crate) fn selected_ss(
     cfg: &RealConfig,
     name: &str,
+    basic: &Map,
     ctx: &BuildCtx,
 ) -> Result<Arc<dyn Outbound>, LeafError> {
     let refuse = LeafError::Capability("ss");
@@ -148,10 +150,11 @@ pub(crate) fn selected_ss(
         "udp": cfg.udp, "udp-over-tcp": cfg.udp_over_tcp,
         "udp-over-tcp-version": cfg.udp_over_tcp_version,
     });
-    let Some(map) = node.as_object() else {
+    let Some(mut map) = node.as_object().cloned() else {
         return Err(refuse);
     };
-    let Ok(ProxyParse::Ok(def)) = parse_proxy(map, &Capabilities::full()) else {
+    map.extend(basic.clone());
+    let Ok(ProxyParse::Ok(def)) = parse_proxy(&map, &Capabilities::full()) else {
         return Err(refuse);
     };
     let ProxyKind::Ss(opts) = &def.kind else {
@@ -163,7 +166,7 @@ pub(crate) fn selected_ss(
 /// Go `blackstoneValidateSelectedConfig`: every selected leaf must build its delegate locally.
 pub(crate) fn validate_selected_config(cfg: &RealConfig, ctx: &BuildCtx) -> Result<(), LeafError> {
     match cfg.kind.as_str() {
-        "ss" => selected_ss(cfg, "capability-validation", ctx).map(drop),
+        "ss" => selected_ss(cfg, "capability-validation", &Map::new(), ctx).map(drop),
         "xhttp" => Client::new(&cfg.password, &cfg.cipher, &cfg.tcp_fake, &cfg.udp_fake)
             .map(drop)
             .map_err(|_| LeafError::Capability("xhttp")),
