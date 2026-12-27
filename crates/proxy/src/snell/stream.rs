@@ -8,7 +8,7 @@ use concord_common::{BoxRead, BoxWrite, CoreError, Stream};
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 
 use super::codec::{Decode, Encode};
-#[cfg(any(test, feature = "server"))]
+#[cfg(test)]
 use super::frame::Scheme;
 use super::frame::{Chunk, MAX_CHUNK, Opener, Sealer};
 
