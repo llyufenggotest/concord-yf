@@ -18,7 +18,7 @@ fuzzing = ["server", "concord-common/fuzzing"]
 doctest = false
 
 [dependencies]
-concord-common = { workspace = true, features = ["io"] }
+concord-common = { workspace = true, features = ["io", "hyper"] }
 concord-config = { workspace = true }
 concord-net = { workspace = true }
 concord-platform = { workspace = true }

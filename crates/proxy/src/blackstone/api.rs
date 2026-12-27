@@ -152,7 +152,7 @@ pub(crate) fn request(node_id: &str, token: &str, device: Option<(&str, &str)>, 
 }
 
 /// Go `blackstoneFailure` text: stage, trace milestone, cause class, status and numeric code only.
-fn failure(kind: io::ErrorKind, stage: &str, last: &str, cause: &str, status: u16, business: &str) -> io::Error {
+pub(crate) fn failure(kind: io::ErrorKind, stage: &str, last: &str, cause: &str, status: u16, business: &str) -> io::Error {
     io::Error::new(
         kind,
         format!(
@@ -163,7 +163,7 @@ fn failure(kind: io::ErrorKind, stage: &str, last: &str, cause: &str, status: u1
 }
 
 /// Go `blackstoneCause` over an I/O error.
-fn cause_class(err: &io::Error) -> &'static str {
+pub(crate) fn cause_class(err: &io::Error) -> &'static str {
     match err.kind() {
         io::ErrorKind::TimedOut => "deadline",
         io::ErrorKind::ConnectionReset => "reset",
