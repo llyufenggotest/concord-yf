@@ -148,6 +148,18 @@ impl Egress {
         cx.mark(ConnStep::Connected);
         Ok(stream)
     }
+
+    /// `dial` from the device's own socket even when the node names a `dialer-proxy` or `server`
+    /// is a peer of the joined network: only the node's interface, mark, `ip-version`, tfo and
+    /// mptcp apply (mihomo `dialer.NewDialer(Base.DialOptions()...)`).
+    pub(crate) async fn dial_bypassing(
+        &self,
+        cx: &DialCx<'_>,
+        server: &Address,
+    ) -> io::Result<BoxStream> {
+        let proxy_cx = DialCx::new(cx.env, Initiator::Proxy, cx.deadline);
+        dial_stream(&proxy_cx, server, self.version, &self.sock_opts(cx.env)).await
+    }
 }
 
 impl Egress {

@@ -483,3 +483,31 @@ async fn delay_tests_of_ever_new_urls_do_not_grow_a_node() {
     let node = rig.out.node("a").unwrap();
     assert!(node.health().snapshot().extra.len() < 20);
 }
+
+#[tokio::test(start_paused = true)]
+async fn a_tcp_probing_node_is_timed_by_its_probe_and_ignores_the_expected_status() {
+    let rig = Rig::new(CONFIG);
+    let behavior = rig.book.get("a");
+    behavior.tcp_probe.store(true, Ordering::SeqCst);
+    behavior.status.store(500, Ordering::SeqCst);
+    behavior.set_delay(40);
+    let node = rig.out.node("a").unwrap();
+    let expected = StatusRanges::parse("200-299").unwrap();
+    let outcome = rig
+        .out
+        .url_test_node(
+            &node,
+            &crate::TestUrl::new(TEST_URL).unwrap(),
+            &expected,
+            Duration::from_secs(5),
+            crate::health::History::Configured,
+        )
+        .await;
+    assert_eq!(outcome, Some(crate::health::Outcome::Millis(40)));
+    assert!(node.health().alive_for(&key(TEST_URL)));
+    assert_eq!(connects(&rig, "a"), 0, "no HTTP request goes through the node");
+    behavior.set_delay(0);
+    assert_eq!(rig.test("a").await, 1);
+    behavior.fail.store(true, Ordering::SeqCst);
+    assert_eq!(rig.test("a").await, -2);
+}

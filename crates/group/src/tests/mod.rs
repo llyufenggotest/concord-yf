@@ -50,6 +50,8 @@ pub struct Behavior {
     pub requests: AtomicUsize,
     pub last_request: Mutex<String>,
     pub dialer: Mutex<Option<String>>,
+    /// Answers delay tests by a TCP probe taking `delay`, as mihomo's `TCPProber` does.
+    pub tcp_probe: AtomicBool,
 }
 
 impl Default for Behavior {
@@ -63,6 +65,7 @@ impl Default for Behavior {
             requests: AtomicUsize::new(0),
             last_request: Mutex::new(String::new()),
             dialer: Mutex::new(None),
+            tcp_probe: AtomicBool::new(false),
         }
     }
 }
@@ -116,6 +119,18 @@ impl Outbound for FakeNode {
 
     fn link_changed(&self) {
         self.behavior.links.fetch_add(1, Ordering::SeqCst);
+    }
+
+    async fn tcp_probe(&self, _cx: &DialCx<'_>) -> Option<io::Result<u16>> {
+        if !self.behavior.tcp_probe.load(Ordering::SeqCst) {
+            return None;
+        }
+        let delay = *lock(&self.behavior.delay);
+        tokio::time::sleep(delay).await;
+        if self.behavior.fail.load(Ordering::SeqCst) {
+            return Some(Err(io::Error::from(io::ErrorKind::ConnectionRefused)));
+        }
+        Some(Ok(u16::try_from(delay.as_millis()).unwrap_or(u16::MAX)))
     }
 
     async fn connect(&self, cx: &DialCx<'_>, dst: &Address) -> io::Result<BoxStream> {

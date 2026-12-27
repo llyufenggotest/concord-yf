@@ -104,6 +104,13 @@ pub trait Outbound: Send + Sync + 'static {
     async fn exchange_dns(&self, _cx: &DialCx<'_>, _query: &[u8]) -> Option<io::Result<Vec<u8>>> {
         None
     }
+
+    /// mihomo's `TCPProber`: a delay test of this node times only a TCP connection to its
+    /// configured server, and its success ignores the expected HTTP status. `None` leaves the
+    /// test to the HTTP request through the node.
+    async fn tcp_probe(&self, _cx: &DialCx<'_>) -> Option<io::Result<u16>> {
+        None
+    }
 }
 
 #[derive(Clone, Debug, Default)]

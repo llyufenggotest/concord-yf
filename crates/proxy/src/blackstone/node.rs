@@ -30,6 +30,12 @@ use crate::node::{Egress, resolve_server};
 /// Go `dialStream`: the head write is bounded by 10s or the caller's deadline.
 const HEAD_WRITE: Duration = Duration::from_secs(10);
 
+/// Go `tcpProbeDelay`: 0 means failed or no history and 65535 an unavailable node, so a probe
+/// reports neither.
+fn probe_delay(elapsed: Duration) -> u16 {
+    u16::try_from(elapsed.as_millis().clamp(1, 65534)).unwrap_or(65534)
+}
+
 /// What the node and its fetch share.
 pub(crate) struct Shared {
     name: String,
@@ -67,6 +73,15 @@ impl Shared {
         let all = fetch::fetch(&dial, &self.ctx.trust, &self.ctx.tasks, &request, exact, fetch::BUDGET).await?;
         let parent = Parent { name: &self.name, common: &self.common, device: device.is_some() };
         prepare(all, &parent, &self.ctx, &dial).await
+    }
+
+    /// Go `TCPProbe`: one TCP connection to the configured `server:port`, closed at once. It
+    /// neither fetches nor waits for a generation, and goes past `dialer-proxy`.
+    async fn tcp_probe(&self, cx: &DialCx<'_>) -> io::Result<u16> {
+        let start = tokio::time::Instant::now();
+        let target = Address::new(&self.opts.server, self.opts.port);
+        drop(self.egress.dial_bypassing(cx, &target).await?);
+        Ok(probe_delay(start.elapsed()))
     }
 
     /// Go `dialStream`: the destination is checked before dialing, and the head goes out at once.
@@ -173,6 +188,10 @@ impl Outbound for Blackstone {
 
     fn underlay(&self) -> concord_common::Underlay<'_> {
         self.shared.egress.underlay()
+    }
+
+    async fn tcp_probe(&self, cx: &DialCx<'_>) -> Option<io::Result<u16>> {
+        Some(self.shared.tcp_probe(cx).await)
     }
 
     async fn connect(&self, cx: &DialCx<'_>, dst: &Address) -> io::Result<BoxStream> {

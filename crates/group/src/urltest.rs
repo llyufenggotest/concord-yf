@@ -177,6 +177,12 @@ impl Outbounds {
         };
         let env = self.env();
         let cx = DialCx::new(&env, Initiator::Other, Some(deadline));
+        if let Some(probed) = leaf.tcp_probe(&cx).await {
+            // Go `URLTest`: a TCP probe's success is the whole answer, whatever the status ranges.
+            return probed
+                .map(|delay| (delay.max(1), true))
+                .map_err(|err| err.to_string());
+        }
         let kind = leaf.info().kind;
         let io = match leaf.connect(&cx, &dst).await {
             Ok(io) => self.watch_first_write(&chain, kind, io),

@@ -28,10 +28,18 @@ fn ctx() -> BuildCtx {
 }
 
 fn def() -> (ProxyDef, BlackstoneOpts) {
-    let node = json!({
+    def_with(json!({}))
+}
+
+/// The base node with `extra`'s keys over it.
+fn def_with(extra: Value) -> (ProxyDef, BlackstoneOpts) {
+    let mut node = json!({
         "name": "JP 01", "type": "xhttp", "server": "192.0.2.1", "port": 443,
         "password": "p", "node-id": "7",
     });
+    if let (Value::Object(node), Value::Object(extra)) = (&mut node, extra) {
+        node.extend(extra);
+    }
     let Ok(ProxyParse::Ok(def)) = parse_proxy(node.as_object().unwrap(), &Capabilities::full()) else {
         panic!("the node does not parse");
     };
@@ -214,6 +222,57 @@ async fn a_vless_failure_names_only_the_stage() {
     let dst = Address::Domain("example.com".into(), 80);
     let err = node.connect(&cx, &dst).await.err().unwrap().to_string();
     assert_eq!(err, "blackstone vless stage=data-tcp class=failure");
+}
+
+/// A node at `server:port` whose fetch only counts itself and fails.
+fn unfetched(port: u16, calls: &Arc<AtomicUsize>) -> Blackstone {
+    let (def, opts) = def_with(json!({"server": "127.0.0.1", "port": port, "dialer-proxy": "front"}));
+    let calls = calls.clone();
+    assemble(&def, &opts, &ctx(), move |_shared: Arc<Shared>| {
+        move || -> InitFuture<Generation> {
+            calls.fetch_add(1, Ordering::SeqCst);
+            Box::pin(async { Err(io::Error::other("a probe must not fetch")) })
+        }
+    })
+}
+
+#[tokio::test]
+async fn a_tcp_probe_dials_only_the_configured_address_past_the_dialer_proxy() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let calls = Arc::new(AtomicUsize::new(0));
+    let node = unfetched(port, &calls);
+    let env = test_env();
+    let cx = DialCx::new(&env, Initiator::Other, Some(Instant::now() + Duration::from_secs(5)));
+    for _ in 0..2 {
+        let (probed, accepted) = tokio::join!(node.tcp_probe(&cx), listener.accept());
+        let delay = probed.expect("an xhttp node answers delay tests by TCP").unwrap();
+        assert!((1..=65534).contains(&delay), "{delay}");
+        accepted.unwrap();
+    }
+    assert_eq!(calls.load(Ordering::SeqCst), 0, "a probe neither initializes nor refreshes");
+}
+
+#[tokio::test]
+async fn a_refused_tcp_probe_fails_without_fetching() {
+    let closed = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let port = closed.local_addr().unwrap().port();
+    drop(closed);
+    let calls = Arc::new(AtomicUsize::new(0));
+    let node = unfetched(port, &calls);
+    let env = test_env();
+    let cx = DialCx::new(&env, Initiator::Other, Some(Instant::now() + Duration::from_secs(5)));
+    assert!(node.tcp_probe(&cx).await.expect("probed by TCP").is_err());
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+}
+
+#[test]
+fn probe_delays_stay_off_the_failure_and_unavailable_sentinels() {
+    assert_eq!(probe_delay(Duration::ZERO), 1);
+    assert_eq!(probe_delay(Duration::from_micros(999)), 1);
+    assert_eq!(probe_delay(Duration::from_millis(1500)), 1500);
+    assert_eq!(probe_delay(Duration::from_millis(65534)), 65534);
+    assert_eq!(probe_delay(Duration::from_secs(70)), 65534);
 }
 
 #[tokio::test]
