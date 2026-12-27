@@ -23,3 +23,7 @@ pub(crate) mod transport;
 pub(crate) mod vless;
 
 pub(crate) use node::build;
+
+#[cfg(test)]
+#[path = "e2e_tests.rs"]
+mod e2e_tests;

@@ -174,6 +174,18 @@ impl Client {
     }
 }
 
+/// The leaf's side of the key schedule, for the fake leaf of the end-to-end tests.
+#[cfg(test)]
+impl Client {
+    pub(crate) fn token_for_tests(&self) -> [u8; 16] {
+        self.token
+    }
+
+    pub(crate) fn ctr_for_tests(&self, iv: &[u8]) -> Cipher {
+        self.ctr(iv)
+    }
+}
+
 fn random(buf: &mut [u8]) {
     rand::fill(buf);
 }
