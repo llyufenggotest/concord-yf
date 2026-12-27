@@ -85,7 +85,7 @@ pub(super) struct SnellStream<S, E = Sealer, D = Opener> {
 }
 
 impl<S> SnellStream<S> {
-    #[cfg(any(test, feature = "server"))]
+    #[cfg(test)]
     pub(super) fn new(inner: S, scheme: Scheme, psk: &[u8]) -> Self {
         Self::with_codecs(inner, Sealer::new(scheme, psk), Opener::new(scheme, psk))
     }
