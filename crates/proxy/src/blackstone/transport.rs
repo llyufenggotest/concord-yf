@@ -13,6 +13,7 @@ use std::sync::{Arc, Mutex};
 use bytes::BytesMut;
 use concord_common::{Address, BoxStream};
 use md5::{Digest as _, Md5};
+use tokio::io::AsyncWriteExt as _;
 use shadowsocks::crypto::CipherKind;
 use shadowsocks::crypto::v1::Cipher;
 
@@ -235,26 +236,54 @@ impl crate::ssr::StreamDecode for Down {
 }
 
 impl Client {
-    fn stream_with(
-        self: &Arc<Self>,
-        io: BoxStream,
-        destination: &Address,
-        fill: &mut dyn FnMut(&mut [u8]),
-    ) -> io::Result<BoxStream> {
+    /// The uplink head with the destination under its cipher, and the cipher to go on with.
+    fn stream_head(&self, destination: &Address, fill: &mut dyn FnMut(&mut [u8])) -> io::Result<(Vec<u8>, Cipher)> {
         let dest = address(destination)?;
         let (mut head, mut cipher) = self.uplink(&self.snapshot(), &self.tcp_fake, fill);
         let at = head.len();
         head.extend_from_slice(&dest);
         cipher.encrypt_packet(head.get_mut(at..).unwrap_or_default());
+        Ok((head, cipher))
+    }
+
+    fn codec(self: &Arc<Self>, io: BoxStream, head: Option<Vec<u8>>, cipher: Cipher) -> BoxStream {
         let up = Up {
-            head: Some(head),
+            head,
             cipher: Some(cipher),
         };
         let down = Down {
             client: self.clone(),
             cipher: None,
         };
-        Ok(crate::ssr::stream_codec(io, up, down))
+        crate::ssr::stream_codec(io, up, down)
+    }
+
+    fn stream_with(
+        self: &Arc<Self>,
+        io: BoxStream,
+        destination: &Address,
+        fill: &mut dyn FnMut(&mut [u8]),
+    ) -> io::Result<BoxStream> {
+        let (head, cipher) = self.stream_head(destination, fill)?;
+        Ok(self.codec(io, Some(head), cipher))
+    }
+
+    async fn open_with(
+        self: &Arc<Self>,
+        mut io: BoxStream,
+        head: io::Result<(Vec<u8>, Cipher)>,
+    ) -> io::Result<BoxStream> {
+        let (head, cipher) = head?;
+        io.write_all(&head).await?;
+        io.flush().await?;
+        Ok(self.codec(io, None, cipher))
+    }
+
+    /// Go `Conn.Write(nil)` right after dialing (`dialStream`): the head is on the wire before
+    /// this returns, as its own write; the bytes are those of [`Client::stream`].
+    pub(crate) async fn connect(self: &Arc<Self>, io: BoxStream, destination: &Address) -> io::Result<BoxStream> {
+        let head = self.stream_head(destination, &mut random);
+        self.open_with(io, head).await
     }
 
     /// A TCP stream to `destination`; the head goes out with the first write or flush.
@@ -351,6 +380,25 @@ mod tests {
             server.read_exact(&mut got).await.unwrap();
             assert_eq!(got, want, "{name}");
         }
+    }
+
+    #[tokio::test]
+    async fn an_opened_stream_sends_the_same_bytes_with_the_head_first() {
+        let client = client("aes-128-ctr", "");
+        let (io, mut server) = tokio::io::duplex(64 * 1024);
+        let dest = Address::Domain("example.com".into(), 443);
+        let head = client.stream_head(&dest, &mut counting(1));
+        let mut stream = client.open_with(Box::new(io), head).await.unwrap();
+        let want = golden("ctr128_tcp");
+        let head_len = want.len() - b"GET / HTTP/1.1\r\n".len();
+        let mut head = vec![0u8; head_len];
+        server.read_exact(&mut head).await.unwrap();
+        assert_eq!(Some(&head[..]), want.get(..head_len));
+        stream.write_all(b"GET / HTTP/1.1\r\n").await.unwrap();
+        stream.flush().await.unwrap();
+        let mut rest = vec![0u8; want.len() - head_len];
+        server.read_exact(&mut rest).await.unwrap();
+        assert_eq!(Some(&rest[..]), want.get(head_len..));
     }
 
     #[test]

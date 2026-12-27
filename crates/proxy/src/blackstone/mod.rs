@@ -10,6 +10,7 @@ pub(crate) mod delegate;
 pub(crate) mod fetch;
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
 pub(crate) mod lazy;
+mod node;
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
 pub(crate) mod leaf;
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
@@ -20,3 +21,5 @@ pub(crate) mod selection;
 pub(crate) mod transport;
 #[allow(dead_code, reason = "wired into the dynamic node by the next step")]
 pub(crate) mod vless;
+
+pub(crate) use node::build;
