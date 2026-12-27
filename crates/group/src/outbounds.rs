@@ -49,6 +49,11 @@ pub struct Route {
     pub provider_chain: Box<[Arc<str>]>,
     pub exit_group: Option<Arc<str>>,
     pub udp: bool,
+    /// An enabled load balancer on the way took UDP for its pick, but the pick cannot carry
+    /// it: a disable-udp group below the balancer, or a leaf without UDP. The FlClashYF Go
+    /// core (`LoadBalance.AdmitUDP`) fails such a request outright, so it neither skips to
+    /// the next rule nor is sent through the pick.
+    pub refuses_udp: bool,
 }
 
 pub enum Resolved {
@@ -81,19 +86,45 @@ fn non_route(leaf: &Leaf) -> Option<Resolved> {
     }
 }
 
+/// Go's `load-balance selected node UDP is not supported`, around the pick's own refusal so
+/// it stays final: no retry, and no group counts it as the node failing.
+pub fn balancer_refuses_udp(leaf: &str) -> io::Error {
+    concord_common::error::context(
+        CoreError::UdpUnsupported(leaf.to_string()).into(),
+        "load-balance selected node UDP is not supported",
+    )
+}
+
 /// What the groups on the way to a leaf decide for the route: the outermost to say so wins.
 #[derive(Default)]
 struct Passed {
     exit_group: Option<Arc<str>>,
     udp: Option<bool>,
+    /// Set once an enabled load balancer decided `udp`: whether what lies below it still
+    /// carries UDP, as Go's `LoadBalance.AdmitUDP` asks its pick.
+    balanced: Option<bool>,
 }
 
 impl Passed {
     fn enter(&mut self, group: &Group) {
-        self.udp = self.udp.or_else(|| group.udp_decision());
+        match self.udp {
+            None => {
+                self.udp = group.udp_decision();
+                if self.udp == Some(true) {
+                    self.balanced = Some(true);
+                }
+            }
+            Some(true) if group.disable_udp() => self.balanced = self.balanced.map(|_| false),
+            Some(_) => {}
+        }
         if group.is_load_balance() {
             self.exit_group.get_or_insert_with(|| group.name().clone());
         }
+    }
+
+    /// Whether the balancer that decided `udp` refuses a pick whose own answer is `below`.
+    fn refuses(&self, below: bool) -> bool {
+        self.balanced.is_some_and(|carried| !carried || !below)
     }
 
     fn route(self, leaf: &Leaf, (chain, provider_chain): (Chain, Chain)) -> Route {
@@ -101,8 +132,9 @@ impl Passed {
             leaf: leaf.outbound().clone(),
             chain,
             provider_chain,
-            exit_group: self.exit_group,
+            exit_group: self.exit_group.clone(),
             udp: self.udp.unwrap_or(leaf.info().udp),
+            refuses_udp: self.refuses(leaf.info().udp),
         }
     }
 }
@@ -182,7 +214,7 @@ pub(crate) fn dummy_flow(dst: Address, network: Network) -> FlowMeta {
     }
 }
 
-type Dialed = (Arc<dyn Outbound>, Box<[Arc<str>]>, bool);
+type Dialed = (Arc<dyn Outbound>, Box<[Arc<str>]>, (bool, bool));
 
 impl Outbounds {
     pub fn env(&self) -> Arc<DialEnv> {
@@ -691,16 +723,20 @@ impl Outbounds {
         let flow = dummy_flow(dst.clone(), network);
         match self.resolve(name, &flow, dst.domain(), Touch::Yes) {
             Resolved::Route(Route {
-                leaf, chain, udp, ..
+                leaf,
+                chain,
+                udp,
+                refuses_udp,
+                ..
             }) => {
                 let leaf_name = leaf.info().name.clone();
                 if let Err(err) = cx.enter(&leaf_name) {
                     self.report_if_loop(&err);
                     return Err(err);
                 }
-                Ok((leaf, chain, udp))
+                Ok((leaf, chain, (udp, refuses_udp)))
             }
-            Resolved::Rematch(route) => Ok((route.leaf, route.chain, true)),
+            Resolved::Rematch(route) => Ok((route.leaf, route.chain, (true, false))),
             Resolved::Pass | Resolved::PassRule => {
                 Err(io::Error::other(GroupError::CannotDial(name.to_owned())))
             }
@@ -738,9 +774,12 @@ impl NodeDialer for Outbounds {
         cx: &DialCx<'_>,
         hint: &Address,
     ) -> io::Result<Arc<dyn PacketSession>> {
-        let (leaf, chain, udp) = self.dial_target(name, cx, hint, Network::Udp)?;
+        let (leaf, chain, (udp, refuses)) = self.dial_target(name, cx, hint, Network::Udp)?;
         if !udp {
             return Err(CoreError::UdpUnsupported(name.to_string()).into());
+        }
+        if refuses {
+            return Err(balancer_refuses_udp(&leaf.info().name));
         }
         self.tell_carrier(cx, leaf.as_ref());
         let result = leaf.associate(cx, hint).await;

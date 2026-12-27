@@ -299,7 +299,11 @@ impl Outbounds {
                 provider_chain: (walked.provider_chain.iter().cloned())
                     .chain(outer_providers)
                     .collect(),
-                exit_group: passed.exit_group.or(walked.exit_group),
+                refuses_udp: match passed.udp {
+                    None => walked.refuses_udp,
+                    Some(_) => passed.refuses(walked.udp && !walked.refuses_udp),
+                },
+                exit_group: passed.exit_group.clone().or(walked.exit_group),
                 udp: passed.udp.unwrap_or(walked.udp),
                 leaf: walked.leaf,
             };

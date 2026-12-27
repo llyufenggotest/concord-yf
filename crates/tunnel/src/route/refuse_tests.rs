@@ -32,6 +32,64 @@ async fn routed_to(runtime: &Runtime, mut flow: FlowState) -> String {
     decision.target
 }
 
+async fn routed(runtime: &Runtime, mut flow: FlowState) -> io::Result<String> {
+    let live = LiveOptions {
+        mode: TunnelMode::Rule,
+        ..Default::default()
+    };
+    route(&mut flow, runtime, &live, Touch::Yes)
+        .await
+        .map(|decision| decision.target)
+}
+
+/// FlClashYF Go `matchContext` + `LoadBalance.AdmitUDP`: a balancer whose pick has no UDP
+/// fails the datagram flow at the rule, never falling through to DIRECT; a plain group whose
+/// pick has no UDP is skipped as before.
+#[tokio::test]
+async fn a_balancer_pick_without_udp_fails_the_flow_and_a_plain_group_is_skipped() {
+    let (tunnel, _) = inner();
+    let runtime = installed(
+        &tunnel,
+        profile_of(
+            "proxies:
+  - {name: noudp1, type: socks5, server: 127.0.0.1, port: 1}
+proxy-groups:
+  - {name: lb, type: load-balance, proxies: [noudp1]}
+  - {name: s, type: select, proxies: [noudp1]}
+rules: ['DOMAIN,a.test,lb', 'MATCH,DIRECT']
+",
+        ),
+    );
+    let err = routed(&runtime, flow_from(InboundKind::Socks5, Network::Udp))
+        .await
+        .unwrap_err();
+    assert!(
+        err.to_string()
+            .starts_with("load-balance selected node UDP is not supported: "),
+        "{err}"
+    );
+    assert!(matches!(
+        CoreError::find(&err),
+        Some(CoreError::UdpUnsupported(_))
+    ));
+    let tcp = routed(&runtime, flow_from(InboundKind::Socks5, Network::Tcp)).await;
+    assert_eq!(tcp.unwrap(), "lb");
+
+    let runtime = installed(
+        &tunnel,
+        profile_of(
+            "proxies:
+  - {name: noudp1, type: socks5, server: 127.0.0.1, port: 1}
+proxy-groups:
+  - {name: s, type: select, proxies: [noudp1]}
+rules: ['DOMAIN,a.test,s', 'MATCH,DIRECT']
+",
+        ),
+    );
+    let udp = routed(&runtime, flow_from(InboundKind::Socks5, Network::Udp)).await;
+    assert_eq!(udp.unwrap(), "DIRECT");
+}
+
 const APP_KINDS: [InboundKind; 5] = [
     InboundKind::Tun,
     InboundKind::Http,

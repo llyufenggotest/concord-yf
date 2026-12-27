@@ -1014,7 +1014,12 @@ impl NodeFactory for StaticFactory {
         &self,
         def: &concord_config::proxy::ProxyDef,
     ) -> Result<Arc<dyn Outbound>, BuildFailure> {
-        let node = GateOutbound::node(&def.name, false);
+        let mut node = GateOutbound::node(&def.name, false);
+        if def.name.starts_with("noudp") {
+            let mut bare = Arc::into_inner(node).unwrap();
+            bare.info.udp = false;
+            node = Arc::new(bare);
+        }
         Ok(match def.name.strip_prefix("carried:") {
             Some(by) => Arc::new(Carried {
                 info: OutboundInfo {

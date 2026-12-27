@@ -430,6 +430,76 @@ async fn udp_support_stops_at_a_load_balancer_and_follows_the_pick_elsewhere() {
     assert!(!udp("fb"));
 }
 
+/// FlClashYF Go `LoadBalance.AdmitUDP` (adapter/outboundgroup/udp_admission.go, a4f8e46ab):
+/// an enabled balancer admits UDP for the group, then its pick must carry it or the request
+/// fails outright. Other groups, and a disabled balancer, refuse with the bare unsupported
+/// that lets the rule be skipped.
+#[tokio::test]
+async fn a_balancer_pick_without_udp_refuses_the_request_instead_of_skipping() {
+    let rig = Rig::new(
+        "proxies:
+  - {name: a, type: direct}
+  - {name: noudp1, type: direct}
+proxy-groups:
+  - {name: lbn, type: load-balance, proxies: [noudp1]}
+  - {name: off, type: select, disable-udp: true, proxies: [a]}
+  - {name: lboff, type: load-balance, proxies: [off]}
+  - {name: lba, type: load-balance, proxies: [a]}
+  - {name: deep, type: load-balance, proxies: [lbn]}
+  - {name: top, type: select, proxies: [lbn]}
+  - {name: shut, type: select, disable-udp: true, proxies: [lbn]}
+  - {name: sel, type: select, proxies: [noudp1]}
+  - {name: lbdis, type: load-balance, disable-udp: true, proxies: [noudp1]}
+  - {name: rr, type: load-balance, strategy: round-robin, proxies: [a, noudp1]}
+",
+    );
+    let at = |name: &str| match rig.resolve(name) {
+        Resolved::Route(Route {
+            udp,
+            refuses_udp,
+            leaf,
+            ..
+        }) => (udp, refuses_udp, leaf.info().name.to_string()),
+        _ => panic!("{name} does not route"),
+    };
+    assert_eq!(at("lbn"), (true, true, "noudp1".into()));
+    assert_eq!(
+        at("lboff"),
+        (true, true, "a".into()),
+        "disable-udp below the balancer"
+    );
+    assert_eq!(at("lba"), (true, false, "a".into()));
+    assert_eq!(
+        at("deep"),
+        (true, true, "noudp1".into()),
+        "an inner balancer passes it on"
+    );
+    assert_eq!(
+        at("top"),
+        (true, true, "noudp1".into()),
+        "a plain group above defers"
+    );
+    assert_eq!(
+        at("shut"),
+        (false, false, "noudp1".into()),
+        "bare unsupported: skipped"
+    );
+    assert_eq!(
+        at("sel"),
+        (false, false, "noudp1".into()),
+        "bare unsupported: skipped"
+    );
+    assert_eq!(at("lbdis"), (false, false, "noudp1".into()));
+    // Round robin: the flag follows the one pick this request made.
+    let picks: Vec<_> = (0..4).map(|_| at("rr")).collect();
+    for (udp, refuses, leaf) in &picks {
+        assert!(*udp);
+        assert_eq!(*refuses, leaf == "noudp1", "{leaf}");
+    }
+    assert!(picks.iter().any(|(_, refuses, _)| *refuses));
+    assert!(picks.iter().any(|(_, refuses, _)| !*refuses));
+}
+
 #[tokio::test]
 async fn provider_filters_choose_group_members() {
     let rig = Rig::new(&with_provider(

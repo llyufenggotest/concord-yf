@@ -191,7 +191,8 @@ pub struct FakeFactory {
 
 impl FakeFactory {
     fn node(&self, name: &str) -> Arc<dyn Outbound> {
-        FakeNode::outbound(name, OutboundKind::Shadowsocks, true, self.book.get(name))
+        let udp = !name.starts_with("noudp");
+        FakeNode::outbound(name, OutboundKind::Shadowsocks, udp, self.book.get(name))
     }
 }
 

@@ -443,7 +443,19 @@ fn resolve_named(
     name: &str,
 ) -> io::Result<Decision> {
     let resolved = runtime.outbounds.resolve(name, &flow.meta, host_key, touch);
+    refuse_udp(flow, &resolved)?;
     Decision::of(&runtime.outbounds, name, resolved, None)
+}
+
+/// A load balancer's pick that cannot carry the datagrams ends the request: Go's
+/// `LoadBalance.AdmitUDP` error is final, unlike a bare unsupported, which skips the rule.
+fn refuse_udp(flow: &FlowState, resolved: &Resolved) -> io::Result<()> {
+    match resolved {
+        Resolved::Route(route) if route.refuses_udp && flow.meta.network == Network::Udp => {
+            Err(concord_group::balancer_refuses_udp(&route.leaf.info().name))
+        }
+        _ => Ok(()),
+    }
 }
 
 async fn match_rules(
@@ -557,6 +569,7 @@ async fn walk_rules<'a>(
                 } else {
                     candidate
                 };
+                refuse_udp(flow, &resolved)?;
                 let matched = matched_rule(&runtime.program, rule);
                 return Decision::of(&runtime.outbounds, target, resolved, Some(matched));
             }
