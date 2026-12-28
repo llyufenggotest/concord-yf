@@ -302,6 +302,10 @@ dto! {
 
     pub struct ProfileParams {
         pub profile: ProfileRef,
+        /// The whole profile, proxies, groups and rules included, as the Go core's
+        /// `getProfileConfig` answered it; without it they are only counted.
+        #[serde(default)]
+        pub full: bool,
     }
 
     pub struct ProfileInspect {

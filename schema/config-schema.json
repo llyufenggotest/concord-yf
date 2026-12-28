@@ -540,7 +540,10 @@
       "gost-relay",
       "naive",
       "easytier",
-      "trusttunnel"
+      "trusttunnel",
+      "oppa",
+      "xhttp",
+      "Blackstone"
     ],
     "t2": [
       "tailscale",

@@ -582,6 +582,7 @@ async fn a_missing_file_is_not_found_and_not_a_bare_message() {
         .control
         .profile_inspect(ProfileParams {
             profile: rig.profile("absent.yaml"),
+            full: false,
         })
         .await
         .unwrap_err();
@@ -2846,6 +2847,7 @@ async fn the_profile_helpers_read_without_applying() {
         .control
         .profile_inspect(ProfileParams {
             profile: rig.profile("p.yaml"),
+            full: false,
         })
         .await
         .unwrap();
@@ -2855,6 +2857,18 @@ async fn the_profile_helpers_read_without_applying() {
     );
     assert_eq!(inspected.match_rules, ["MATCH,G"]);
     assert_eq!(inspected.digest.len(), 64);
+    assert_eq!(inspected.config["proxies"], serde_json::Value::Null);
+    let full = rig
+        .control
+        .profile_inspect(ProfileParams {
+            profile: rig.profile("p.yaml"),
+            full: true,
+        })
+        .await
+        .unwrap();
+    assert_eq!(full.config["proxies"][0]["name"], "a");
+    assert_eq!(full.config["proxy-groups"][0]["proxies"][0], "a");
+    assert_eq!(full.config["rule"][0], "MATCH,G");
     let invalid = rig
         .control
         .config_validate(ConfigValidateParams {

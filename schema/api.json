@@ -3010,6 +3010,11 @@
       "properties": {
         "profile": {
           "$ref": "#/$defs/ProfileRef"
+        },
+        "full": {
+          "type": "boolean",
+          "description": "The whole profile, proxies, groups and rules included, as the Go core's\n`getProfileConfig` answered it; without it they are only counted.",
+          "default": false
         }
       },
       "required": [

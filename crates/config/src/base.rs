@@ -27,6 +27,15 @@ pub fn is_match_rule(rule: &str) -> bool {
 }
 
 pub fn profile_base(bytes: &[u8], age_secret_key: Option<&str>) -> Result<ProfileBase> {
+    profile_base_with(bytes, age_secret_key, false)
+}
+
+/// As [`profile_base`]; `full` keeps the proxies, groups and rules in the config.
+pub fn profile_base_with(
+    bytes: &[u8],
+    age_secret_key: Option<&str>,
+    full: bool,
+) -> Result<ProfileBase> {
     let digest = hex::encode(Sha256::digest(bytes));
     let raw = parse_raw_with_key(bytes, age_secret_key)?;
     Ok(ProfileBase {
@@ -40,7 +49,7 @@ pub fn profile_base(bytes: &[u8], age_secret_key: Option<&str>) -> Result<Profil
         proxies: raw.proxies.len(),
         proxy_groups: raw.proxy_groups.len(),
         rules: raw.rules.len(),
-        config: raw.to_json_light(),
+        config: if full { raw.to_json() } else { raw.to_json_light() },
     })
 }
 
@@ -76,6 +85,17 @@ rules:
         assert_eq!((base.proxies, base.proxy_groups, base.rules), (1, 1, 3));
         assert_eq!(base.match_rules, ["match,DIRECT", "MATCH,g"]);
         assert_eq!(base.digest, hex::encode(Sha256::digest(BASE.as_bytes())));
+    }
+
+    #[test]
+    fn the_full_base_keeps_the_bulk_sections() {
+        let base = profile_base_with(BASE.as_bytes(), None, true).unwrap();
+        assert_eq!(base.config["proxies"][0]["name"], "a");
+        assert_eq!(base.config["proxy-groups"][0]["name"], "g");
+        assert_eq!(base.config["rule"][2], "MATCH,g");
+        assert_eq!(base.config["sub-rules"]["sub"][0], "MATCH,g");
+        assert_eq!((base.proxies, base.proxy_groups, base.rules), (1, 1, 3));
+        assert_eq!(base.digest, profile_base(BASE.as_bytes(), None).unwrap().digest);
     }
 
     #[test]
