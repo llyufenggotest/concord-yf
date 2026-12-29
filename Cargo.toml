@@ -327,6 +327,19 @@ opt-level = 3
 [profile.release.package.boring-sys]
 opt-level = 3
 
+# Measured on x86-64: SHA-256 doubles (858 to 1804 MB/s), ChaCha20-Poly1305 gains 8 %; no size cost.
+[profile.release.package.sha2]
+opt-level = 3
+
+[profile.release.package.chacha20]
+opt-level = 3
+
+[profile.release.package.poly1305]
+opt-level = 3
+
+[profile.release.package.chacha20poly1305]
+opt-level = 3
+
 # Module and rule validation parses thousands of regexes; 3 cuts ~22 ms on Android arm64 for ~65 KiB.
 [profile.release.package.regex-syntax]
 opt-level = 3
